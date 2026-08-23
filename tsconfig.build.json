@@ -1,0 +1,14 @@
+{
+  /* Declaration emit only — what vite-plugin-dts runs. `allowImportingTsExtensions`
+     is incompatible with emit, and tests/harness must not leak into dist types. */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": false,
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test"]
+}

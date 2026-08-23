@@ -1,0 +1,18 @@
+/* Brand · app shell — body typeface, and the unauthenticated (login/guard) page
+   background and card. Contract: --md-font-family, --md-auth-*. */
+/* App shell */
+html[data-console-theme="active"] body {
+  font-family: var(--md-font-family);
+}
+
+html[data-console-theme="active"] [data-console-auth-shell] {
+  background-color: var(--md-auth-page-bg, var(--background)) !important;
+  color: var(--md-auth-form-text, var(--foreground)) !important;
+}
+
+html[data-console-theme="active"] [data-console-auth-card] {
+  background-color: var(--md-auth-form-bg, var(--card)) !important;
+  border-color: var(--md-auth-form-border, var(--border)) !important;
+  color: var(--md-auth-form-text, var(--foreground)) !important;
+  box-shadow: var(--md-auth-form-shadow, none) !important;
+}

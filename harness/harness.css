@@ -1,0 +1,4 @@
+/* The harness is the consumer. This file is exactly what a service's CSS entry
+   should look like: Tailwind first, then the library. Nothing else. */
+@import "tailwindcss";
+@import "../src/styles/index.css";

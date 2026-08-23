@@ -1,0 +1,53 @@
+/*
+ * Layer 3 — the --md-* brand contract.
+ *
+ * WHAT THIS LAYER IS
+ * Every rule here is scoped to `html[data-console-theme="active"]` and reads
+ * --md-* variables. With the attribute absent, the whole layer is inert and
+ * components render from the tokens/ palette. A service that has branding to
+ * apply sets the --md-* variables it cares about (typically inline on <html>)
+ * and adds the attribute; unset variables keep their `var(…, fallback)` value.
+ * The library ships the CONTRACT — selectors and variable names — and never a
+ * tenant's values.
+ *
+ * WHY !important IS EVERYWHERE
+ * These rules override Tailwind utility classes baked into the components
+ * (`bg-primary`, `h-10`, `rounded-md`). Utilities and these rules land in
+ * different cascade layers with utilities winning, so branding cannot take
+ * effect without it. Removing !important silently disables runtime branding.
+ *
+ * NAMING RULE — --md-{surface}[-{state}]-{property}
+ *   surface   the component group: button-primary, outline-button, table-row,
+ *             sidebar-item, top-control, input, switch, listing-item, status-<s>…
+ *   state     omitted for the resting state; `active` for a selected nav item
+ *   property  one of a fixed set, so a surface is configured the same way
+ *             everywhere:
+ *               bg  hover  border  border-width  radius  text  font-size
+ *               height  padding-x
+ *             plus, where the component has them:
+ *               unchecked-bg  thumb-bg  thumb-size  width  dot  dot-size
+ *
+ * So `--md-outline-button-radius` and `--md-table-row-hover` are guessable, and
+ * anything that is not <surface>-<property> is a bug. Adding a themeable surface
+ * means adding one file below and one prefix to the service-side token map — not
+ * a new naming shape.
+ *
+ * The selectors match STABLE ATTRIBUTES, never utility classes: `data-slot`
+ * (emitted by every primitive), `data-variant` / `data-state` / `data-active`
+ * (emitted by the variant-bearing primitives), and `data-md-*` / `data-console-*`
+ * (put on a composite by the app shell). Style a Tailwind class here and the
+ * next class-name change breaks branding.
+ *
+ * File order below is the cascade order and matches the source it was extracted
+ * from. Later files override earlier ones at equal specificity; keep it.
+ */
+@import "./shell.css";
+@import "./top-panel.css";
+@import "./side-nav.css";
+@import "./buttons.css";
+@import "./table.css";
+@import "./surfaces.css";
+@import "./forms.css";
+@import "./toggles.css";
+@import "./listings.css";
+@import "./status-badges.css";

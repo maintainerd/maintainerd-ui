@@ -1,0 +1,17 @@
+{
+  "$comment": "The single source of truth for the UI-only rule. Read by eslint.config.js (editor + lint gate) and by tests/dependency-policy.ts (the authority, since lint can be disabled per line). Rationale lives in tests/dependency-policy.ts and the README.",
+  "banned": [
+    "@reduxjs/toolkit",
+    "react-redux",
+    "@tanstack/react-query",
+    "axios",
+    "dompurify",
+    "qrcode",
+    "react-router",
+    "react-router-dom"
+  ],
+  "bannedScopePrefixes": ["@maintainerd/"],
+  "allowedSelf": "@maintainerd/ui",
+  "optionalPeer": "react-hook-form",
+  "optionalPeerAllowedPrefix": "src/form/"
+}

@@ -1,0 +1,74 @@
+/* Brand · top panel — the app bar and every control docked in it (icon controls,
+   dropdown triggers, the profile trigger). The Create button lives in
+   buttons.css because it is a Button variant, not a bare control.
+   Contract: --md-top-panel-*, --md-top-control-*, --md-top-dropdown-*,
+   --md-top-profile-*. */
+/* Top panel */
+html[data-console-theme="active"] [data-console-top-panel] {
+  background-color: var(--md-top-panel-bg) !important;
+  border-color: var(--md-top-panel-border) !important;
+  color: var(--md-top-panel-text) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-logo-label] {
+  color: var(--md-top-panel-text) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-control],
+html[data-console-theme="active"] [data-console-top-dropdown-trigger],
+html[data-console-theme="active"] [data-console-top-profile-trigger] {
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html[data-console-theme="active"] [data-console-top-control] {
+  height: var(--md-top-control-height) !important;
+  min-width: var(--md-top-control-height) !important;
+  background-color: var(--md-top-control-bg) !important;
+  border-color: var(--md-top-control-border) !important;
+  border-width: var(--md-top-control-border-width) !important;
+  border-radius: var(--md-top-control-radius) !important;
+  color: var(--md-top-control-text) !important;
+  font-size: var(--md-top-control-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-control]:hover,
+html[data-console-theme="active"] [data-console-top-control][data-state="open"],
+html[data-console-theme="active"] [data-console-top-control]:active {
+  background-color: var(--md-top-control-hover) !important;
+  color: var(--md-top-panel-text) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-dropdown-trigger] {
+  height: var(--md-top-dropdown-height) !important;
+  background-color: var(--md-top-dropdown-bg) !important;
+  border-color: var(--md-top-dropdown-border) !important;
+  border-width: var(--md-top-dropdown-border-width) !important;
+  border-radius: var(--md-top-dropdown-radius) !important;
+  color: var(--md-top-dropdown-text) !important;
+  font-size: var(--md-top-dropdown-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-dropdown-trigger]:hover,
+html[data-console-theme="active"] [data-console-top-dropdown-trigger][data-state="open"],
+html[data-console-theme="active"] [data-console-top-dropdown-trigger]:active {
+  background-color: var(--md-top-dropdown-hover) !important;
+  color: var(--md-top-panel-text) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-profile-trigger] {
+  height: var(--md-top-profile-height) !important;
+  background-color: var(--md-top-profile-bg) !important;
+  border-color: var(--md-top-profile-border) !important;
+  border-width: var(--md-top-profile-border-width) !important;
+  border-radius: var(--md-top-profile-radius) !important;
+  color: var(--md-top-profile-text) !important;
+  font-size: var(--md-top-profile-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-top-profile-trigger]:hover,
+html[data-console-theme="active"] [data-console-top-profile-trigger][data-state="open"],
+html[data-console-theme="active"] [data-console-top-profile-trigger]:active {
+  background-color: var(--md-top-profile-hover) !important;
+  color: var(--md-top-panel-text) !important;
+}

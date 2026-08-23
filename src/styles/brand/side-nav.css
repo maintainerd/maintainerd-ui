@@ -1,0 +1,87 @@
+/* Brand · side navigation — the sidebar surface, section labels, items and sub
+   items, each with its own active state. Active is keyed off data-active="true"
+   set by the nav component, never off a router class.
+   Contract: --md-side-panel-*, --md-sidebar-{section,item,sub-item}[-active]-*. */
+/* Side navigation */
+html[data-console-theme="active"] [data-console-sidebar] [data-sidebar="sidebar"],
+html[data-console-theme="active"] [data-console-sidebar] [data-slot="sidebar-content"] {
+  background-color: var(--md-side-panel-bg) !important;
+  border-color: var(--md-side-panel-border) !important;
+  color: var(--sidebar-foreground) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-section] {
+  height: var(--md-sidebar-section-height) !important;
+  background-color: var(--md-sidebar-section-bg) !important;
+  border-color: var(--md-sidebar-section-border) !important;
+  border-width: var(--md-sidebar-section-border-width) !important;
+  border-radius: var(--md-sidebar-section-radius) !important;
+  color: var(--md-sidebar-section-text) !important;
+  font-size: var(--md-sidebar-section-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-item] {
+  height: var(--md-sidebar-item-height) !important;
+  background-color: var(--md-sidebar-item-bg) !important;
+  border-color: var(--md-sidebar-item-border) !important;
+  border-width: var(--md-sidebar-item-border-width) !important;
+  border-radius: var(--md-sidebar-item-radius) !important;
+  color: var(--md-sidebar-item-text) !important;
+  font-size: var(--md-sidebar-item-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-item] > svg {
+  color: var(--md-side-panel-item-icon) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-item]:hover {
+  background-color: var(--md-sidebar-item-hover) !important;
+  color: var(--md-side-panel-item-hover-text) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-item]:hover > svg {
+  color: var(--md-side-panel-item-icon-hover) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-item][data-active="true"] {
+  height: var(--md-sidebar-item-active-height) !important;
+  background-color: var(--md-sidebar-item-active-bg) !important;
+  border-color: var(--md-sidebar-item-active-border) !important;
+  border-width: var(--md-sidebar-item-active-border-width) !important;
+  border-radius: var(--md-sidebar-item-active-radius) !important;
+  color: var(--md-sidebar-item-active-text) !important;
+  font-size: var(--md-sidebar-item-active-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-item][data-active="true"] > svg {
+  color: var(--md-side-panel-item-active-icon) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-chevron] {
+  color: var(--md-side-panel-chevron) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-sub-item] {
+  height: var(--md-sidebar-sub-item-height) !important;
+  background-color: var(--md-sidebar-sub-item-bg) !important;
+  border-color: var(--md-sidebar-sub-item-border) !important;
+  border-width: var(--md-sidebar-sub-item-border-width) !important;
+  border-radius: var(--md-sidebar-sub-item-radius) !important;
+  color: var(--md-sidebar-sub-item-text) !important;
+  font-size: var(--md-sidebar-sub-item-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-sub-item]:hover {
+  background-color: var(--md-sidebar-sub-item-hover) !important;
+  color: var(--md-side-panel-item-hover-text) !important;
+}
+
+html[data-console-theme="active"] [data-console-sidebar-sub-item][data-active="true"] {
+  height: var(--md-sidebar-sub-item-active-height) !important;
+  background-color: var(--md-sidebar-sub-item-active-bg) !important;
+  border-color: var(--md-sidebar-sub-item-active-border) !important;
+  border-width: var(--md-sidebar-sub-item-active-border-width) !important;
+  border-radius: var(--md-sidebar-sub-item-active-radius) !important;
+  color: var(--md-sidebar-sub-item-active-text) !important;
+  font-size: var(--md-sidebar-sub-item-active-font-size) !important;
+}

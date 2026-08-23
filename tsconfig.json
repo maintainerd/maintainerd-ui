@@ -1,0 +1,50 @@
+{
+  /* One project, not auth's app/node split. auth splits so its Vite config is
+     checked without DOM libs; here the gate is a single `tsc --noEmit` that must
+     actually cover src, tests, the harness and the build config — a solution-style
+     root with `files: []` would silently check nothing. Every strictness flag
+     below is copied from auth's tsconfig.app.json. */
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["node", "vite/client", "vitest/globals"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+
+    /* The harness consumes the library by its published specifier, so it
+       exercises the real export map rather than reaching into src/ by path.
+       Mirrors the alias in vite.harness.config.ts. */
+    "baseUrl": ".",
+    "paths": {
+      "@maintainerd/ui": ["./src/index.ts"],
+      "@maintainerd/ui/form": ["./src/form/index.ts"]
+    }
+  },
+  "include": [
+    "src",
+    "tests",
+    "harness",
+    "scripts",
+    "vite.config.ts",
+    "vite.harness.config.ts",
+    "eslint.config.js"
+  ]
+}

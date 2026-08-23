@@ -1,0 +1,43 @@
+/* Layer 1b — the light-mode default palette.
+ *
+ * Maintainerd console theme. The supporting palette stays neutral, with only a
+ * slight cool cast so shared surfaces sit comfortably beside the blue primary.
+ *
+ * These are DEFAULTS, not a tenant's branding. The library never reads, fetches
+ * or stores brand values; a service overrides these names at higher specificity
+ * (or inline on <html>) and every component follows.
+ */
+:root {
+  --radius: 3px;
+  --background: #f6f7f9;
+  --foreground: #1f252e;
+  --card: #ffffff;
+  --card-foreground: #1f252e;
+  --popover: #ffffff;
+  --popover-foreground: #1f252e;
+  --primary: oklch(0.546 0.245 262.881); /* blue-600 */
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: #eef1f5;
+  --secondary-foreground: #2d3748;
+  --muted: #f0f2f5;
+  --muted-foreground: #647084;
+  --accent: #e9edf3;
+  --accent-foreground: #1f2937;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dce1e8;
+  --input: #d1d8e2;
+  --ring: oklch(0.546 0.245 262.881); /* blue focus ring */
+  --chart-1: oklch(0.546 0.245 262.881); /* blue ramp: blue-600 → blue-200 */
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.707 0.165 254.624);
+  --chart-4: oklch(0.809 0.105 251.813);
+  --chart-5: oklch(0.882 0.059 254.128);
+  --sidebar: #f6f7f9;
+  --sidebar-foreground: #1f252e;
+  --sidebar-primary: oklch(0.546 0.245 262.881); /* blue-600 */
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: #eef2f7;
+  --sidebar-accent-foreground: #1f2937;
+  --sidebar-border: #cfd6e0;
+  --sidebar-ring: oklch(0.546 0.245 262.881); /* blue-600 */
+}

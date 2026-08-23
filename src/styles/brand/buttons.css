@@ -1,0 +1,202 @@
+/* Brand · buttons and page actions — one block per Button variant, then the
+   named page-level action buttons (back, filter, export, details menu) that
+   reuse the outline/ghost token sets rather than inventing their own.
+   Contract: --md-button-*, --md-outline-button-*, --md-ghost-button-*,
+   --md-top-create-*. */
+/* Buttons and actions */
+html[data-console-theme="active"] [data-slot="button"][data-variant="default"] {
+  background-color: var(--md-button-primary-bg) !important;
+  border-color: var(--md-button-primary-border) !important;
+  border-width: var(--md-button-primary-border-width) !important;
+  border-radius: var(--md-button-primary-radius) !important;
+  color: var(--md-button-primary-text) !important;
+  font-size: var(--md-button-primary-font-size) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="default"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-button-primary-height) !important;
+  padding-inline: var(--md-button-primary-padding-x) !important;
+  font-size: var(--md-button-primary-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="default"]:not([data-size^="icon"]):hover {
+  background-color: var(--md-button-primary-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="secondary"] {
+  background-color: var(--md-button-secondary-bg) !important;
+  border-color: var(--md-button-secondary-border) !important;
+  border-width: var(--md-button-secondary-border-width) !important;
+  border-radius: var(--md-button-secondary-radius) !important;
+  color: var(--md-button-secondary-text) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="outline"] {
+  background-color: var(--md-outline-button-bg) !important;
+  border-color: var(--md-outline-button-border) !important;
+  border-width: var(--md-outline-button-border-width) !important;
+  border-radius: var(--md-outline-button-radius) !important;
+  color: var(--md-outline-button-text) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="secondary"]:not([data-size^="icon"]):not([class*="h-"]),
+html[data-console-theme="active"] [data-slot="button"][data-variant="outline"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-button-secondary-height) !important;
+  padding-inline: var(--md-button-secondary-padding-x) !important;
+  font-size: var(--md-button-secondary-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="outline"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-outline-button-height) !important;
+  padding-inline: var(--md-outline-button-padding-x) !important;
+  font-size: var(--md-outline-button-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="secondary"]:hover {
+  background-color: var(--md-button-secondary-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="outline"]:hover {
+  background-color: var(--md-outline-button-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="destructive"] {
+  background-color: var(--md-button-destructive-bg) !important;
+  border-color: var(--md-button-destructive-border) !important;
+  border-width: var(--md-button-destructive-border-width) !important;
+  border-radius: var(--md-button-destructive-radius) !important;
+  color: var(--md-button-destructive-text) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="destructive"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-button-destructive-height) !important;
+  padding-inline: var(--md-button-destructive-padding-x) !important;
+  font-size: var(--md-button-destructive-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="destructive"]:hover {
+  background-color: var(--md-button-destructive-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][class*="text-destructive"] {
+  color: var(--destructive) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][class*="text-destructive"]:hover {
+  color: var(--destructive) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="ghost"] {
+  background-color: var(--md-ghost-button-bg) !important;
+  border-color: var(--md-ghost-button-border) !important;
+  border-width: var(--md-ghost-button-border-width) !important;
+  border-radius: var(--md-ghost-button-radius) !important;
+  color: var(--md-ghost-button-text) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="ghost"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-ghost-button-height) !important;
+  padding-inline: var(--md-ghost-button-padding-x) !important;
+  font-size: var(--md-ghost-button-font-size) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-variant="ghost"]:hover {
+  background-color: var(--md-ghost-button-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-console-top-create-button] {
+  height: var(--md-top-create-height) !important;
+  padding-inline: var(--md-top-create-padding-x) !important;
+  background-color: var(--md-top-create-bg) !important;
+  border-color: var(--md-top-create-border) !important;
+  border-width: var(--md-top-create-border-width) !important;
+  border-radius: var(--md-top-create-radius) !important;
+  color: var(--md-top-create-text) !important;
+  font-size: var(--md-top-create-font-size) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-slot="button"][data-console-top-create-button]:hover,
+html[data-console-theme="active"] [data-slot="button"][data-console-top-create-button][data-state="open"] {
+  background-color: var(--md-top-create-hover) !important;
+}
+
+html[data-console-theme="active"] [data-md-back-button],
+html[data-console-theme="active"] [data-md-icon-action-button] {
+  background-color: var(--md-ghost-button-bg) !important;
+  border-color: var(--md-ghost-button-border) !important;
+  border-width: var(--md-ghost-button-border-width) !important;
+  border-radius: var(--md-ghost-button-radius) !important;
+  color: var(--md-ghost-button-text) !important;
+  font-size: var(--md-ghost-button-font-size) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html[data-console-theme="active"] [data-md-back-button] {
+  height: var(--md-ghost-button-height) !important;
+  padding-inline: var(--md-ghost-button-padding-x) !important;
+}
+
+html[data-console-theme="active"] [data-md-icon-action-button] {
+  height: var(--md-ghost-button-height) !important;
+  width: var(--md-ghost-button-height) !important;
+}
+
+html[data-console-theme="active"] [data-md-back-button]:hover,
+html[data-console-theme="active"] [data-md-icon-action-button]:hover,
+html[data-console-theme="active"] [data-md-icon-action-button][data-state="open"] {
+  background-color: var(--md-ghost-button-hover) !important;
+}
+
+html[data-console-theme="active"] [data-md-action-button]:not([class*="h-"]),
+html[data-console-theme="active"] [data-md-filter-button],
+html[data-console-theme="active"] [data-md-export-button],
+html[data-console-theme="active"] [data-md-details-edit-button] {
+  height: var(--md-outline-button-height) !important;
+  padding-inline: var(--md-outline-button-padding-x) !important;
+  background-color: var(--md-outline-button-bg) !important;
+  border-color: var(--md-outline-button-border) !important;
+  border-width: var(--md-outline-button-border-width) !important;
+  border-radius: var(--md-outline-button-radius) !important;
+  color: var(--md-outline-button-text) !important;
+  font-size: var(--md-outline-button-font-size) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html[data-console-theme="active"] [data-md-action-button]:hover,
+html[data-console-theme="active"] [data-md-action-button][data-state="open"],
+html[data-console-theme="active"] [data-md-filter-button]:hover,
+html[data-console-theme="active"] [data-md-filter-button][data-state="open"],
+html[data-console-theme="active"] [data-md-export-button]:hover,
+html[data-console-theme="active"] [data-md-export-button][data-state="open"],
+html[data-console-theme="active"] [data-md-details-edit-button]:hover {
+  background-color: var(--md-outline-button-hover) !important;
+}
+
+html[data-console-theme="active"] [data-md-details-menu-button] {
+  height: var(--md-outline-button-height) !important;
+  width: var(--md-outline-button-height) !important;
+  padding-inline: 0 !important;
+  background-color: var(--md-outline-button-bg) !important;
+  border-color: var(--md-outline-button-border) !important;
+  border-width: var(--md-outline-button-border-width) !important;
+  border-radius: var(--md-outline-button-radius) !important;
+  color: var(--md-outline-button-text) !important;
+  font-size: var(--md-outline-button-font-size) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html[data-console-theme="active"] [data-md-details-menu-button]:hover,
+html[data-console-theme="active"] [data-md-details-menu-button][data-state="open"] {
+  background-color: var(--md-outline-button-hover) !important;
+}

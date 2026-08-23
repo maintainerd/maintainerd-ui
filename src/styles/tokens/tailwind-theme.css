@@ -1,0 +1,49 @@
+/* Layer 1a — the Tailwind bridge.
+   Maps the semantic variables declared in palette.css onto Tailwind's --color-*
+   namespace so `bg-card`, `text-muted-foreground`, `border-border` etc. resolve.
+   `inline` means Tailwind substitutes the var() reference rather than the value,
+   which is what lets a runtime override of --card repaint every bg-card. */
+
+/* Class-based dark mode instead of Tailwind's default prefers-color-scheme, so
+   the consumer decides when .dark applies. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Flat design: everything settles at a 3px radius (no big rounded edges).
+     rounded-full / pill shapes are unaffected (they don't derive from --radius). */
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}

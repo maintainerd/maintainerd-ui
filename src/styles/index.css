@@ -1,0 +1,40 @@
+/*
+ * @maintainerd/ui — the complete stylesheet.
+ *
+ * Import this AFTER `@import "tailwindcss";` in your own CSS entry:
+ *
+ *   @import "tailwindcss";
+ *   @import "@maintainerd/ui/styles.css";
+ *
+ * Tailwind itself is deliberately NOT imported here. A library that pulls in
+ * Tailwind would fight the consumer's own copy (duplicate preflight, two
+ * @theme blocks, two utility sets). tw-animate-css IS imported, because the
+ * overlay primitives (dialog, sheet, popover, dropdown, tooltip, select) name
+ * its animate-in / slide-in-from-* utilities directly and are broken without it.
+ *
+ * Layer order below is load-bearing — it is a dependency order, and it is also
+ * the override order. Later layers win at equal specificity.
+ *
+ *   tokens/  what a value IS      — variable declarations, no selectors but :root
+ *   base/    what the document IS — element defaults and browser quirk fixes
+ *   brand/   what a component IS  — the --md-* contract, one file per surface
+ *
+ * To retheme, redeclare tokens/ variables at higher specificity. To rebrand a
+ * single surface at runtime, set that surface's --md-* variables (see
+ * brand/index.css for the naming rule) and put data-console-theme="active" on
+ * <html>. Never edit these files in a consumer; they are replaced on upgrade.
+ */
+@import "tw-animate-css";
+
+@import "./tokens/tailwind-theme.css";
+@import "./tokens/palette.css";
+@import "./tokens/palette-dark.css";
+@import "./base/globals.css";
+@import "./base/browser.css";
+@import "./brand/index.css";
+
+/* Tailwind skips node_modules when auto-detecting sources, so the utility
+   classes baked into this package's components would never be generated in a
+   consumer's build. This path is relative to THIS file, which resolves to the
+   package's own source in dev and to dist/ once published — correct in both. */
+@source "../";

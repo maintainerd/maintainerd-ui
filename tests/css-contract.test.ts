@@ -1,0 +1,163 @@
+/**
+ * The stylesheets are a published contract, not implementation detail: three
+ * consoles set --md-* variables and expect this library to read them, and every
+ * component's Tailwind classes resolve through the tokens/ palette. Renaming a
+ * variable or dropping a rule is a silent, invisible-in-CI regression — the
+ * build still passes and the UI just stops being branded. Hence these tests.
+ */
+import { readFileSync, readdirSync } from "node:fs"
+import { join, resolve } from "node:path"
+import { describe, expect, it } from "vitest"
+
+// process.cwd() rather than import.meta.url: under the jsdom environment
+// import.meta.url is not a file:// URL. Vitest roots the run at the project
+// directory, and the assertion below fails loudly if that ever changes.
+const ROOT = resolve(process.cwd())
+const STYLES = join(ROOT, "src", "styles")
+const BRAND = join(STYLES, "brand")
+
+/**
+ * These files document the contract in prose, and the prose names variables and
+ * at-rules ("--md-status-<status>-*", '@import "tailwindcss"'). Every assertion
+ * below is about RULES, so comments are stripped first — otherwise the docs
+ * would fail the tests that exist to protect what the docs describe.
+ */
+const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "")
+
+const read = (...segments: string[]) => stripComments(readFileSync(join(...segments), "utf8"))
+
+/** The brand group files, excluding their index. */
+const brandFiles = readdirSync(BRAND)
+  .filter((name) => name.endsWith(".css") && name !== "index.css")
+  .sort()
+
+const brandCss = brandFiles.map((name) => read(BRAND, name)).join("\n")
+const allCss = [
+  read(STYLES, "index.css"),
+  read(STYLES, "tokens", "tailwind-theme.css"),
+  read(STYLES, "tokens", "palette.css"),
+  read(STYLES, "tokens", "palette-dark.css"),
+  read(STYLES, "base", "globals.css"),
+  read(STYLES, "base", "browser.css"),
+  read(BRAND, "index.css"),
+  brandCss,
+].join("\n")
+
+function mdVariablesIn(css: string): Set<string> {
+  return new Set(css.match(/--md-[a-z0-9-]+/g) ?? [])
+}
+
+const expectedContract = new Set(
+  read(ROOT, "tests", "fixtures", "md-variable-contract.txt")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith("#")),
+)
+
+describe("--md-* branding contract", () => {
+  it("reads exactly the variable names the auth console defines", () => {
+    const actual = mdVariablesIn(allCss)
+
+    const missing = [...expectedContract].filter((name) => !actual.has(name)).sort()
+    const extra = [...actual].filter((name) => !expectedContract.has(name)).sort()
+
+    expect({ missing, extra }).toEqual({ missing: [], extra: [] })
+  })
+
+  it("declares no --md-* value — the contract is names only", () => {
+    // A `--md-…: <value>` declaration anywhere would be this library shipping a
+    // tenant's branding. The one legal shape is the status-badge indirection,
+    // which assigns a --md-* variable FROM another --md-* variable.
+    const declarations = [...allCss.matchAll(/(--md-[a-z0-9-]+)\s*:\s*([^;]+);/g)]
+    const withLiteralValues = declarations
+      .filter(([, , value]) => !value.trim().startsWith("var("))
+      .map(([, name, value]) => `${name}: ${value.trim()}`)
+
+    expect(withLiteralValues).toEqual([])
+  })
+
+  it("scopes every brand rule to the theme attribute", () => {
+    // A brand rule that escapes html[data-console-theme="active"] would apply
+    // unbranded, overriding the palette for consumers who never opted in.
+    const offenders = brandFiles.flatMap((name) => {
+      const selectors = read(BRAND, name)
+        .split("}")
+        .map((block) => block.split("{")[0].trim())
+        .filter((selector) => selector.length > 0)
+
+      return selectors
+        .filter((selector) => !selector.includes('html[data-console-theme="active"]'))
+        .map((selector) => `${name}: ${selector}`)
+    })
+
+    expect(offenders).toEqual([])
+  })
+})
+
+describe("stylesheet layering", () => {
+  it("imports the layers in dependency order from one entry", () => {
+    const entry = read(STYLES, "index.css")
+    const imports = [...entry.matchAll(/@import\s+"([^"]+)"/g)].map((match) => match[1])
+
+    expect(imports).toEqual([
+      "tw-animate-css",
+      "./tokens/tailwind-theme.css",
+      "./tokens/palette.css",
+      "./tokens/palette-dark.css",
+      "./base/globals.css",
+      "./base/browser.css",
+      "./brand/index.css",
+    ])
+  })
+
+  it("never imports Tailwind itself", () => {
+    // A library that imports tailwindcss duplicates the consumer's preflight and
+    // theme, and the duplication is only visible in a browser.
+    expect(allCss).not.toMatch(/@import\s+"tailwindcss"/)
+  })
+
+  it("registers itself as a Tailwind source", () => {
+    // Without this, Tailwind's node_modules exclusion means none of the utility
+    // classes baked into these components are generated in a consumer's build.
+    expect(read(STYLES, "index.css")).toMatch(/@source\s+"\.\.\/"/)
+  })
+
+  it("lists every brand group file in brand/index.css, in cascade order", () => {
+    const imports = [...read(BRAND, "index.css").matchAll(/@import\s+"\.\/([^"]+)"/g)].map(
+      (match) => match[1],
+    )
+
+    // Order is the extracted-from-auth order and is load-bearing: later files
+    // override earlier ones at equal specificity.
+    expect(imports).toEqual([
+      "shell.css",
+      "top-panel.css",
+      "side-nav.css",
+      "buttons.css",
+      "table.css",
+      "surfaces.css",
+      "forms.css",
+      "toggles.css",
+      "listings.css",
+      "status-badges.css",
+    ])
+    expect([...imports].sort()).toEqual(brandFiles)
+  })
+
+  it("keeps the semantic palette and its dark counterpart in step", () => {
+    // A variable that exists only in light mode renders as `unset` in dark.
+    const namesIn = (css: string) =>
+      new Set((css.match(/^\s*(--[a-z0-9-]+):/gm) ?? []).map((line) => line.trim().slice(0, -1)))
+
+    const light = namesIn(read(STYLES, "tokens", "palette.css"))
+    const dark = namesIn(read(STYLES, "tokens", "palette-dark.css"))
+
+    // --radius is a light-only structural token in the source console; it is not
+    // a colour and is not re-declared for dark mode.
+    const lightOnly = [...light].filter((name) => !dark.has(name)).sort()
+    const darkOnly = [...dark].filter((name) => !light.has(name)).sort()
+
+    expect(lightOnly).toEqual(["--radius"])
+    expect(darkOnly).toEqual([])
+  })
+})

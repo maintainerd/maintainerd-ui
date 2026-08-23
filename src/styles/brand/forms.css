@@ -1,0 +1,98 @@
+/* Brand · forms and overlays — input, textarea, select trigger, date-picker
+   trigger and the phone split control, plus the popover/select/dropdown/command
+   content surfaces (which follow the base palette, not a --md-* set, so overlays
+   stay legible under any branding).
+   Contract: --md-input-*, --md-textarea-*, --md-date-picker-*. */
+/* Forms and overlays */
+html[data-console-theme="active"] [data-slot="input"],
+html[data-console-theme="active"] [data-slot="select-trigger"],
+html[data-console-theme="active"] [data-md-column-dropdown-trigger],
+html[data-console-theme="active"] [data-md-input-button] {
+  height: var(--md-input-height) !important;
+  background-color: var(--md-input-bg) !important;
+  border-color: var(--md-input-border) !important;
+  border-width: var(--md-input-border-width) !important;
+  border-radius: var(--md-input-radius) !important;
+  color: var(--md-input-text) !important;
+  font-size: var(--md-input-font-size) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-slot="textarea"] {
+  min-height: calc(var(--md-textarea-height) * 1.8) !important;
+  height: auto !important;
+  background-color: var(--md-textarea-bg) !important;
+  border-color: var(--md-textarea-border) !important;
+  border-width: var(--md-textarea-border-width) !important;
+  border-radius: var(--md-textarea-radius) !important;
+  color: var(--md-textarea-text) !important;
+  font-size: var(--md-textarea-font-size) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-slot="input"]:hover,
+html[data-console-theme="active"] [data-slot="select-trigger"]:hover,
+html[data-console-theme="active"] [data-md-column-dropdown-trigger]:hover,
+html[data-console-theme="active"] [data-md-column-dropdown-trigger][data-state="open"],
+html[data-console-theme="active"] [data-md-input-button]:hover,
+html[data-console-theme="active"] [data-md-input-button][data-state="open"] {
+  background-color: var(--md-input-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="textarea"]:hover {
+  background-color: var(--md-textarea-hover) !important;
+}
+
+html[data-console-theme="active"] [data-md-date-picker-trigger] {
+  height: var(--md-date-picker-height) !important;
+  background-color: var(--md-date-picker-bg) !important;
+  border-color: var(--md-date-picker-border) !important;
+  border-width: var(--md-date-picker-border-width) !important;
+  border-radius: var(--md-date-picker-radius) !important;
+  color: var(--md-date-picker-text) !important;
+  font-size: var(--md-date-picker-font-size) !important;
+  border-style: solid !important;
+}
+
+html[data-console-theme="active"] [data-md-date-picker-trigger]:hover,
+html[data-console-theme="active"] [data-md-date-picker-trigger][data-state="open"] {
+  background-color: var(--md-date-picker-hover) !important;
+}
+
+html[data-console-theme="active"] [data-slot="calendar"] {
+  background-color: var(--md-date-picker-bg) !important;
+  color: var(--md-date-picker-text) !important;
+}
+
+html[data-console-theme="active"] [data-md-phone-country-trigger] {
+  height: var(--md-input-height) !important;
+  background-color: var(--md-input-bg) !important;
+  border-color: var(--md-input-border) !important;
+  border-width: var(--md-input-border-width) !important;
+  border-right-width: 0 !important;
+  border-radius: var(--md-input-radius) 0 0 var(--md-input-radius) !important;
+  color: var(--md-input-text) !important;
+}
+
+html[data-console-theme="active"] [data-md-phone-country-trigger]:hover {
+  background-color: var(--md-input-hover) !important;
+}
+
+html[data-console-theme="active"] [data-md-phone-local-input] {
+  border-radius: 0 var(--md-input-radius) var(--md-input-radius) 0 !important;
+}
+
+html[data-console-theme="active"] [data-slot="select-content"],
+html[data-console-theme="active"] [data-slot="popover-content"],
+html[data-console-theme="active"] [data-slot="dropdown-menu-content"] {
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+html[data-console-theme="active"] [data-slot="select-item"]:focus,
+html[data-console-theme="active"] [data-slot="dropdown-menu-item"]:focus,
+html[data-console-theme="active"] [data-slot="command-item"][data-selected="true"] {
+  background-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}

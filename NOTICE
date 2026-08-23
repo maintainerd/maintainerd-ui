@@ -1,0 +1,10 @@
+Maintainerd UI
+Copyright 2026 Reyco Seguma
+
+Maintainerd UI was originally created by Reyco Seguma.
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for details.
+
+Portions of this product were extracted from the Maintainerd Auth Console,
+also Copyright 2026 Reyco Seguma and licensed under the Apache License,
+Version 2.0. The component primitives derive from shadcn/ui (MIT).
