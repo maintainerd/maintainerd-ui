@@ -161,3 +161,24 @@ describe("stylesheet layering", () => {
     expect(darkOnly).toEqual([])
   })
 })
+
+describe("focus and invalid states (UIX-203)", () => {
+  const forms = read(BRAND, "forms.css")
+
+  it("lets focus and aria-invalid repaint the !important resting border", () => {
+    expect(forms).toMatch(/\):focus-visible\s*\{\s*border-color:\s*var\(--ring\)\s*!important;/)
+    expect(forms).toMatch(/\)\[aria-invalid="true"\]\s*\{\s*border-color:\s*var\(--destructive\)\s*!important;/)
+    // Invalid comes after focus so an invalid field keeps its red border while focused.
+    expect(forms.indexOf("[aria-invalid")).toBeGreaterThan(forms.indexOf(":focus-visible"))
+  })
+
+  it("never uses a half-alpha or 3px focus ring in a primitive", () => {
+    const ui = join(ROOT, "src", "components", "ui")
+    const sources = readdirSync(ui)
+      .filter((name) => name.endsWith(".tsx") && !name.endsWith(".test.tsx"))
+      .map((name) => readFileSync(join(ui, name), "utf8"))
+      .join("\n")
+    expect(sources).not.toMatch(/ring-ring\/50|ring-\[3px\]|ring-destructive\/(20|40)/)
+    expect(read(STYLES, "base", "globals.css")).not.toMatch(/outline-ring\/50/)
+  })
+})
