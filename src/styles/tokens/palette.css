@@ -46,4 +46,15 @@
   --primary-active: #1e40af;
   --destructive-hover: #a92321;
   --destructive-foreground: #ffffff;
+  --destructive-subtle: #fef2f1;
+  --destructive-text: #b72725;
+  --success: #2b9667;
+  --success-subtle: #e9f8ef;
+  --success-text: #1d6746;
+  --warning: #c97a26;
+  --warning-subtle: #fef4df;
+  --warning-text: #864e18;
+  --info: #2563eb;
+  --info-subtle: #eef4fe;
+  --info-text: #224bb2;
 }
