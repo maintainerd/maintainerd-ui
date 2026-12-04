@@ -81,4 +81,17 @@ describe("Button", () => {
     expect(link).toHaveAttribute("data-variant", "outline")
     expect(screen.queryByRole("button")).toBeNull()
   })
+
+  it.each([
+    ["default", ["hover:bg-primary-hover", "active:bg-primary-active"]],
+    ["secondary", ["hover:bg-accent", "active:bg-selected"]],
+    ["outline", ["hover:bg-accent", "active:bg-selected"]],
+    ["ghost", ["hover:bg-accent", "active:bg-selected"]],
+    ["destructive", ["text-destructive-foreground", "hover:bg-destructive-hover", "active:brightness-95"]],
+  ] as const)("%s has distinct hover and pressed states (UIX-206)", (variant, classes) => {
+    render(<Button variant={variant}>Go</Button>)
+    const button = screen.getByRole("button", { name: "Go" })
+    for (const c of classes) expect(button).toHaveClass(c)
+    expect(button.className).not.toMatch(/bg-(primary|secondary|destructive)\/\d/)
+  })
 })

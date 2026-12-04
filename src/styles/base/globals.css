@@ -13,4 +13,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Reduced motion (UIX-206): pulses and spinners hold still. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse,
+    .animate-spin {
+      animation: none;
+    }
+  }
 }

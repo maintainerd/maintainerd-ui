@@ -11,10 +11,19 @@
 @theme inline {
   /* Flat design: everything settles at a 3px radius (no big rounded edges).
      rounded-full / pill shapes are unaffected (they don't derive from --radius). */
+  --radius-xs: 3px;
   --radius-sm: 3px;
   --radius-md: 3px;
   --radius-lg: 3px;
   --radius-xl: 3px;
+  /* Three elevation steps (UIX-206): every shadow-* utility maps onto them. */
+  --shadow-2xs: var(--elevation-sm);
+  --shadow-xs: var(--elevation-sm);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-xl: var(--elevation-lg);
+  --shadow-2xl: var(--elevation-lg);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

@@ -59,4 +59,23 @@ describe("Table", () => {
     )
     expect(screen.getByRole("row")).toHaveAttribute("data-state", "selected")
   })
+
+  it("right-aligns numeric columns with tabular figures and mutes the header (UIX-206)", () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead data-numeric>Count</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell data-numeric>42</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+    expect(screen.getByRole("columnheader")).toHaveClass("text-muted-foreground", "data-[numeric]:text-right")
+    expect(screen.getByRole("cell")).toHaveClass("data-[numeric]:tabular-nums", "data-[numeric]:text-right")
+  })
 })

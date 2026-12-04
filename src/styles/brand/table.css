@@ -59,3 +59,17 @@ html[data-console-theme="active"] [data-slot="table-cell"] {
   color: var(--md-table-cell-text) !important;
   font-size: var(--md-table-cell-font-size) !important;
 }
+
+/* Selected rows and numeric columns (UIX-206). */
+html[data-console-theme="active"] [data-slot="table-row"][data-state="selected"] {
+  background-color: var(--selected) !important;
+}
+
+html[data-console-theme="active"] :is([data-slot="table-cell"], [data-slot="table-head"])[data-numeric] {
+  font-variant-numeric: tabular-nums;
+  text-align: right !important;
+}
+
+html[data-console-theme="active"] [data-slot="table-header"] [data-slot="table-row"] {
+  border-bottom-color: var(--border-strong) !important;
+}

@@ -200,3 +200,9 @@ html[data-console-theme="active"] [data-md-details-menu-button]:hover,
 html[data-console-theme="active"] [data-md-details-menu-button][data-state="open"] {
   background-color: var(--md-outline-button-hover) !important;
 }
+
+/* Pressed state (UIX-206): one rule for every branded button variant, so a
+   tenant colour darkens on press without a per-variant --md-* token. */
+html[data-console-theme="active"] [data-slot="button"]:active:not(:disabled) {
+  filter: brightness(0.94);
+}
