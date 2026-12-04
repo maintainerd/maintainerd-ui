@@ -1,0 +1,57 @@
+/**
+ * The token files must keep every pair the components render at WCAG 2.2 AA
+ * (DESIGN-SYSTEM.md 3.5; port of contrast_check.py's proposed pairs).
+ */
+import { readFileSync } from "node:fs"
+import { join, resolve } from "node:path"
+import { describe, expect, it } from "vitest"
+import { contrastRatio } from "../src/lib/contrast"
+
+const TOKENS = join(resolve(process.cwd()), "src", "styles", "tokens")
+
+function tokens(file: string): Record<string, string> {
+  const css = readFileSync(join(TOKENS, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
+  return Object.fromEntries([...css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1].slice(2), m[2].trim()]))
+}
+
+const TEXT = 4.5
+const UI = 3
+
+// [foreground, background, minimum]
+const PAIRS: [string, string, number][] = [
+  ["foreground", "background", TEXT],
+  ["foreground", "card", TEXT],
+  ["foreground", "popover", TEXT],
+  ["accent-foreground", "accent", TEXT],
+  ["foreground", "selected", TEXT],
+  ["muted-foreground", "background", TEXT],
+  ["muted-foreground", "card", TEXT],
+  ["muted-foreground", "muted", TEXT],
+  ["muted-foreground", "accent", TEXT],
+  ["muted-foreground", "selected", TEXT],
+  ["secondary-foreground", "secondary", TEXT],
+  ["primary-foreground", "primary", TEXT],
+  ["primary-foreground", "primary-hover", TEXT],
+  ["primary-foreground", "primary-active", TEXT],
+  ["primary", "card", TEXT],
+  ["primary", "background", TEXT],
+  ["destructive-foreground", "destructive", TEXT],
+  ["destructive-foreground", "destructive-hover", TEXT],
+  ["input", "card", UI],
+  ["input", "background", UI],
+  ["card", "input", UI],
+  ["ring", "card", UI],
+  ["ring", "background", UI],
+  ["ring", "popover", UI],
+]
+
+describe.each([
+  ["light", "palette.css"],
+])("%s palette meets WCAG 2.2 AA", (_mode, file) => {
+  const t = tokens(file)
+  it.each(PAIRS)("%s on %s", (fg, bg, min) => {
+    expect(t[fg], fg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(t[bg], bg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(contrastRatio(t[fg], t[bg])).toBeGreaterThanOrEqual(min)
+  })
+})

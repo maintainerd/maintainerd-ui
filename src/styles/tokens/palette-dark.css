@@ -32,4 +32,10 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858); /* slate-50 */
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.623 0.214 259.815); /* blue-500 */
+  --selected: #283040;
+  --border-strong: #3b4048;
+  --primary-hover: #8eb4fb;
+  --primary-active: #6593eb;
+  --destructive-hover: #f58b84;
+  --destructive-foreground: #1d0c0b;
 }
