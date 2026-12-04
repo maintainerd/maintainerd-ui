@@ -20,4 +20,13 @@
       animation: none;
     }
   }
+  /* RouteProgress indeterminate bar (UIX-208). */
+  @keyframes md-route-progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(340%);
+    }
+  }
 }
