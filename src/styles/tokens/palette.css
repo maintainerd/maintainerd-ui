@@ -8,6 +8,7 @@
  * (or inline on <html>) and every component follows.
  */
 :root {
+  color-scheme: light;
   --radius: 3px;
   --background: #f6f7f9;
   --foreground: #1f252e;

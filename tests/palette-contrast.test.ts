@@ -47,6 +47,7 @@ const PAIRS: [string, string, number][] = [
 
 describe.each([
   ["light", "palette.css"],
+  ["dark", "palette-dark.css"],
 ])("%s palette meets WCAG 2.2 AA", (_mode, file) => {
   const t = tokens(file)
   it.each(PAIRS)("%s on %s", (fg, bg, min) => {
