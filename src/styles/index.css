@@ -32,6 +32,7 @@
 @import "./base/globals.css";
 @import "./base/browser.css";
 @import "./brand/index.css";
+@import "./toast.css";
 
 /* Tailwind skips node_modules when auto-detecting sources, so the utility
    classes baked into this package's components would never be generated in a

@@ -107,6 +107,7 @@ describe("stylesheet layering", () => {
       "./base/globals.css",
       "./base/browser.css",
       "./brand/index.css",
+      "./toast.css",
     ])
   })
 
