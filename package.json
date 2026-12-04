@@ -34,6 +34,10 @@
     "NOTICE",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "//exports": "ESM only. './form' is a separate entry so the optional react-hook-form peer never enters the graph of a consumer that imports only '.'.",
   "exports": {
     ".": {
