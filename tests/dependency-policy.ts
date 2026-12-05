@@ -2,7 +2,7 @@
  * The dependency policy matcher. The list itself lives in
  * ../dependency-policy.json so eslint.config.js and this module cannot drift.
  *
- * @maintainerd/ui is a UI library. It renders; it does not fetch, store,
+ * @maintainerd/maintainerd-ui is a UI library. It renders; it does not fetch, store,
  * navigate or sanitise. Each ban is a class of dependency that, once it appears
  * in one component, forces every consuming service to adopt it:
  *

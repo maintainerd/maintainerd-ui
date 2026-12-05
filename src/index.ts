@@ -1,9 +1,9 @@
 /**
- * @maintainerd/ui — public surface.
+ * @maintainerd/maintainerd-ui — public surface.
  *
  * Nothing here reaches for data, transport or state: no store, no query client,
  * no HTTP client, no router, no react-hook-form. The RHF-bound variants are a
- * separate entry point (`@maintainerd/ui/form`) so importing a Button cannot
+ * separate entry point (`@maintainerd/maintainerd-ui/form`) so importing a Button cannot
  * pull a form library into a consumer's bundle.
  *
  * Re-exports are explicit rather than `export *` so the surface is reviewable in
@@ -167,7 +167,7 @@ export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./comp
 
 /* ── field scaffold ────────────────────────────────────────────────────────── */
 /* Presentational and RHF-free on purpose — see src/field/field-shell.tsx. The
-   RHF binding that drives it lives in `@maintainerd/ui/form`. */
+   RHF binding that drives it lives in `@maintainerd/maintainerd-ui/form`. */
 export { FieldShell } from "./field/field-shell"
 export {
   fieldControlProps,

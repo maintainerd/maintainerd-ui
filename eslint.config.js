@@ -14,7 +14,7 @@ const policy = JSON.parse(readFileSync(new URL('./dependency-policy.json', impor
 const bannedImports = [
   ...policy.banned.map((name) => ({
     name,
-    message: `${name} is banned: @maintainerd/ui is presentational. See dependency-policy.json.`,
+    message: `${name} is banned: @maintainerd/maintainerd-ui is presentational. See dependency-policy.json.`,
   })),
   {
     name: policy.optionalPeer,

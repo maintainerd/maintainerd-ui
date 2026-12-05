@@ -1,6 +1,8 @@
 # Changelog
 
-All notable changes to `@maintainerd/ui`. Newest first.
+All notable changes to `@maintainerd/maintainerd-ui`. Newest first.
+
+> Published as `@maintainerd/maintainerd-ui`. Renamed from `@maintainerd/ui` on 2026-12-05; that name is deprecated.
 
 ## 0.1.0 — unreleased
 
@@ -22,7 +24,7 @@ The foundation. Extracted from `maintainerd-auth/web/console`.
   ships separately, opt-in.
 - **Router injection** — `NavigationProvider`, `NavigationLink`, `useIsActive`,
   `defaultIsActive`. Nothing in the library depends on a router.
-- **`@maintainerd/ui/form`** — the optional react-hook-form entry point, with
+- **`@maintainerd/maintainerd-ui/form`** — the optional react-hook-form entry point, with
   `FormField` bridging a controller into `FieldShell`.
 - **Enforcement.** `dependency-policy.json` drives an ESLint
   `no-restricted-imports` rule and `tests/dependency-policy.test.ts` (source,

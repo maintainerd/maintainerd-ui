@@ -8,7 +8,7 @@
  * inline a second copy of Tailwind's output into every consumer.
  *
  * Copying also keeps the relative @import graph intact, so
- * `@maintainerd/ui/styles/brand/buttons.css` is importable on its own — that is
+ * `@maintainerd/maintainerd-ui/styles/brand/buttons.css` is importable on its own — that is
  * what makes the layering navigable rather than a single generated blob.
  */
 import { cp, mkdir, rm } from "node:fs/promises"

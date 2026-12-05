@@ -11,7 +11,7 @@
     "react-router-dom"
   ],
   "bannedScopePrefixes": ["@maintainerd/"],
-  "allowedSelf": "@maintainerd/ui",
+  "allowedSelf": "@maintainerd/maintainerd-ui",
   "optionalPeer": "react-hook-form",
   "optionalPeerAllowedPrefix": "src/form/"
 }

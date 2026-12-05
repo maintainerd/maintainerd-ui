@@ -1,6 +1,6 @@
-# Releasing @maintainerd/ui
+# Releasing @maintainerd/maintainerd-ui
 
-`@maintainerd/ui` is published to the public npm registry under the
+`@maintainerd/maintainerd-ui` is published to the public npm registry under the
 `@maintainerd` scope by `.github/workflows/release.yml`. Nobody publishes from a
 laptop.
 
@@ -41,7 +41,7 @@ targets.
 ## Upgrading a consumer
 
 ```sh
-npm install @maintainerd/ui@^0.2.0
+npm install @maintainerd/maintainerd-ui@^0.2.0
 ```
 
 Then read the changelog entries between the two versions, run the app's
@@ -50,5 +50,5 @@ stylesheet is imported once, after Tailwind:
 
 ```css
 @import "tailwindcss";
-@import "@maintainerd/ui/styles.css";
+@import "@maintainerd/maintainerd-ui/styles.css";
 ```

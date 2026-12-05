@@ -1,4 +1,4 @@
-# @maintainerd/ui
+# @maintainerd/maintainerd-ui
 
 The **UI signature of maintainerd** — the console primitives and the `--md-*`
 theme contract, extracted from the [maintainerd auth console](https://github.com/xreyc/maintainerd-auth)
@@ -18,12 +18,12 @@ library: semver, no service coupling, no tenant data.
 ## Install
 
 ```bash
-npm install @maintainerd/ui
+npm install @maintainerd/maintainerd-ui
 ```
 
 `react` and `react-dom` (19+) and `tailwindcss` (v4) are **peer dependencies** —
 you already have them. `react-hook-form` is an **optional** peer, needed only if
-you import `@maintainerd/ui/form`.
+you import `@maintainerd/maintainerd-ui/form`.
 
 ## Use
 
@@ -31,7 +31,7 @@ you import `@maintainerd/ui/form`.
 
 ```css
 @import "tailwindcss";
-@import "@maintainerd/ui/styles.css";
+@import "@maintainerd/maintainerd-ui/styles.css";
 ```
 
 That single import pulls in the whole layered stylesheet (see
@@ -41,19 +41,19 @@ would otherwise generate none of the utility classes baked into these
 components. If your build does not honour that, add it yourself:
 
 ```css
-@source "../node_modules/@maintainerd/ui/dist";
+@source "../node_modules/@maintainerd/maintainerd-ui/dist";
 ```
 
 **2. Your components:**
 
 ```tsx
-import { BrandLockup, Button, Card, CardHeader, CardTitle, Table } from "@maintainerd/ui"
+import { BrandLockup, Button, Card, CardHeader, CardTitle, Table } from "@maintainerd/maintainerd-ui"
 ```
 
 **3. Optional — the react-hook-form bridge:**
 
 ```tsx
-import { FormField } from "@maintainerd/ui/form"
+import { FormField } from "@maintainerd/maintainerd-ui/form"
 ```
 
 ### Verify it locally
@@ -117,7 +117,7 @@ so a consumer with no router needs no setup.
 
 ```tsx
 import { Link, useLocation } from "react-router-dom"
-import { NavigationProvider, type LinkComponent } from "@maintainerd/ui"
+import { NavigationProvider, type LinkComponent } from "@maintainerd/maintainerd-ui"
 
 const RouterLink: LinkComponent = ({ href, ...props }) => <Link to={href} {...props} />
 
@@ -158,17 +158,17 @@ split**:
 
 | Entry | Contains | Needs RHF |
 | --- | --- | --- |
-| `@maintainerd/ui` | every primitive, `FieldShell`, `fieldControlProps` | no |
-| `@maintainerd/ui/form` | the RHF-bound variants | yes |
+| `@maintainerd/maintainerd-ui` | every primitive, `FieldShell`, `fieldControlProps` | no |
+| `@maintainerd/maintainerd-ui/form` | the RHF-bound variants | yes |
 
 Nothing in the root entry imports `src/form/`, so a consumer that never writes
-`@maintainerd/ui/form` never resolves `react-hook-form` — the module graphs are
+`@maintainerd/maintainerd-ui/form` never resolves `react-hook-form` — the module graphs are
 disjoint, and a test asserts it.
 
 The standalone half is a real field scaffold, not a stub:
 
 ```tsx
-import { FieldShell, fieldControlProps, Input } from "@maintainerd/ui"
+import { FieldShell, fieldControlProps, Input } from "@maintainerd/maintainerd-ui"
 
 <FieldShell fieldId="client-name" label="Client name" error={error} required>
   <Input {...fieldControlProps("client-name", error)} />
@@ -178,8 +178,8 @@ import { FieldShell, fieldControlProps, Input } from "@maintainerd/ui"
 The RHF half binds a controller to exactly that scaffold:
 
 ```tsx
-import { FormField } from "@maintainerd/ui/form"
-import { Input } from "@maintainerd/ui"
+import { FormField } from "@maintainerd/maintainerd-ui/form"
+import { Input } from "@maintainerd/maintainerd-ui"
 
 <FormField name="clientName" control={control} label="Client name">
   {(field) => <Input {...field} className={field.className} />}
@@ -251,7 +251,7 @@ styles/
 
 **The layers are a dependency order and an override order.** Later wins at equal
 specificity. Each is importable on its own —
-`@maintainerd/ui/styles/brand/buttons.css` — so you can read or replace one
+`@maintainerd/maintainerd-ui/styles/brand/buttons.css` — so you can read or replace one
 surface instead of a 734-line file.
 
 ### The three layers
@@ -295,7 +295,7 @@ naming shape.
 **Overriding one thing:**
 
 ```css
-/* your app's CSS, imported after @maintainerd/ui */
+/* your app's CSS, imported after @maintainerd/maintainerd-ui */
 html[data-console-theme="active"] {
   --md-outline-button-radius: 999px;
 }

@@ -1,6 +1,6 @@
 /**
  * The react-hook-form bridge — the ONLY place in this package allowed to import
- * react-hook-form, and it is reachable only through `@maintainerd/ui/form`.
+ * react-hook-form, and it is reachable only through `@maintainerd/maintainerd-ui/form`.
  *
  * Why an optional peer at all: RHF is the one non-presentational dependency
  * worth an exception (shadcn/ui makes the same one), because the alternative is

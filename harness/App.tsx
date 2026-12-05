@@ -103,7 +103,7 @@ import {
   TooltipContent,
   TooltipTrigger,
   useIsActive,
-} from "@maintainerd/ui"
+} from "@maintainerd/maintainerd-ui"
 
 /** What a service would push onto <html> after loading a tenant's branding. */
 const SAMPLE_BRAND_VARS: Record<string, string> = {
@@ -225,7 +225,7 @@ export function App() {
         <SidebarInset>
           <header className="flex items-center gap-3 border-b px-4 py-3">
             <SidebarTrigger />
-            <span className="font-semibold">@maintainerd/ui harness</span>
+            <span className="font-semibold">@maintainerd/maintainerd-ui harness</span>
             <div className="ml-auto flex items-center gap-4">
               <Label className="gap-2">
                 <Switch checked={dark} onCheckedChange={toggleDark} />

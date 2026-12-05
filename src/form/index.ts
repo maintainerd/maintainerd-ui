@@ -1,5 +1,5 @@
 /**
- * `@maintainerd/ui/form` — the react-hook-form entry point.
+ * `@maintainerd/maintainerd-ui/form` — the react-hook-form entry point.
  *
  * Separate from the root entry so RHF stays an OPTIONAL peer: a consumer that
  * never imports this specifier never resolves react-hook-form. Everything here

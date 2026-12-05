@@ -34,8 +34,8 @@
        Mirrors the alias in vite.harness.config.ts. */
     "baseUrl": ".",
     "paths": {
-      "@maintainerd/ui": ["./src/index.ts"],
-      "@maintainerd/ui/form": ["./src/form/index.ts"]
+      "@maintainerd/maintainerd-ui": ["./src/index.ts"],
+      "@maintainerd/maintainerd-ui/form": ["./src/form/index.ts"]
     }
   },
   "include": [

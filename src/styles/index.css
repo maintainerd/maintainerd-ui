@@ -1,10 +1,10 @@
 /*
- * @maintainerd/ui — the complete stylesheet.
+ * @maintainerd/maintainerd-ui — the complete stylesheet.
  *
  * Import this AFTER `@import "tailwindcss";` in your own CSS entry:
  *
  *   @import "tailwindcss";
- *   @import "@maintainerd/ui/styles.css";
+ *   @import "@maintainerd/maintainerd-ui/styles.css";
  *
  * Tailwind itself is deliberately NOT imported here. A library that pulls in
  * Tailwind would fight the consumer's own copy (duplicate preflight, two

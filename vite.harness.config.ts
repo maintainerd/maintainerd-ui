@@ -14,7 +14,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@maintainerd/ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      "@maintainerd/maintainerd-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
     },
   },
   build: {

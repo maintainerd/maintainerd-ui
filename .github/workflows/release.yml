@@ -1,4 +1,4 @@
-# Publishes @maintainerd/ui to npm when a v* tag is pushed (see RELEASING.md).
+# Publishes @maintainerd/maintainerd-ui to npm when a v* tag is pushed (see RELEASING.md).
 # The tag must equal "v" + package.json version, so a tag can never publish a
 # different version than the one reviewed.
 name: Release

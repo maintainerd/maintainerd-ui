@@ -186,7 +186,7 @@ describe("dependency policy — transitive graph", () => {
     for (const prefix of BANNED_SCOPE_PREFIXES) {
       expect(isBanned(`${prefix}some-service-client`), prefix).toBe(true)
     }
-    expect(isBanned("@maintainerd/ui")).toBe(false)
+    expect(isBanned("@maintainerd/maintainerd-ui")).toBe(false)
     expect(isBanned("react")).toBe(false)
     // Substring near-misses must not be swept up.
     expect(isBanned("react-router-flavoured-thing")).toBe(false)
