@@ -29,6 +29,7 @@ export {
 } from "./navigation"
 
 /* ── primitives ────────────────────────────────────────────────────────────── */
+export { BrandLockup, type BrandIdentity, type BrandLockupProps } from "./brand"
 export { Alert, AlertTitle, AlertDescription } from "./components/ui/alert"
 export { Avatar, AvatarImage, AvatarFallback } from "./components/ui/avatar"
 export { Badge, badgeVariants } from "./components/ui/badge"

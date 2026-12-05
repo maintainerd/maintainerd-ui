@@ -47,7 +47,7 @@ components. If your build does not honour that, add it yourself:
 **2. Your components:**
 
 ```tsx
-import { Button, Card, CardHeader, CardTitle, Table } from "@maintainerd/ui"
+import { BrandLockup, Button, Card, CardHeader, CardTitle, Table } from "@maintainerd/ui"
 ```
 
 **3. Optional — the react-hook-form bridge:**
@@ -185,6 +185,28 @@ import { Input } from "@maintainerd/ui"
   {(field) => <Input {...field} className={field.className} />}
 </FormField>
 ```
+
+## Brand Lockup
+
+`BrandLockup` is the shared console wordmark. By default it renders:
+
+```text
+Maintainerd
+Opensource Cloud Platform
+```
+
+Services can brand it without coupling the library to their store or runtime
+config:
+
+```tsx
+<BrandLockup
+  identity={{ name: "Maintainerd Secret", tagline: "Secrets Management" }}
+  mark={<img src="/maintainerd-mark.svg" alt="" aria-hidden="true" />}
+/>
+```
+
+The defaults live in the component; tenant/company-specific values are still
+owned by the consuming service.
 
 > **Note for whoever ports the rest of the form layer:** auth's
 > `src/components/form/*` fields are **not** RHF-wired — RHF appears only in
