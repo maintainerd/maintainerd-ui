@@ -13,12 +13,13 @@
  * they are what a service supplies, and the library must never contain them.
  */
 import { useState } from "react"
-import { BellIcon, CheckIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon } from "lucide-react"
+import { BellIcon, CheckIcon, CircleAlertIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon } from "lucide-react"
 
 import {
   Alert,
   AlertDescription,
   AlertTitle,
+  AppSplash,
   Avatar,
   AvatarFallback,
   Badge,
@@ -38,6 +39,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  DetailHeaderSkeleton,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -58,12 +60,15 @@ import {
   FieldLabel,
   FieldSeparator,
   FieldShell,
+  FormSkeleton,
   Input,
   Label,
+  ListSkeleton,
   NavigationProvider,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  RouteProgress,
   Select,
   SelectContent,
   SelectItem,
@@ -87,6 +92,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   Skeleton,
+  StatusMessage,
   Switch,
   Table,
   TableBody,
@@ -94,6 +100,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableSkeleton,
   Tabs,
   TabsContent,
   TabsList,
@@ -493,6 +500,40 @@ export function App() {
               <div className="flex w-48 flex-col gap-2">
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-2/3" />
+              </div>
+            </Section>
+
+            <Section
+              title="Loading tiers"
+              note="AppSplash and RouteProgress are shown with delayMs={0}; in an app they stay blank for 150 ms. Every label is a prop."
+            >
+              <div className="w-full overflow-hidden rounded-md border">
+                <AppSplash
+                  className="min-h-48"
+                  delayMs={0}
+                  lockup={<span className="font-semibold">maintainerd</span>}
+                  message="Signing in…"
+                />
+              </div>
+              <div className="w-full">
+                <RouteProgress delayMs={0} label="Loading page" />
+              </div>
+              <div className="grid w-full gap-4 md:grid-cols-2">
+                <TableSkeleton rows={3} label="Loading users" />
+                <ListSkeleton rows={2} />
+                <FormSkeleton fields={2} />
+                <DetailHeaderSkeleton />
+              </div>
+            </Section>
+
+            <Section title="StatusMessage" note="page (left) and shell (right) layouts">
+              <div className="grid w-full gap-4 md:grid-cols-2">
+                <StatusMessage icon={CircleAlertIcon} tone="danger" title="Link expired" description="Ask for a new sign-in link.">
+                  <Button>Back to sign in</Button>
+                </StatusMessage>
+                <StatusMessage icon={CircleAlertIcon} tone="info" variant="shell" title="Client not found" description="It may have been deleted.">
+                  <Button variant="outline">Back to clients</Button>
+                </StatusMessage>
               </div>
             </Section>
 

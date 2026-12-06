@@ -2,6 +2,14 @@ import * as React from "react"
 
 import { cn } from "../../lib/utils"
 
+type RouteProgressProps = {
+  /** The translated accessible name of the bar. */
+  label?: string
+  /** The bar stays empty until this many ms have passed. */
+  delayMs?: number
+  className?: string
+}
+
 /**
  * Loading tier 2, route (DESIGN-SYSTEM.md 5): a 2px indeterminate bar in the
  * primary colour at the top of the content area while a lazy page loads. The
@@ -9,7 +17,7 @@ import { cn } from "../../lib/utils"
  * layout's <Outlet />. Hidden for the first `delayMs` so fast loads show
  * nothing; under reduced motion the bar is a static segment.
  */
-function RouteProgress({ delayMs = 150, className }: { delayMs?: number; className?: string }) {
+function RouteProgress({ label = "Loading page", delayMs = 150, className }: RouteProgressProps) {
   const [visible, setVisible] = React.useState(delayMs <= 0)
 
   React.useEffect(() => {
@@ -22,7 +30,7 @@ function RouteProgress({ delayMs = 150, className }: { delayMs?: number; classNa
     <div
       data-slot="route-progress"
       role="progressbar"
-      aria-label="Loading page"
+      aria-label={label}
       aria-busy="true"
       className={cn("relative h-0.5 w-full overflow-hidden", className)}
     >
@@ -33,4 +41,4 @@ function RouteProgress({ delayMs = 150, className }: { delayMs?: number; classNa
   )
 }
 
-export { RouteProgress }
+export { RouteProgress, type RouteProgressProps }
