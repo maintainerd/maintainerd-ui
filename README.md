@@ -256,7 +256,7 @@ only when `alert` is set.
 Auth ships 734 flat lines in `console-theme.css` plus 177 in `index.css`. Here
 that is reorganised into layers. **Every variable name is unchanged** — renaming
 one would break the visual contract and force churn in three consoles — and a
-test asserts the library reads exactly the 422 `--md-*` names auth defines.
+test asserts the library reads exactly the 423 `--md-*` names the auth apps define.
 
 ```
 styles/
@@ -302,7 +302,8 @@ number scales the whole app), the global border/outline colour, and the vendor
 pseudo-elements no utility class can reach.
 
 **`brand/`** is the `--md-*` contract. Every rule is scoped to
-`html[data-console-theme="active"]`, so with the attribute absent the whole layer
+`html[data-md-theme="active"]` (and, until 0.4.0, the deprecated
+`html[data-console-theme="active"]`), so with the attribute absent the whole layer
 is inert and components render from `tokens/`. A service that has branding sets
 the `--md-*` variables it cares about (typically inline on `<html>`) and adds the
 attribute; unset variables keep their `var(…, fallback)`. **The library ships the
@@ -330,7 +331,7 @@ naming shape.
 
 ```css
 /* your app's CSS, imported after @maintainerd/maintainerd-ui */
-html[data-console-theme="active"] {
+html[data-md-theme="active"] {
   --md-outline-button-radius: 999px;
 }
 ```
@@ -346,8 +347,82 @@ Or at runtime: `document.documentElement.style.setProperty("--md-outline-button-
   branding silently stops working.
 - **Selectors target attributes, never classes.** `data-slot` (every primitive),
   `data-variant` / `data-state` / `data-active` (the variant-bearing ones), and
-  `data-md-*` / `data-console-*` (put on a composite by the app shell). Styling a
-  Tailwind class here means the next class-name change breaks branding.
+  `data-md-*` / `data-console-*` / `data-auth-identity-*` (put on a composite by
+  the app shell). Styling a Tailwind class here means the next class-name change
+  breaks branding. The few class selectors that remain (icon chips, panels inside
+  the identity card) are commented where they appear.
+
+### The theme scope attribute
+
+```html
+<html data-md-theme="active">                                   <!-- every app -->
+<html data-md-theme="active" data-md-theme-variant="derived">   <!-- identity -->
+```
+
+| Attribute | Since | Status |
+| --- | --- | --- |
+| `data-md-theme="active"` | 0.3.0 | The scope. Turns the brand layer on. |
+| `data-md-theme-variant="derived"` | 0.3.0 | Optional, only with `data-md-theme`. See below. |
+| `data-console-theme="active"` | 0.1.0 | **Deprecated.** Still accepted in 0.3.x, removed in 0.4.0. |
+
+Both scope attributes go through one
+`:is(html[data-md-theme="active"], html[data-console-theme="active"])` prefix.
+It has the same specificity as the old prefix, so the cascade is unchanged for an
+app that keeps the old attribute.
+
+### Two auth apps, one rule set (decision, 0.3.0)
+
+Before 0.3.0 identity carried its own copy of this layer under
+`data-identity-theme`. The two copies styled the same surfaces with different
+**fallbacks** (the value used when a variable is unset) and in a few places with
+different **behaviour**. 0.3.0 merges them. Neither app's rendering changes. The
+rules:
+
+1. **Fallbacks: identity's values, in the shared rules.** Every rule identity
+   relies on reads `var(--md-…, <identity's fallback>)`. The console always sets
+   every contract variable (its theme starts from the seeded default theme, which
+   has a value for each one; checked against maintainerd-auth's `consoleTheme.ts`
+   and `systemThemeDefaults.json` for 0.3.0), so it never sees a fallback and
+   nothing changes for it. Identity sets only what a tenant configured, so it gets the same fallback
+   it had before. A test fails if one of those rules reads a `--md-*` variable
+   without a fallback.
+2. **New selectors, not new rules.** Identity's shell attributes join the
+   existing rules: `data-md-top-panel`, `data-md-top-logo-label`,
+   `data-md-sidebar`, `data-md-sidebar-section-label`, `data-md-sidebar-item`,
+   `data-md-sidebar-sub-item`, `data-md-sidebar-chevron`. The console never sets
+   them. The identity-only surfaces get their own rules: `data-auth-identity-shell`,
+   `data-auth-identity-account-shell`, `data-auth-identity-card` and
+   `data-md-top-logout`.
+3. **One new name.** `--md-side-panel-section-text` is the panel-wide colour for
+   section labels. A section's own `--md-sidebar-section-text` still wins.
+4. **Behaviour differences: a variant, not a fork.** Where the two apps behaved
+   differently on the *same* element, one rule cannot reproduce both. Those
+   differences are the opt-in `data-md-theme-variant="derived"`: apps that brand
+   only a few surfaces let the rest follow them.
+
+   | Under `derived` | Without it (console) |
+   | --- | --- |
+   | Select, dropdown and dialog content use the card tokens, and the dialog draws the card border. | Overlays use the base palette. |
+   | Muted text and `card-description` inside a card use `--md-listing-meta-text`. | Palette muted text. |
+   | Icon chips drawn with `bg-muted` in cards and listing items are sized and coloured like `data-md-listing-icon`. | Coloured only, inside listing items. |
+   | A bordered `role="alert"` box and `[data-md-alert]` use the alert tokens, with the card as fallback. | Only `data-slot="alert"` is branded. |
+   | A card outranks the listing surface it is combined with (`<Card data-md-listing-item>`). | The listing surface wins. |
+   | Icon-size primary buttons hover, every button variant sets its font size, link buttons use `--md-ghost-button-text`, and `text-destructive` stays red on ghost buttons. | Not applied. |
+   | No pressed-state `brightness(0.94)` filter. | Filter on. |
+   | Listing items and an open select trigger animate and keep their hover colour. | Not applied. |
+
+   The variant rules sit at the end of each surface file. Their scope uses
+   `:where()`, so it adds no specificity.
+
+A Playwright parity check verified this on fixture DOM for both apps, in light
+and dark, with every variable set, with some set and with none set. Identity's
+0.2.0 fork against 0.3.0 + `derived`, and the console's 0.2.0 layer against
+0.3.0 under either attribute: no computed-style difference at rest, on hover or
+when pressed.
+
+**Not absorbed:** identity's `[data-md-top-profile-trigger]` rule, which no
+identity element uses. Identity's `.auth-*` panel rules stay in the identity app
+because they read its own `--auth-*` variables.
 
 ### Adding a themeable component
 
@@ -389,7 +464,8 @@ up; nothing else to edit.
 
 `tests/css-contract.test.ts` does the same job for the stylesheets: the exact
 `--md-*` name set, no literal `--md-*` values, every brand rule scoped to the
-theme attribute, the layer import order, light/dark palette parity, and that
+theme attribute (the legacy one only paired with `data-md-theme`), the variant's
+zero-specificity scope, fallbacks on every rule identity relies on, the layer import order, light/dark palette parity, and that
 `tailwindcss` is never imported by the library.
 
 ---
@@ -401,8 +477,10 @@ npm run harness   # http://localhost:5273
 ```
 
 A plain Vite app in `harness/` rendering every primitive and every variant, with
-three toggles: **dark** (the `.dark` class), **branded** (a sample `--md-*` set
-plus `data-console-theme="active"`), and a router-injection probe. It runs the
+toggles for **dark** (the `.dark` class), **branded** (a sample `--md-*` set plus
+`data-md-theme="active"`), **legacy** (the same values under the deprecated
+`data-console-theme`), **derived** (the variant), and a router-injection probe.
+The "Auth app surfaces" section renders identity's shell attributes. It runs the
 same toolchain as the auth console (Vite + `@tailwindcss/vite` v4), so comparing
 a `Button` here against auth compares the components, not two build pipelines.
 
