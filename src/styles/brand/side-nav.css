@@ -1,87 +1,115 @@
 /* Brand · side navigation — the sidebar surface, section labels, items and sub
    items, each with its own active state. Active is keyed off data-active="true"
    set by the nav component, never off a router class.
-   Contract: --md-side-panel-*, --md-sidebar-{section,item,sub-item}[-active]-*. */
+   Each rule accepts the console's data-console-sidebar-* attributes and the
+   neutral data-md-sidebar-* ones identity's account shell uses.
+   Contract: --md-side-panel-*, --md-sidebar-{section,item,sub-item}[-active]-*.
+   --md-side-panel-section-text is the panel-wide label colour; a section's own
+   --md-sidebar-section-text wins over it. */
 /* Side navigation */
-html[data-console-theme="active"] [data-console-sidebar] [data-sidebar="sidebar"],
-html[data-console-theme="active"] [data-console-sidebar] [data-slot="sidebar-content"] {
-  background-color: var(--md-side-panel-bg) !important;
-  border-color: var(--md-side-panel-border) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar] [data-sidebar="sidebar"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar] [data-slot="sidebar-content"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar] {
+  background-color: var(--md-side-panel-bg, var(--sidebar)) !important;
+  border-color: var(--md-side-panel-border, var(--sidebar-border)) !important;
   color: var(--sidebar-foreground) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-section] {
-  height: var(--md-sidebar-section-height) !important;
-  background-color: var(--md-sidebar-section-bg) !important;
-  border-color: var(--md-sidebar-section-border) !important;
-  border-width: var(--md-sidebar-section-border-width) !important;
-  border-radius: var(--md-sidebar-section-radius) !important;
-  color: var(--md-sidebar-section-text) !important;
-  font-size: var(--md-sidebar-section-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-section],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-section-label] {
+  height: var(--md-sidebar-section-height, auto) !important;
+  background-color: var(--md-sidebar-section-bg, transparent) !important;
+  border-color: var(--md-sidebar-section-border, transparent) !important;
+  border-width: var(--md-sidebar-section-border-width, 0) !important;
+  border-radius: var(--md-sidebar-section-radius, 0) !important;
+  color: var(--md-sidebar-section-text, var(--md-side-panel-section-text, var(--muted-foreground))) !important;
+  font-size: var(--md-sidebar-section-font-size, 0.75rem) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-item] {
-  height: var(--md-sidebar-item-height) !important;
-  background-color: var(--md-sidebar-item-bg) !important;
-  border-color: var(--md-sidebar-item-border) !important;
-  border-width: var(--md-sidebar-item-border-width) !important;
-  border-radius: var(--md-sidebar-item-radius) !important;
-  color: var(--md-sidebar-item-text) !important;
-  font-size: var(--md-sidebar-item-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-item],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item] {
+  height: var(--md-sidebar-item-height, 2.25rem) !important;
+  background-color: var(--md-sidebar-item-bg, transparent) !important;
+  border-color: var(--md-sidebar-item-border, transparent) !important;
+  border-width: var(--md-sidebar-item-border-width, 1px) !important;
+  border-radius: var(--md-sidebar-item-radius, 0.375rem) !important;
+  color: var(--md-sidebar-item-text, var(--muted-foreground)) !important;
+  font-size: var(--md-sidebar-item-font-size, 0.875rem) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-item] > svg {
-  color: var(--md-side-panel-item-icon) !important;
+/* The neutral attributes draw their border and animate their colours. */
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-section-label],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-sub-item] {
+  border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-item]:hover {
-  background-color: var(--md-sidebar-item-hover) !important;
-  color: var(--md-side-panel-item-hover-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-sub-item] {
+  transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-item]:hover > svg {
-  color: var(--md-side-panel-item-icon-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-item] > svg,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item] > svg {
+  color: var(--md-side-panel-item-icon, currentColor) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-item][data-active="true"] {
-  height: var(--md-sidebar-item-active-height) !important;
-  background-color: var(--md-sidebar-item-active-bg) !important;
-  border-color: var(--md-sidebar-item-active-border) !important;
-  border-width: var(--md-sidebar-item-active-border-width) !important;
-  border-radius: var(--md-sidebar-item-active-radius) !important;
-  color: var(--md-sidebar-item-active-text) !important;
-  font-size: var(--md-sidebar-item-active-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-item]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item]:hover {
+  background-color: var(--md-sidebar-item-hover, var(--accent)) !important;
+  color: var(--md-side-panel-item-hover-text, var(--foreground)) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-item][data-active="true"] > svg {
-  color: var(--md-side-panel-item-active-icon) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-item]:hover > svg,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item]:hover > svg {
+  color: var(--md-side-panel-item-icon-hover, currentColor) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-chevron] {
-  color: var(--md-side-panel-chevron) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-item][data-active="true"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item][data-active="true"] {
+  height: var(--md-sidebar-item-active-height, var(--md-sidebar-item-height, 2.25rem)) !important;
+  background-color: var(--md-sidebar-item-active-bg, var(--accent)) !important;
+  border-color: var(--md-sidebar-item-active-border, transparent) !important;
+  border-width: var(--md-sidebar-item-active-border-width, 1px) !important;
+  border-radius: var(--md-sidebar-item-active-radius, var(--md-sidebar-item-radius, 0.375rem)) !important;
+  color: var(--md-sidebar-item-active-text, var(--foreground)) !important;
+  font-size: var(--md-sidebar-item-active-font-size, var(--md-sidebar-item-font-size, 0.875rem)) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-sub-item] {
-  height: var(--md-sidebar-sub-item-height) !important;
-  background-color: var(--md-sidebar-sub-item-bg) !important;
-  border-color: var(--md-sidebar-sub-item-border) !important;
-  border-width: var(--md-sidebar-sub-item-border-width) !important;
-  border-radius: var(--md-sidebar-sub-item-radius) !important;
-  color: var(--md-sidebar-sub-item-text) !important;
-  font-size: var(--md-sidebar-sub-item-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-item][data-active="true"] > svg,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-item][data-active="true"] > svg {
+  color: var(--md-side-panel-item-active-icon, currentColor) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-sub-item]:hover {
-  background-color: var(--md-sidebar-sub-item-hover) !important;
-  color: var(--md-side-panel-item-hover-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-chevron],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-chevron] {
+  color: var(--md-side-panel-chevron, currentColor) !important;
 }
 
-html[data-console-theme="active"] [data-console-sidebar-sub-item][data-active="true"] {
-  height: var(--md-sidebar-sub-item-active-height) !important;
-  background-color: var(--md-sidebar-sub-item-active-bg) !important;
-  border-color: var(--md-sidebar-sub-item-active-border) !important;
-  border-width: var(--md-sidebar-sub-item-active-border-width) !important;
-  border-radius: var(--md-sidebar-sub-item-active-radius) !important;
-  color: var(--md-sidebar-sub-item-active-text) !important;
-  font-size: var(--md-sidebar-sub-item-active-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-sub-item],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-sub-item] {
+  height: var(--md-sidebar-sub-item-height, 2rem) !important;
+  background-color: var(--md-sidebar-sub-item-bg, transparent) !important;
+  border-color: var(--md-sidebar-sub-item-border, transparent) !important;
+  border-width: var(--md-sidebar-sub-item-border-width, 1px) !important;
+  border-radius: var(--md-sidebar-sub-item-radius, 0.375rem) !important;
+  color: var(--md-sidebar-sub-item-text, var(--muted-foreground)) !important;
+  font-size: var(--md-sidebar-sub-item-font-size, 0.875rem) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-sub-item]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-sub-item]:hover {
+  background-color: var(--md-sidebar-sub-item-hover, var(--accent)) !important;
+  color: var(--md-side-panel-item-hover-text, var(--foreground)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-sidebar-sub-item][data-active="true"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-sidebar-sub-item][data-active="true"] {
+  height: var(--md-sidebar-sub-item-active-height, var(--md-sidebar-sub-item-height, 2rem)) !important;
+  background-color: var(--md-sidebar-sub-item-active-bg, var(--accent)) !important;
+  border-color: var(--md-sidebar-sub-item-active-border, transparent) !important;
+  border-width: var(--md-sidebar-sub-item-active-border-width, 1px) !important;
+  border-radius: var(--md-sidebar-sub-item-active-radius, var(--md-sidebar-sub-item-radius, 0.375rem)) !important;
+  color: var(--md-sidebar-sub-item-active-text, var(--foreground)) !important;
+  font-size: var(--md-sidebar-sub-item-active-font-size, var(--md-sidebar-sub-item-font-size, 0.875rem)) !important;
 }

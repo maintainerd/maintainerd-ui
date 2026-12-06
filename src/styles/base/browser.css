@@ -11,10 +11,10 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-html[data-console-theme="active"] input:-webkit-autofill,
-html[data-console-theme="active"] input:-webkit-autofill:hover,
-html[data-console-theme="active"] input:-webkit-autofill:focus,
-html[data-console-theme="active"] input:-webkit-autofill:active {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) input:-webkit-autofill,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) input:-webkit-autofill:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) input:-webkit-autofill:focus,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px var(--md-input-bg, var(--card)) inset !important;
   box-shadow: 0 0 0 1000px var(--md-input-bg, var(--card)) inset !important;
   -webkit-text-fill-color: var(--md-input-text, var(--foreground)) !important;

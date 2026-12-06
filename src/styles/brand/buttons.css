@@ -4,114 +4,114 @@
    Contract: --md-button-*, --md-outline-button-*, --md-ghost-button-*,
    --md-top-create-*. */
 /* Buttons and actions */
-html[data-console-theme="active"] [data-slot="button"][data-variant="default"] {
-  background-color: var(--md-button-primary-bg) !important;
-  border-color: var(--md-button-primary-border) !important;
-  border-width: var(--md-button-primary-border-width) !important;
-  border-radius: var(--md-button-primary-radius) !important;
-  color: var(--md-button-primary-text) !important;
-  font-size: var(--md-button-primary-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="default"] {
+  background-color: var(--md-button-primary-bg, var(--primary)) !important;
+  border-color: var(--md-button-primary-border, transparent) !important;
+  border-width: var(--md-button-primary-border-width, 1px) !important;
+  border-radius: var(--md-button-primary-radius, var(--radius-md)) !important;
+  color: var(--md-button-primary-text, var(--primary-foreground)) !important;
+  font-size: var(--md-button-primary-font-size, 0.875rem) !important;
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-variant="default"]:not([data-size^="icon"]):not([class*="h-"]) {
-  height: var(--md-button-primary-height) !important;
-  padding-inline: var(--md-button-primary-padding-x) !important;
-  font-size: var(--md-button-primary-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="default"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-button-primary-height, 2.5rem) !important;
+  padding-inline: var(--md-button-primary-padding-x, 0.875rem) !important;
+  font-size: var(--md-button-primary-font-size, 0.875rem) !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-variant="default"]:not([data-size^="icon"]):hover {
-  background-color: var(--md-button-primary-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="default"]:not([data-size^="icon"]):hover {
+  background-color: var(--md-button-primary-hover, color-mix(in srgb, var(--primary) 88%, black)) !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-variant="secondary"] {
-  background-color: var(--md-button-secondary-bg) !important;
-  border-color: var(--md-button-secondary-border) !important;
-  border-width: var(--md-button-secondary-border-width) !important;
-  border-radius: var(--md-button-secondary-radius) !important;
-  color: var(--md-button-secondary-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="secondary"] {
+  background-color: var(--md-button-secondary-bg, var(--secondary)) !important;
+  border-color: var(--md-button-secondary-border, transparent) !important;
+  border-width: var(--md-button-secondary-border-width, 1px) !important;
+  border-radius: var(--md-button-secondary-radius, var(--radius-md)) !important;
+  color: var(--md-button-secondary-text, var(--secondary-foreground)) !important;
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-variant="outline"] {
-  background-color: var(--md-outline-button-bg) !important;
-  border-color: var(--md-outline-button-border) !important;
-  border-width: var(--md-outline-button-border-width) !important;
-  border-radius: var(--md-outline-button-radius) !important;
-  color: var(--md-outline-button-text) !important;
-  border-style: solid !important;
-  transition-property: background-color, border-color, color, box-shadow;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="secondary"]:not([data-size^="icon"]):not([class*="h-"]),
-html[data-console-theme="active"] [data-slot="button"][data-variant="outline"]:not([data-size^="icon"]):not([class*="h-"]) {
-  height: var(--md-button-secondary-height) !important;
-  padding-inline: var(--md-button-secondary-padding-x) !important;
-  font-size: var(--md-button-secondary-font-size) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="outline"]:not([data-size^="icon"]):not([class*="h-"]) {
-  height: var(--md-outline-button-height) !important;
-  padding-inline: var(--md-outline-button-padding-x) !important;
-  font-size: var(--md-outline-button-font-size) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="secondary"]:hover {
-  background-color: var(--md-button-secondary-hover) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="outline"]:hover {
-  background-color: var(--md-outline-button-hover) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="destructive"] {
-  background-color: var(--md-button-destructive-bg) !important;
-  border-color: var(--md-button-destructive-border) !important;
-  border-width: var(--md-button-destructive-border-width) !important;
-  border-radius: var(--md-button-destructive-radius) !important;
-  color: var(--md-button-destructive-text) !important;
-  border-style: solid !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="destructive"]:not([data-size^="icon"]):not([class*="h-"]) {
-  height: var(--md-button-destructive-height) !important;
-  padding-inline: var(--md-button-destructive-padding-x) !important;
-  font-size: var(--md-button-destructive-font-size) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="destructive"]:hover {
-  background-color: var(--md-button-destructive-hover) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][class*="text-destructive"] {
-  color: var(--destructive) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][class*="text-destructive"]:hover {
-  color: var(--destructive) !important;
-}
-
-html[data-console-theme="active"] [data-slot="button"][data-variant="ghost"] {
-  background-color: var(--md-ghost-button-bg) !important;
-  border-color: var(--md-ghost-button-border) !important;
-  border-width: var(--md-ghost-button-border-width) !important;
-  border-radius: var(--md-ghost-button-radius) !important;
-  color: var(--md-ghost-button-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="outline"] {
+  background-color: var(--md-outline-button-bg, var(--background)) !important;
+  border-color: var(--md-outline-button-border, var(--border)) !important;
+  border-width: var(--md-outline-button-border-width, 1px) !important;
+  border-radius: var(--md-outline-button-radius, var(--radius-md)) !important;
+  color: var(--md-outline-button-text, var(--foreground)) !important;
   border-style: solid !important;
   transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-variant="ghost"]:not([data-size^="icon"]):not([class*="h-"]) {
-  height: var(--md-ghost-button-height) !important;
-  padding-inline: var(--md-ghost-button-padding-x) !important;
-  font-size: var(--md-ghost-button-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="secondary"]:not([data-size^="icon"]):not([class*="h-"]),
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="outline"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-button-secondary-height, 2.5rem) !important;
+  padding-inline: var(--md-button-secondary-padding-x, 0.875rem) !important;
+  font-size: var(--md-button-secondary-font-size, 0.875rem) !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-variant="ghost"]:hover {
-  background-color: var(--md-ghost-button-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="outline"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-outline-button-height, 2.5rem) !important;
+  padding-inline: var(--md-outline-button-padding-x, 0.875rem) !important;
+  font-size: var(--md-outline-button-font-size, 0.875rem) !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-console-top-create-button] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="secondary"]:hover {
+  background-color: var(--md-button-secondary-hover, var(--accent)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="outline"]:hover {
+  background-color: var(--md-outline-button-hover, var(--accent)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="destructive"] {
+  background-color: var(--md-button-destructive-bg, var(--destructive)) !important;
+  border-color: var(--md-button-destructive-border, transparent) !important;
+  border-width: var(--md-button-destructive-border-width, 1px) !important;
+  border-radius: var(--md-button-destructive-radius, var(--radius-md)) !important;
+  color: var(--md-button-destructive-text, white) !important;
+  border-style: solid !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="destructive"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-button-destructive-height, 2.5rem) !important;
+  padding-inline: var(--md-button-destructive-padding-x, 0.875rem) !important;
+  font-size: var(--md-button-destructive-font-size, 0.875rem) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="destructive"]:hover {
+  background-color: var(--md-button-destructive-hover, var(--destructive)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][class*="text-destructive"] {
+  color: var(--destructive) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][class*="text-destructive"]:hover {
+  color: var(--destructive) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="ghost"] {
+  background-color: var(--md-ghost-button-bg, transparent) !important;
+  border-color: var(--md-ghost-button-border, transparent) !important;
+  border-width: var(--md-ghost-button-border-width, 1px) !important;
+  border-radius: var(--md-ghost-button-radius, var(--radius-md)) !important;
+  color: var(--md-ghost-button-text, var(--foreground)) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="ghost"]:not([data-size^="icon"]):not([class*="h-"]) {
+  height: var(--md-ghost-button-height, 2.5rem) !important;
+  padding-inline: var(--md-ghost-button-padding-x, 0.875rem) !important;
+  font-size: var(--md-ghost-button-font-size, 0.875rem) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-variant="ghost"]:hover {
+  background-color: var(--md-ghost-button-hover, var(--accent)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-console-top-create-button] {
   height: var(--md-top-create-height) !important;
   padding-inline: var(--md-top-create-padding-x) !important;
   background-color: var(--md-top-create-bg) !important;
@@ -123,86 +123,126 @@ html[data-console-theme="active"] [data-slot="button"][data-console-top-create-b
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="button"][data-console-top-create-button]:hover,
-html[data-console-theme="active"] [data-slot="button"][data-console-top-create-button][data-state="open"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-console-top-create-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-console-top-create-button][data-state="open"] {
   background-color: var(--md-top-create-hover) !important;
 }
 
-html[data-console-theme="active"] [data-md-back-button],
-html[data-console-theme="active"] [data-md-icon-action-button] {
-  background-color: var(--md-ghost-button-bg) !important;
-  border-color: var(--md-ghost-button-border) !important;
-  border-width: var(--md-ghost-button-border-width) !important;
-  border-radius: var(--md-ghost-button-radius) !important;
-  color: var(--md-ghost-button-text) !important;
-  font-size: var(--md-ghost-button-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-back-button],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-icon-action-button] {
+  background-color: var(--md-ghost-button-bg, transparent) !important;
+  border-color: var(--md-ghost-button-border, transparent) !important;
+  border-width: var(--md-ghost-button-border-width, 1px) !important;
+  border-radius: var(--md-ghost-button-radius, var(--radius-md)) !important;
+  color: var(--md-ghost-button-text, var(--foreground)) !important;
+  font-size: var(--md-ghost-button-font-size, 0.875rem) !important;
   border-style: solid !important;
   transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-console-theme="active"] [data-md-back-button] {
-  height: var(--md-ghost-button-height) !important;
-  padding-inline: var(--md-ghost-button-padding-x) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-back-button] {
+  height: var(--md-ghost-button-height, 2.5rem) !important;
+  padding-inline: var(--md-ghost-button-padding-x, 0.875rem) !important;
 }
 
-html[data-console-theme="active"] [data-md-icon-action-button] {
-  height: var(--md-ghost-button-height) !important;
-  width: var(--md-ghost-button-height) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-icon-action-button] {
+  height: var(--md-ghost-button-height, 2.5rem) !important;
+  width: var(--md-ghost-button-height, 2.5rem) !important;
 }
 
-html[data-console-theme="active"] [data-md-back-button]:hover,
-html[data-console-theme="active"] [data-md-icon-action-button]:hover,
-html[data-console-theme="active"] [data-md-icon-action-button][data-state="open"] {
-  background-color: var(--md-ghost-button-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-back-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-icon-action-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-icon-action-button][data-state="open"] {
+  background-color: var(--md-ghost-button-hover, var(--accent)) !important;
 }
 
-html[data-console-theme="active"] [data-md-action-button]:not([class*="h-"]),
-html[data-console-theme="active"] [data-md-filter-button],
-html[data-console-theme="active"] [data-md-export-button],
-html[data-console-theme="active"] [data-md-details-edit-button] {
-  height: var(--md-outline-button-height) !important;
-  padding-inline: var(--md-outline-button-padding-x) !important;
-  background-color: var(--md-outline-button-bg) !important;
-  border-color: var(--md-outline-button-border) !important;
-  border-width: var(--md-outline-button-border-width) !important;
-  border-radius: var(--md-outline-button-radius) !important;
-  color: var(--md-outline-button-text) !important;
-  font-size: var(--md-outline-button-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-action-button]:not([class*="h-"]),
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-filter-button],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-export-button],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-details-edit-button] {
+  height: var(--md-outline-button-height, 2.5rem) !important;
+  padding-inline: var(--md-outline-button-padding-x, 0.875rem) !important;
+  background-color: var(--md-outline-button-bg, var(--background)) !important;
+  border-color: var(--md-outline-button-border, var(--border)) !important;
+  border-width: var(--md-outline-button-border-width, 1px) !important;
+  border-radius: var(--md-outline-button-radius, var(--radius-md)) !important;
+  color: var(--md-outline-button-text, var(--foreground)) !important;
+  font-size: var(--md-outline-button-font-size, 0.875rem) !important;
   border-style: solid !important;
   transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-console-theme="active"] [data-md-action-button]:hover,
-html[data-console-theme="active"] [data-md-action-button][data-state="open"],
-html[data-console-theme="active"] [data-md-filter-button]:hover,
-html[data-console-theme="active"] [data-md-filter-button][data-state="open"],
-html[data-console-theme="active"] [data-md-export-button]:hover,
-html[data-console-theme="active"] [data-md-export-button][data-state="open"],
-html[data-console-theme="active"] [data-md-details-edit-button]:hover {
-  background-color: var(--md-outline-button-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-action-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-action-button][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-filter-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-filter-button][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-export-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-export-button][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-details-edit-button]:hover {
+  background-color: var(--md-outline-button-hover, var(--accent)) !important;
 }
 
-html[data-console-theme="active"] [data-md-details-menu-button] {
-  height: var(--md-outline-button-height) !important;
-  width: var(--md-outline-button-height) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-details-menu-button] {
+  height: var(--md-outline-button-height, 2.5rem) !important;
+  width: var(--md-outline-button-height, 2.5rem) !important;
   padding-inline: 0 !important;
-  background-color: var(--md-outline-button-bg) !important;
-  border-color: var(--md-outline-button-border) !important;
-  border-width: var(--md-outline-button-border-width) !important;
-  border-radius: var(--md-outline-button-radius) !important;
-  color: var(--md-outline-button-text) !important;
-  font-size: var(--md-outline-button-font-size) !important;
+  background-color: var(--md-outline-button-bg, var(--background)) !important;
+  border-color: var(--md-outline-button-border, var(--border)) !important;
+  border-width: var(--md-outline-button-border-width, 1px) !important;
+  border-radius: var(--md-outline-button-radius, var(--radius-md)) !important;
+  color: var(--md-outline-button-text, var(--foreground)) !important;
+  font-size: var(--md-outline-button-font-size, 0.875rem) !important;
   border-style: solid !important;
   transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-console-theme="active"] [data-md-details-menu-button]:hover,
-html[data-console-theme="active"] [data-md-details-menu-button][data-state="open"] {
-  background-color: var(--md-outline-button-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-details-menu-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-details-menu-button][data-state="open"] {
+  background-color: var(--md-outline-button-hover, var(--accent)) !important;
 }
 
 /* Pressed state (UIX-206): one rule for every branded button variant, so a
    tenant colour darkens on press without a per-variant --md-* token. */
-html[data-console-theme="active"] [data-slot="button"]:active:not(:disabled) {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"]:active:not(:disabled) {
   filter: brightness(0.94);
+}
+
+/* Variant "derived" (data-md-theme-variant="derived", see brand/index.css).
+   Buttons the theme does not size or colour separately follow the variant
+   they are: icon-size primary buttons take the primary hover, every variant's
+   resting rule sets its font size (so icon and fixed-height buttons match),
+   a text-destructive button keeps its red over the ghost text colour, link
+   buttons take the ghost text colour, and the pressed-state filter above is
+   off. */
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][data-variant="default"][data-size^="icon"]:hover {
+  background-color: var(--md-button-primary-hover, color-mix(in srgb, var(--primary) 88%, black)) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][data-variant="secondary"] {
+  font-size: var(--md-button-secondary-font-size, 0.875rem) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][data-variant="outline"] {
+  font-size: var(--md-outline-button-font-size, 0.875rem) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][data-variant="ghost"] {
+  font-size: var(--md-ghost-button-font-size, 0.875rem) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][data-variant="destructive"] {
+  font-size: var(--md-button-destructive-font-size, 0.875rem) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][class*="text-destructive"],
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][class*="text-destructive"]:hover {
+  color: var(--destructive) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"][data-variant="link"] {
+  color: var(--md-ghost-button-text, var(--primary)) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="button"]:active:not(:disabled) {
+  filter: none;
 }

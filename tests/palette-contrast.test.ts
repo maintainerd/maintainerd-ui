@@ -43,6 +43,13 @@ const PAIRS: [string, string, number][] = [
   ["ring", "card", UI],
   ["ring", "background", UI],
   ["ring", "popover", UI],
+  // What the brand layer's var(--md-*, fallback) values paint when a themed app
+  // leaves a variable unset (0.3.0, UIX-210): side-nav labels, items and the
+  // hovered/active item, and the card.
+  ["sidebar-foreground", "sidebar", TEXT],
+  ["muted-foreground", "sidebar", TEXT],
+  ["foreground", "accent", TEXT],
+  ["card-foreground", "card", TEXT],
 ]
 
 describe.each([

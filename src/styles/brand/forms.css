@@ -4,21 +4,21 @@
    stay legible under any branding).
    Contract: --md-input-*, --md-textarea-*, --md-date-picker-*. */
 /* Forms and overlays */
-html[data-console-theme="active"] [data-slot="input"],
-html[data-console-theme="active"] [data-slot="select-trigger"],
-html[data-console-theme="active"] [data-md-column-dropdown-trigger],
-html[data-console-theme="active"] [data-md-input-button] {
-  height: var(--md-input-height) !important;
-  background-color: var(--md-input-bg) !important;
-  border-color: var(--md-input-border) !important;
-  border-width: var(--md-input-border-width) !important;
-  border-radius: var(--md-input-radius) !important;
-  color: var(--md-input-text) !important;
-  font-size: var(--md-input-font-size) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="input"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="select-trigger"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-column-dropdown-trigger],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-input-button] {
+  height: var(--md-input-height, 2.5rem) !important;
+  background-color: var(--md-input-bg, var(--background)) !important;
+  border-color: var(--md-input-border, var(--input)) !important;
+  border-width: var(--md-input-border-width, 1px) !important;
+  border-radius: var(--md-input-radius, var(--radius-md)) !important;
+  color: var(--md-input-text, var(--foreground)) !important;
+  font-size: var(--md-input-font-size, 0.875rem) !important;
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="textarea"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="textarea"] {
   min-height: calc(var(--md-textarea-height) * 1.8) !important;
   height: auto !important;
   background-color: var(--md-textarea-bg) !important;
@@ -30,20 +30,20 @@ html[data-console-theme="active"] [data-slot="textarea"] {
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="input"]:hover,
-html[data-console-theme="active"] [data-slot="select-trigger"]:hover,
-html[data-console-theme="active"] [data-md-column-dropdown-trigger]:hover,
-html[data-console-theme="active"] [data-md-column-dropdown-trigger][data-state="open"],
-html[data-console-theme="active"] [data-md-input-button]:hover,
-html[data-console-theme="active"] [data-md-input-button][data-state="open"] {
-  background-color: var(--md-input-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="input"]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="select-trigger"]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-column-dropdown-trigger]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-column-dropdown-trigger][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-input-button]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-input-button][data-state="open"] {
+  background-color: var(--md-input-hover, var(--md-input-bg, transparent)) !important;
 }
 
-html[data-console-theme="active"] [data-slot="textarea"]:hover {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="textarea"]:hover {
   background-color: var(--md-textarea-hover) !important;
 }
 
-html[data-console-theme="active"] [data-md-date-picker-trigger] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-date-picker-trigger] {
   height: var(--md-date-picker-height) !important;
   background-color: var(--md-date-picker-bg) !important;
   border-color: var(--md-date-picker-border) !important;
@@ -54,17 +54,17 @@ html[data-console-theme="active"] [data-md-date-picker-trigger] {
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-md-date-picker-trigger]:hover,
-html[data-console-theme="active"] [data-md-date-picker-trigger][data-state="open"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-date-picker-trigger]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-date-picker-trigger][data-state="open"] {
   background-color: var(--md-date-picker-hover) !important;
 }
 
-html[data-console-theme="active"] [data-slot="calendar"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="calendar"] {
   background-color: var(--md-date-picker-bg) !important;
   color: var(--md-date-picker-text) !important;
 }
 
-html[data-console-theme="active"] [data-md-phone-country-trigger] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-phone-country-trigger] {
   height: var(--md-input-height) !important;
   background-color: var(--md-input-bg) !important;
   border-color: var(--md-input-border) !important;
@@ -74,36 +74,57 @@ html[data-console-theme="active"] [data-md-phone-country-trigger] {
   color: var(--md-input-text) !important;
 }
 
-html[data-console-theme="active"] [data-md-phone-country-trigger]:hover {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-phone-country-trigger]:hover {
   background-color: var(--md-input-hover) !important;
 }
 
-html[data-console-theme="active"] [data-md-phone-local-input] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-phone-local-input] {
   border-radius: 0 var(--md-input-radius) var(--md-input-radius) 0 !important;
 }
 
 /* State rules (UIX-203). The resting rules above use !important, so without
    these the primitives' focus and invalid borders never show. Higher
    specificity than the resting rules; invalid is last so it wins over focus. */
-html[data-console-theme="active"] :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-md-input-button], [data-md-date-picker-trigger], [data-md-phone-country-trigger]):focus-visible {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-md-input-button], [data-md-date-picker-trigger], [data-md-phone-country-trigger]):focus-visible {
   border-color: var(--ring) !important;
 }
 
-html[data-console-theme="active"] :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-md-input-button], [data-md-date-picker-trigger], [data-md-phone-country-trigger])[aria-invalid="true"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-md-input-button], [data-md-date-picker-trigger], [data-md-phone-country-trigger])[aria-invalid="true"] {
   border-color: var(--destructive) !important;
 }
 
-html[data-console-theme="active"] [data-slot="select-content"],
-html[data-console-theme="active"] [data-slot="popover-content"],
-html[data-console-theme="active"] [data-slot="dropdown-menu-content"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="select-content"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="popover-content"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="dropdown-menu-content"] {
   background-color: var(--card) !important;
   border-color: var(--border) !important;
   color: var(--foreground) !important;
 }
 
-html[data-console-theme="active"] [data-slot="select-item"]:focus,
-html[data-console-theme="active"] [data-slot="dropdown-menu-item"]:focus,
-html[data-console-theme="active"] [data-slot="command-item"][data-selected="true"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="select-item"]:focus,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="dropdown-menu-item"]:focus,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="command-item"][data-selected="true"] {
   background-color: var(--accent) !important;
   color: var(--accent-foreground) !important;
+}
+
+/* Variant "derived" (see brand/index.css). Overlays are card surfaces and
+   follow the card tokens (the dialog draws the card border too), and an open
+   select trigger keeps its hover colour. */
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="select-content"],
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="dialog-content"],
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="dropdown-menu-content"] {
+  background-color: var(--md-card-bg, var(--card)) !important;
+  border-color: var(--md-card-border, var(--border)) !important;
+  border-radius: var(--md-card-radius, var(--radius-lg)) !important;
+  color: var(--md-card-text, var(--foreground)) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="dialog-content"] {
+  border-width: var(--md-card-border-width, 1px) !important;
+  border-style: solid !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="select-trigger"][data-state="open"] {
+  background-color: var(--md-input-hover, var(--md-input-bg, transparent)) !important;
 }
