@@ -1,6 +1,6 @@
 {
   "name": "@maintainerd/maintainerd-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The maintainerd UI signature — the console primitives and the --md-* theme contract, extracted from the maintainerd auth console.",
   "keywords": [
     "maintainerd",

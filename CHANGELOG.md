@@ -4,7 +4,45 @@ All notable changes to `@maintainerd/maintainerd-ui`. Newest first.
 
 > Published as `@maintainerd/maintainerd-ui`. Renamed from `@maintainerd/ui` on 2026-12-05; that name is deprecated.
 
-## 0.1.0 — unreleased
+## 0.2.0 — unreleased
+
+Exports what both auth apps (`web/console`, `web/identity`) still kept as
+identical local copies (UIX-210, UIX-111, UIX-116). Additive: nothing from
+0.1.0 is renamed or removed.
+
+### Added
+
+- **`AppSplash`** (loading tier 1) — `lockup`, `message`, `delayMs`, `className`.
+- **`RouteProgress`** (loading tier 2) — `label`, `delayMs`, `className`.
+- **`TableSkeleton`, `ListSkeleton`, `FormSkeleton`, `DetailHeaderSkeleton`**
+  (loading tier 3) — each takes `className` and an optional `label`; with a
+  label the hidden rows sit in a `role="status"` region that announces it
+  (what the apps' `details/ListSkeleton` wrapper did).
+- **`StatusMessage`** — the apps' `components/feedback/StatusMessage`, with
+  `page` and `shell` layouts, five tones and an opt-in `role="alert"`.
+- **`readableOn`, `contrastRatio`, `relativeLuminance`** and **`toasterProps`,
+  `useColorMode`** — shipped in 0.1.0 but not exported.
+- Prop types: `AppSplashProps`, `RouteProgressProps`, `SkeletonPatternProps`,
+  `StatusMessageProps`, `StatusMessageTone`.
+
+### Changed
+
+- Every user-visible string in these components is a prop with an English
+  default (`"Loading…"`, `"Loading page"`), so the apps pass i18next
+  translations. The package still has no i18n dependency.
+- `AppSplash` renders `message` as given. The unexported 0.1.0 file appended
+  `…` to it; a translated sentence now carries its own punctuation, and the
+  default is `"Loading…"`. Apps that rendered `t("common.status.splash", { message })`
+  pass that string as `message`.
+
+### Upgrading the auth apps
+
+Import the components above from `@maintainerd/maintainerd-ui` and delete
+`components/ui/app-splash.tsx`, `route-progress.tsx`, `skeleton-patterns.tsx`,
+`components/feedback/StatusMessage.tsx`, `lib/contrast.ts`, `lib/toaster.ts`
+and `components/details/ListSkeleton.tsx` (use the `label` prop instead).
+
+## 0.1.0 — 2026-12-05
 
 The foundation. Extracted from `maintainerd-auth/web/console`.
 
