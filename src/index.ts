@@ -13,6 +13,10 @@
 /* ── utilities ─────────────────────────────────────────────────────────────── */
 export { cn } from "./lib/utils"
 export { useIsMobile } from "./hooks/use-mobile"
+export { readableOn, contrastRatio, relativeLuminance } from "./lib/contrast"
+/* react-toastify stays the app's dependency: the package ships the container
+   props, the colour-mode hook and styles/toast.css, the app renders <ToastContainer>. */
+export { toasterProps, useColorMode } from "./lib/toaster"
 
 /* ── router injection (see src/navigation/navigation-context.tsx) ──────────── */
 export {
@@ -164,6 +168,24 @@ export {
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/ui/tabs"
 export { Textarea } from "./components/ui/textarea"
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./components/ui/tooltip"
+
+/* ── loading tiers and status (UIX-208, UIX-111) ──────────────────────────── */
+/* Every user-visible string is a prop with an English default, so an app
+   passes its translations; the package depends on no i18n library. */
+export { AppSplash, type AppSplashProps } from "./components/ui/app-splash"
+export { RouteProgress, type RouteProgressProps } from "./components/ui/route-progress"
+export {
+  TableSkeleton,
+  ListSkeleton,
+  FormSkeleton,
+  DetailHeaderSkeleton,
+  type SkeletonPatternProps,
+} from "./components/ui/skeleton-patterns"
+export {
+  StatusMessage,
+  type StatusMessageProps,
+  type StatusMessageTone,
+} from "./components/ui/status-message"
 
 /* ── field scaffold ────────────────────────────────────────────────────────── */
 /* Presentational and RHF-free on purpose — see src/field/field-shell.tsx. The

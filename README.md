@@ -215,6 +215,40 @@ owned by the consuming service.
 > the **root** entry, not into `/form`. `/form` is for bindings that genuinely
 > need a control.
 
+## Loading, status and toasts
+
+The loading tiers, the status message and the toast helpers both auth apps
+use. Every user-visible string is a prop with an English default, so an app
+passes its own translations; the package depends on no i18n library.
+
+```tsx
+import {
+  AppSplash, RouteProgress, TableSkeleton, StatusMessage,
+  toasterProps, useColorMode, readableOn,
+} from "@maintainerd/maintainerd-ui"
+
+<AppSplash lockup={<BrandLockup />} message={t("status.signingIn")} />   // default "Loading…"
+<Suspense fallback={<RouteProgress label={t("status.loadingPage")} />}>  // default "Loading page"
+<TableSkeleton rows={5} columns={4} label={t("users.loading")} />        // label is optional
+<StatusMessage icon={CircleAlert} tone="danger" variant="shell" title={t("…")} description={t("…")} alert />
+<ToastContainer {...toasterProps} theme={useColorMode()} />              // react-toastify stays the app's
+```
+
+| Export | Props |
+| --- | --- |
+| `AppSplash` | `lockup`, `message` (rendered as given, punctuation included; default `"Loading…"`), `delayMs` (150), `className` |
+| `RouteProgress` | `label` (accessible name; default `"Loading page"`), `delayMs` (150), `className` |
+| `TableSkeleton` / `ListSkeleton` / `FormSkeleton` / `DetailHeaderSkeleton` | `rows`+`columns` / `rows` / `fields` / —, plus `label` and `className` |
+| `StatusMessage` | `icon`, `tone` (`neutral` `info` `success` `warning` `danger`), `title`, `description`, `children` (actions), `variant` (`page` \| `shell`), `alert`, `className` |
+| `toasterProps`, `useColorMode()` | the shared `<ToastContainer>` props, and `"light"`/`"dark"` following `.dark` on `<html>` |
+| `readableOn`, `contrastRatio`, `relativeLuminance` | WCAG contrast helpers for runtime branding |
+
+Accessibility: the splash is a polite, busy `role="status"`; the route bar is a
+busy `role="progressbar"` that holds still under `prefers-reduced-motion`; the
+skeleton rows are always `aria-hidden`, and a `label` puts them in a
+`role="status"` region that announces it; `StatusMessage` uses `role="alert"`
+only when `alert` is set.
+
 ---
 
 ## CSS architecture
@@ -432,15 +466,18 @@ exit 0. `tsconfig.build.json` is the declaration-emit variant.
 ```
 src/
   index.ts                 the root entry's explicit export list
-  components/ui/           the 25 primitives, verbatim from auth
+  components/ui/           the 25 primitives, verbatim from auth, plus the
+                           loading tiers and StatusMessage
   field/                   FieldShell + the control contract (RHF-free)
   form/                    the react-hook-form entry point
   navigation/              router injection
   hooks/use-mobile.ts      the viewport hook Sidebar needs
   lib/utils.ts             cn()
+  lib/contrast.ts          WCAG contrast helpers
+  lib/toaster.ts           shared toast container props + colour-mode hook
   styles/                  the layered stylesheet
   test/setup.ts            jsdom shims Radix needs
-tests/                     dependency policy + CSS contract
+tests/                     dependency policy, CSS contract, public surface
 harness/                   the visual harness (not published)
 scripts/copy-styles.mjs    src/styles -> dist/styles, verbatim
 dependency-policy.json     the ban list, shared by lint and test
