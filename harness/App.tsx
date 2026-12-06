@@ -6,9 +6,11 @@
  * has somewhere to render. It is NOT published: package.json `files` ships only
  * dist, LICENSE, NOTICE and README.
  *
- * The three toggles across the top are the three axes that change how a
- * component looks: dark mode (the .dark class), runtime branding (the
- * data-console-theme attribute plus --md-* values) and the router injection.
+ * The toggles across the top are the axes that change how a component looks:
+ * dark mode (the .dark class), runtime branding (the theme attribute plus
+ * --md-* values), which scope attribute carries it (data-md-theme, or the
+ * deprecated data-console-theme), the opt-in "derived" variant, and the router
+ * injection.
  * The sample --md-* values below deliberately live HERE and not in the library —
  * they are what a service supplies, and the library must never contain them.
  */
@@ -146,19 +148,36 @@ const SAMPLE_BRAND_VARS: Record<string, string> = {
   "--md-table-container-radius": "12px",
   "--md-table-container-border": "#99f6e4",
   "--md-table-container-border-width": "1px",
+  "--md-auth-page-bg": "linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%)",
+  "--md-auth-form-bg": "#ffffff",
+  "--md-auth-form-border": "#5eead4",
+  "--md-auth-form-text": "#134e4a",
+  "--md-top-panel-bg": "#134e4a",
+  "--md-top-panel-text": "#f0fdfa",
+  "--md-top-panel-border": "#0f766e",
+  "--md-side-panel-section-text": "#0f766e",
+  "--md-sidebar-item-active-bg": "#ccfbf1",
+  "--md-sidebar-item-active-text": "#134e4a",
 }
 
-function applyBrand(active: boolean) {
+/** Which <html> attribute carries the theme: the 0.3.0 name or the deprecated one. */
+type ThemeScope = "data-md-theme" | "data-console-theme"
+
+function applyBrand(active: boolean, scope: ThemeScope, derived: boolean) {
   const root = document.documentElement
+  root.removeAttribute("data-md-theme")
+  root.removeAttribute("data-console-theme")
+  root.removeAttribute("data-md-theme-variant")
   if (!active) {
-    root.removeAttribute("data-console-theme")
     for (const name of Object.keys(SAMPLE_BRAND_VARS)) root.style.removeProperty(name)
     return
   }
   for (const [name, value] of Object.entries(SAMPLE_BRAND_VARS)) {
     root.style.setProperty(name, value)
   }
-  root.setAttribute("data-console-theme", "active")
+  root.setAttribute(scope, "active")
+  // The variant only exists on the 0.3.0 attribute.
+  if (derived && scope === "data-md-theme") root.setAttribute("data-md-theme-variant", "derived")
 }
 
 function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
@@ -192,6 +211,8 @@ const ROWS = [
 export function App() {
   const [dark, setDark] = useState(false)
   const [branded, setBranded] = useState(false)
+  const [scope, setScope] = useState<ThemeScope>("data-md-theme")
+  const [derived, setDerived] = useState(false)
   const [checkbox, setCheckbox] = useState<boolean | "indeterminate">("indeterminate")
 
   function toggleDark(next: boolean) {
@@ -201,7 +222,18 @@ export function App() {
 
   function toggleBrand(next: boolean) {
     setBranded(next)
-    applyBrand(next)
+    applyBrand(next, scope, derived)
+  }
+
+  function toggleLegacyScope(legacy: boolean) {
+    const next: ThemeScope = legacy ? "data-console-theme" : "data-md-theme"
+    setScope(next)
+    applyBrand(branded, next, derived)
+  }
+
+  function toggleDerived(next: boolean) {
+    setDerived(next)
+    applyBrand(branded, scope, next)
   }
 
   return (
@@ -241,6 +273,14 @@ export function App() {
               <Label className="gap-2">
                 <Switch checked={branded} onCheckedChange={toggleBrand} />
                 Branded (--md-*)
+              </Label>
+              <Label className="gap-2">
+                <Switch checked={scope === "data-console-theme"} onCheckedChange={toggleLegacyScope} />
+                Legacy data-console-theme
+              </Label>
+              <Label className="gap-2">
+                <Switch checked={derived} onCheckedChange={toggleDerived} />
+                Derived variant
               </Label>
             </div>
           </header>
@@ -534,6 +574,54 @@ export function App() {
                 <StatusMessage icon={CircleAlertIcon} tone="info" variant="shell" title="Client not found" description="It may have been deleted.">
                   <Button variant="outline">Back to clients</Button>
                 </StatusMessage>
+              </div>
+            </Section>
+
+            <Section
+              title="Auth app surfaces"
+              note={`The identity attributes branded since 0.3.0: data-auth-identity-* shell and card, and the neutral data-md-top-* / data-md-sidebar-* shell. Turn on "Derived variant" to see identity's card muted text, icon chips and link colour.`}
+            >
+              <div data-auth-identity-account-shell className="w-full overflow-hidden rounded-md border">
+                <header data-md-top-panel className="flex h-12 items-center gap-3 border-b px-4">
+                  <span data-md-top-logo-label className="font-semibold">
+                    Identity
+                  </span>
+                  <Button variant="ghost" size="sm" data-md-top-logout className="ml-auto">
+                    Sign out
+                  </Button>
+                </header>
+                <div className="flex gap-4 p-4">
+                  <aside data-md-sidebar className="flex w-48 flex-col gap-1 rounded-md border p-2">
+                    <p data-md-sidebar-section data-md-sidebar-section-label className="px-2 text-xs font-medium">
+                      Account
+                    </p>
+                    <a data-md-sidebar-item data-active="true" href="#profile" className="flex items-center gap-2 px-2 text-sm">
+                      <SettingsIcon className="size-4" /> Profile
+                    </a>
+                    <a data-md-sidebar-item href="#security" className="flex items-center gap-2 px-2 text-sm">
+                      <BellIcon className="size-4" /> Security
+                    </a>
+                  </aside>
+                  <Card className="flex-1">
+                    <CardHeader>
+                      <CardTitle>Linked identities</CardTitle>
+                      <CardDescription>Muted text follows the listing meta colour under the variant.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex items-center gap-3">
+                      <div className="bg-muted text-muted-foreground flex items-center justify-center rounded-md">
+                        <BellIcon className="size-4" />
+                      </div>
+                      <Button variant="link">Manage</Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+              <div data-auth-identity-shell className="flex w-full justify-center rounded-md p-8">
+                <div data-auth-identity-card className="w-full max-w-sm space-y-4 rounded-md border p-6">
+                  <p className="font-semibold">Sign in</p>
+                  <Input placeholder="Email" />
+                  <Button className="w-full">Continue</Button>
+                </div>
               </div>
             </Section>
 
