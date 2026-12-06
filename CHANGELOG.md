@@ -4,6 +4,74 @@ All notable changes to `@maintainerd/maintainerd-ui`. Newest first.
 
 > Published as `@maintainerd/maintainerd-ui`. Renamed from `@maintainerd/ui` on 2026-12-05; that name is deprecated.
 
+## 0.3.0 — unreleased
+
+One brand layer for both auth apps (UIX-210). Identity can drop its
+`data-identity-theme` fork of `brand/` and import `styles.css`. The console needs
+no change in 0.3.x. No variable, export or component is renamed or removed.
+
+### Added
+
+- **`data-md-theme="active"`**, the neutral scope attribute. Every brand rule,
+  and the branded autofill rule in `base/browser.css`, is now scoped to
+  `:is(html[data-md-theme="active"], html[data-console-theme="active"])`. The
+  specificity is the same as 0.2.0's prefix.
+- **`data-md-theme-variant="derived"`**, an opt-in variant (only with
+  `data-md-theme`) for identity's behaviour on shared elements: overlays, card
+  muted text, icon chips and bordered `role="alert"` boxes follow the card,
+  listing and alert tokens; a card outranks a listing surface on the same element;
+  icon primary buttons hover; every button variant sets its font size; link
+  buttons use `--md-ghost-button-text`; no pressed-state filter. See the README,
+  "Two auth apps, one rule set".
+- **Identity shell rules** in `brand/shell.css`: `[data-auth-identity-shell]`,
+  `[data-auth-identity-account-shell]` (painted with `background`, so a gradient
+  page background works) and `[data-auth-identity-card]`, with its nested
+  `bg-card` panels.
+- **Neutral shell selectors** added to the existing top-panel and side-nav rules:
+  `data-md-top-panel`, `data-md-top-logo-label`, `data-md-top-logout` (a ghost
+  Button in the bar), `data-md-sidebar`, `data-md-sidebar-section-label`,
+  `data-md-sidebar-item`, `data-md-sidebar-sub-item`, `data-md-sidebar-chevron`.
+- **`--md-side-panel-section-text`** in the variable contract (now 423 names):
+  the panel-wide section-label colour, read under `--md-sidebar-section-text`.
+  Both auth apps already set it.
+- **Fallbacks** (identity's values) on every brand rule that identity's surfaces
+  use. The console sets every contract variable, so it never reaches them.
+- Tests: the scope pairing, the variant's scope, fallbacks on identity's rules,
+  the identity surfaces, and four more palette contrast pairs (side-nav text on
+  `--sidebar`, `--foreground` on `--accent`, `--card-foreground` on `--card`).
+- Harness: legacy-attribute and derived-variant toggles, and an "Auth app
+  surfaces" section.
+
+### Deprecated
+
+- **`data-console-theme="active"`**. It works unchanged in 0.3.x and is
+  **removed in 0.4.0**. Set `data-md-theme="active"` instead. Nothing else about
+  the console's branding changes.
+
+### Upgrading the auth apps
+
+**Console** (`web/console`): in `src/lib/branding/consoleTheme.ts`, set
+`THEME_ATTRIBUTE = "data-md-theme"` and update `consoleTheme.test.ts` and
+`src/styles/README.md`. This is optional in 0.3.x and required before 0.4.0. Do
+not set the variant.
+
+**Identity** (`web/identity`):
+
+1. `src/index.css`: replace the six layer imports (`tw-animate-css`, `tokens/*`,
+   `base/*`, `toast.css`) with `@import "@maintainerd/maintainerd-ui/styles.css";`
+   after `@import "tailwindcss";`. Keep the `@source` line and the app's own
+   rules.
+2. Delete the `data-identity-theme` fork: every `html[data-identity-theme="active"]`
+   rule **except** the five `.auth-*` panel rules (`.auth-page-background`,
+   `.auth-form-panel`/`.auth-full-page-panel`, `.auth-split-brand-panel`,
+   `.auth-progress-panel`, `.auth-security-panel`). Re-scope those five to
+   `html[data-md-theme="active"]`. Keep the unscoped autofill rule.
+3. `src/utils/branding.ts`: set and restore `data-md-theme="active"` and
+   `data-md-theme-variant="derived"` where it now sets `data-identity-theme`
+   (apply, the no-metadata branch and the restore closure). Update
+   `branding.test.ts`.
+4. Bump both apps to `@maintainerd/maintainerd-ui@0.3.0`.
+
 ## 0.2.0 — unreleased
 
 Exports what both auth apps (`web/console`, `web/identity`) still kept as
