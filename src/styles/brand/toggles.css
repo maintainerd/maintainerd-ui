@@ -2,7 +2,7 @@
    containers that wrap a switch or checkbox list.
    Contract: --md-switch-*, --md-switch-sub-*, --md-checkbox-sub-*. */
 /* Toggles and option groups */
-html[data-console-theme="active"] [data-slot="switch"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="switch"] {
   width: var(--md-switch-width) !important;
   height: var(--md-switch-height) !important;
   background-color: var(--md-switch-unchecked-bg) !important;
@@ -12,46 +12,46 @@ html[data-console-theme="active"] [data-slot="switch"] {
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="switch"][data-state="checked"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="switch"][data-state="checked"] {
   background-color: var(--md-switch-bg) !important;
 }
 
-html[data-console-theme="active"] [data-slot="switch"]:hover {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="switch"]:hover {
   background-color: var(--md-switch-hover) !important;
 }
 
-html[data-console-theme="active"] [data-slot="switch"][data-state="unchecked"]:hover {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="switch"][data-state="unchecked"]:hover {
   background-color: var(--md-switch-unchecked-bg) !important;
 }
 
-html[data-console-theme="active"] [data-slot="switch-thumb"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="switch-thumb"] {
   width: var(--md-switch-thumb-size) !important;
   height: var(--md-switch-thumb-size) !important;
   background-color: var(--md-switch-thumb-bg) !important;
 }
 
-html[data-console-theme="active"] [data-md-switch-sub-container] {
-  background-color: var(--md-switch-sub-bg) !important;
-  border-color: var(--md-switch-sub-border) !important;
-  border-width: var(--md-switch-sub-border-width) !important;
-  border-radius: var(--md-switch-sub-radius) !important;
-  color: var(--md-switch-sub-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-switch-sub-container] {
+  background-color: var(--md-switch-sub-bg, var(--md-card-bg, var(--card))) !important;
+  border-color: var(--md-switch-sub-border, var(--border)) !important;
+  border-width: var(--md-switch-sub-border-width, 1px) !important;
+  border-radius: var(--md-switch-sub-radius, var(--radius-md)) !important;
+  color: var(--md-switch-sub-text, var(--foreground)) !important;
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-md-switch-sub-container]:hover {
-  background-color: var(--md-switch-sub-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-switch-sub-container]:hover {
+  background-color: var(--md-switch-sub-hover, var(--md-switch-sub-bg, var(--md-card-bg, var(--card)))) !important;
 }
 
-html[data-console-theme="active"] [data-md-checkbox-sub-container] {
-  background-color: var(--md-checkbox-sub-bg) !important;
-  border-color: var(--md-checkbox-sub-border) !important;
-  border-width: var(--md-checkbox-sub-border-width) !important;
-  border-radius: var(--md-checkbox-sub-radius) !important;
-  color: var(--md-checkbox-sub-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-checkbox-sub-container] {
+  background-color: var(--md-checkbox-sub-bg, var(--md-card-bg, var(--card))) !important;
+  border-color: var(--md-checkbox-sub-border, var(--border)) !important;
+  border-width: var(--md-checkbox-sub-border-width, 1px) !important;
+  border-radius: var(--md-checkbox-sub-radius, var(--radius-md)) !important;
+  color: var(--md-checkbox-sub-text, var(--foreground)) !important;
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-md-checkbox-sub-container] > *:hover {
-  background-color: var(--md-checkbox-sub-hover) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-checkbox-sub-container] > *:hover {
+  background-color: var(--md-checkbox-sub-hover, var(--md-checkbox-sub-bg, var(--md-card-bg, var(--card)))) !important;
 }

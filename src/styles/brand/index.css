@@ -2,13 +2,35 @@
  * Layer 3 — the --md-* brand contract.
  *
  * WHAT THIS LAYER IS
- * Every rule here is scoped to `html[data-console-theme="active"]` and reads
- * --md-* variables. With the attribute absent, the whole layer is inert and
- * components render from the tokens/ palette. A service that has branding to
- * apply sets the --md-* variables it cares about (typically inline on <html>)
- * and adds the attribute; unset variables keep their `var(…, fallback)` value.
- * The library ships the CONTRACT — selectors and variable names — and never a
- * tenant's values.
+ * Every rule here is scoped to the theme attribute on <html>:
+ *
+ *   :is(html[data-md-theme="active"], html[data-console-theme="active"])
+ *
+ * `data-md-theme` is the scope attribute (0.3.0). `data-console-theme` is the
+ * 0.1/0.2 name, still accepted in 0.3.x and DEPRECATED: it is removed in 0.4.0.
+ * :is() keeps the specificity of the old `html[data-console-theme="active"]`
+ * prefix, so the cascade between these rules is unchanged.
+ *
+ * With the attribute absent, the whole layer is inert and components render
+ * from the tokens/ palette. A service that has branding to apply sets the --md-*
+ * variables it cares about (typically inline on <html>) and adds the attribute;
+ * unset variables keep their `var(…, fallback)` value. The library ships the
+ * CONTRACT — selectors and variable names — and never a tenant's values.
+ *
+ * THE "derived" VARIANT
+ * `data-md-theme-variant="derived"` on the same <html> (with data-md-theme, not
+ * the deprecated attribute) turns on a small set of rules, each at the end of
+ * its surface file, for apps that brand only a few surfaces and let the rest
+ * follow them: overlays and card text follow the card and listing tokens, icon
+ * chips drawn with utility classes are sized like listing icons, bordered
+ * role="alert" boxes are alert surfaces, link buttons take the ghost text
+ * colour, and the pressed-state filter is off. Identity uses it; the console
+ * does not. Its scope is
+ *
+ *   html[data-md-theme="active"]:where([data-md-theme-variant="derived"])
+ *
+ * whose :where() adds no specificity, so a variant rule outranks the base rule
+ * it refines only by coming later or by its own selector.
  *
  * WHY !important IS EVERYWHERE
  * These rules override Tailwind utility classes baked into the components
@@ -34,9 +56,11 @@
  *
  * The selectors match STABLE ATTRIBUTES, never utility classes: `data-slot`
  * (emitted by every primitive), `data-variant` / `data-state` / `data-active`
- * (emitted by the variant-bearing primitives), and `data-md-*` / `data-console-*`
- * (put on a composite by the app shell). Style a Tailwind class here and the
- * next class-name change breaks branding.
+ * (emitted by the variant-bearing primitives), and `data-md-*` /
+ * `data-console-*` / `data-auth-identity-*` (put on a composite by the app
+ * shell). Style a Tailwind class here and the next class-name change breaks
+ * branding. The few class selectors that exist (listing and card icon chips,
+ * panels inside the identity card) are marked where they appear.
  *
  * File order below is the cascade order and matches the source it was extracted
  * from. Later files override earlier ones at equal specificity; keep it.

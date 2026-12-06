@@ -21,8 +21,9 @@
  *
  * To retheme, redeclare tokens/ variables at higher specificity. To rebrand a
  * single surface at runtime, set that surface's --md-* variables (see
- * brand/index.css for the naming rule) and put data-console-theme="active" on
- * <html>. Never edit these files in a consumer; they are replaced on upgrade.
+ * brand/index.css for the naming rule) and put data-md-theme="active" on
+ * <html> (data-console-theme="active" still works in 0.3.x but is deprecated).
+ * Never edit these files in a consumer; they are replaced on upgrade.
  */
 @import "tw-animate-css";
 

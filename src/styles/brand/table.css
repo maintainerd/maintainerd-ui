@@ -3,8 +3,8 @@
    switched to border-collapse: separate here.
    Contract: --md-table-{container,header,row,cell}-*. */
 /* Tables */
-html[data-console-theme="active"] [data-slot="table-container"],
-html[data-console-theme="active"] [data-md-table-shell] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-container"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-table-shell] {
   background-color: var(--md-table-container-bg) !important;
   border-color: var(--md-table-container-border) !important;
   border-width: var(--md-table-container-border-width) !important;
@@ -13,47 +13,47 @@ html[data-console-theme="active"] [data-md-table-shell] {
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-md-table-shell] [data-slot="table-container"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-table-shell] [data-slot="table-container"] {
   border-width: 0 !important;
   border-radius: inherit !important;
 }
 
-html[data-console-theme="active"] [data-slot="table"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table"] {
   border-collapse: separate !important;
   border-spacing: 0 !important;
   color: var(--md-table-container-text) !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-header"],
-html[data-console-theme="active"] [data-slot="table-header"] [data-slot="table-row"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-header"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-header"] [data-slot="table-row"] {
   background-color: var(--md-table-header-bg) !important;
   border-color: var(--md-table-header-border) !important;
   color: var(--md-table-header-text) !important;
   border-radius: var(--md-table-header-radius) var(--md-table-header-radius) 0 0 !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-head"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-head"] {
   background-color: var(--md-table-header-bg) !important;
   color: var(--md-table-header-text) !important;
   font-size: var(--md-table-header-font-size) !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-row"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-row"] {
   background-color: var(--md-table-row-bg) !important;
   border-color: var(--md-table-row-border) !important;
   border-width: 0 0 var(--md-table-row-border-width) 0 !important;
   color: var(--md-table-row-text) !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-body"] [data-slot="table-row"]:last-child {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-body"] [data-slot="table-row"]:last-child {
   border-radius: 0 0 var(--md-table-row-radius) var(--md-table-row-radius) !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-body"] [data-slot="table-row"]:hover {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-body"] [data-slot="table-row"]:hover {
   background-color: var(--md-table-row-hover) !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-cell"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-cell"] {
   background-color: var(--md-table-cell-bg) !important;
   border-color: var(--md-table-cell-border) !important;
   color: var(--md-table-cell-text) !important;
@@ -61,15 +61,15 @@ html[data-console-theme="active"] [data-slot="table-cell"] {
 }
 
 /* Selected rows and numeric columns (UIX-206). */
-html[data-console-theme="active"] [data-slot="table-row"][data-state="selected"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-row"][data-state="selected"] {
   background-color: var(--selected) !important;
 }
 
-html[data-console-theme="active"] :is([data-slot="table-cell"], [data-slot="table-head"])[data-numeric] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) :is([data-slot="table-cell"], [data-slot="table-head"])[data-numeric] {
   font-variant-numeric: tabular-nums;
   text-align: right !important;
 }
 
-html[data-console-theme="active"] [data-slot="table-header"] [data-slot="table-row"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-header"] [data-slot="table-row"] {
   border-bottom-color: var(--border-strong) !important;
 }

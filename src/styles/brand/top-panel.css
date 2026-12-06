@@ -1,27 +1,31 @@
 /* Brand · top panel — the app bar and every control docked in it (icon controls,
-   dropdown triggers, the profile trigger). The Create button lives in
-   buttons.css because it is a Button variant, not a bare control.
+   dropdown triggers, the profile trigger, the sign-out button). The Create
+   button lives in buttons.css because it is a Button variant, not a bare control.
+   The bar and logo label accept the console's data-console-* attributes and the
+   neutral data-md-* ones identity's account shell puts on them.
    Contract: --md-top-panel-*, --md-top-control-*, --md-top-dropdown-*,
    --md-top-profile-*. */
 /* Top panel */
-html[data-console-theme="active"] [data-console-top-panel] {
-  background-color: var(--md-top-panel-bg) !important;
-  border-color: var(--md-top-panel-border) !important;
-  color: var(--md-top-panel-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-panel],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-top-panel] {
+  background-color: var(--md-top-panel-bg, var(--card)) !important;
+  border-color: var(--md-top-panel-border, var(--border)) !important;
+  color: var(--md-top-panel-text, var(--foreground)) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-logo-label] {
-  color: var(--md-top-panel-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-logo-label],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-top-logo-label] {
+  color: var(--md-top-panel-text, currentColor) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-control],
-html[data-console-theme="active"] [data-console-top-dropdown-trigger],
-html[data-console-theme="active"] [data-console-top-profile-trigger] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-control],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-dropdown-trigger],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-profile-trigger] {
   border-style: solid !important;
   transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-console-theme="active"] [data-console-top-control] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-control] {
   height: var(--md-top-control-height) !important;
   min-width: var(--md-top-control-height) !important;
   background-color: var(--md-top-control-bg) !important;
@@ -32,14 +36,35 @@ html[data-console-theme="active"] [data-console-top-control] {
   font-size: var(--md-top-control-font-size) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-control]:hover,
-html[data-console-theme="active"] [data-console-top-control][data-state="open"],
-html[data-console-theme="active"] [data-console-top-control]:active {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-control]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-control][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-control]:active {
   background-color: var(--md-top-control-hover) !important;
   color: var(--md-top-panel-text) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-dropdown-trigger] {
+/* A ghost Button docked in the bar (identity's sign-out) is a top control. The
+   selector repeats data-slot and data-variant so it outranks the ghost-button
+   resting rule; the ghost sizing rule in buttons.css still sets its height. */
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-md-top-logout][data-variant="ghost"] {
+  height: var(--md-top-control-height, 2.25rem) !important;
+  background-color: var(--md-top-control-bg, transparent) !important;
+  border-color: var(--md-top-control-border, transparent) !important;
+  border-width: var(--md-top-control-border-width, 0px) !important;
+  border-radius: var(--md-top-control-radius, 3px) !important;
+  color: var(--md-top-control-text, var(--md-top-panel-text, currentColor)) !important;
+  font-size: var(--md-top-control-font-size, 0.875rem) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-md-top-logout][data-variant="ghost"]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="button"][data-md-top-logout][data-variant="ghost"]:active {
+  background-color: var(--md-top-control-hover, color-mix(in srgb, currentColor 10%, transparent)) !important;
+  color: var(--md-top-control-text, var(--md-top-panel-text, currentColor)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-dropdown-trigger] {
   height: var(--md-top-dropdown-height) !important;
   background-color: var(--md-top-dropdown-bg) !important;
   border-color: var(--md-top-dropdown-border) !important;
@@ -49,14 +74,14 @@ html[data-console-theme="active"] [data-console-top-dropdown-trigger] {
   font-size: var(--md-top-dropdown-font-size) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-dropdown-trigger]:hover,
-html[data-console-theme="active"] [data-console-top-dropdown-trigger][data-state="open"],
-html[data-console-theme="active"] [data-console-top-dropdown-trigger]:active {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-dropdown-trigger]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-dropdown-trigger][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-dropdown-trigger]:active {
   background-color: var(--md-top-dropdown-hover) !important;
   color: var(--md-top-panel-text) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-profile-trigger] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-profile-trigger] {
   height: var(--md-top-profile-height) !important;
   background-color: var(--md-top-profile-bg) !important;
   border-color: var(--md-top-profile-border) !important;
@@ -66,9 +91,9 @@ html[data-console-theme="active"] [data-console-top-profile-trigger] {
   font-size: var(--md-top-profile-font-size) !important;
 }
 
-html[data-console-theme="active"] [data-console-top-profile-trigger]:hover,
-html[data-console-theme="active"] [data-console-top-profile-trigger][data-state="open"],
-html[data-console-theme="active"] [data-console-top-profile-trigger]:active {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-profile-trigger]:hover,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-profile-trigger][data-state="open"],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-top-profile-trigger]:active {
   background-color: var(--md-top-profile-hover) !important;
   color: var(--md-top-panel-text) !important;
 }

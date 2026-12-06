@@ -8,6 +8,9 @@
 # name is a feature (update this file in the same commit), losing or renaming one
 # is a breaking change for every console that already sets it.
 #
+# 0.3.0 adds --md-side-panel-section-text (identity's panel-wide section label
+# colour, UIX-210). Both auth apps already write it.
+#
 # Lines starting with # are comments; everything else is one variable name.
 --md-alert-bg
 --md-alert-border
@@ -171,6 +174,7 @@
 --md-side-panel-item-hover-text
 --md-side-panel-item-icon
 --md-side-panel-item-icon-hover
+--md-side-panel-section-text
 --md-status-accepted-bg
 --md-status-accepted-border
 --md-status-accepted-border-width

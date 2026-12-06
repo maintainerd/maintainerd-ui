@@ -1,18 +1,46 @@
 /* Brand · app shell — body typeface, and the unauthenticated (login/guard) page
-   background and card. Contract: --md-font-family, --md-auth-*. */
+   background and card, for both auth apps' shell attributes:
+     console   [data-console-auth-shell]   [data-console-auth-card]
+     identity  [data-auth-identity-shell]  [data-auth-identity-account-shell]
+               [data-auth-identity-card]
+   The identity shells paint `background` (not background-color) because a
+   tenant's page background may be a gradient.
+   Contract: --md-font-family, --md-auth-*. */
 /* App shell */
-html[data-console-theme="active"] body {
-  font-family: var(--md-font-family);
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) body {
+  font-family: var(--md-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
 }
 
-html[data-console-theme="active"] [data-console-auth-shell] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-auth-shell] {
   background-color: var(--md-auth-page-bg, var(--background)) !important;
   color: var(--md-auth-form-text, var(--foreground)) !important;
 }
 
-html[data-console-theme="active"] [data-console-auth-card] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-auth-card] {
   background-color: var(--md-auth-form-bg, var(--card)) !important;
   border-color: var(--md-auth-form-border, var(--border)) !important;
   color: var(--md-auth-form-text, var(--foreground)) !important;
   box-shadow: var(--md-auth-form-shadow, none) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-shell],
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-account-shell] {
+  background: var(--md-auth-page-bg, var(--background)) !important;
+  color: var(--md-auth-form-text, var(--foreground)) !important;
+}
+
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-card] {
+  background-color: var(--md-auth-form-bg, var(--card)) !important;
+  border-color: var(--md-auth-form-border, var(--border)) !important;
+  color: var(--md-auth-form-text, var(--foreground)) !important;
+  box-shadow: var(--md-auth-form-shadow, none) !important;
+}
+
+/* Card-coloured panels nested in the identity card take the form colour, so the
+   card reads as one surface. Class selectors are the exception to the
+   attribute-only rule here, as in listings.css: the nested panels carry no
+   stable attribute. */
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-card] .bg-card,
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-card] [class*="bg-card"] {
+  background-color: var(--md-auth-form-bg, var(--card)) !important;
 }

@@ -43,6 +43,28 @@ const allCss = [
   brandCss,
 ].join("\n")
 
+/** The theme scope every brand rule starts with (0.3.0). */
+const SCOPE = ':is(html[data-md-theme="active"], html[data-console-theme="active"])'
+/** The opt-in "derived" variant's scope; :where() adds no specificity. */
+const VARIANT_SCOPE = 'html[data-md-theme="active"]:where([data-md-theme-variant="derived"])'
+
+/** Each rule's selector list and declaration block (the brand files are flat). */
+function rulesIn(css: string): { selector: string; body: string }[] {
+  return css
+    .split("}")
+    .map((block) => block.split("{"))
+    .filter((parts) => parts.length === 2 && parts[0].trim().length > 0)
+    .map(([selector, body]) => ({ selector: selector.trim(), body }))
+}
+
+/** Every individual selector, split out of its comma-separated list. */
+function selectorsIn(css: string): string[] {
+  return rulesIn(css).flatMap(({ selector }) =>
+    // Split on the commas between selectors, not the ones inside :is()/:not().
+    selector.split(/,(?![^(]*\))/).map((part) => part.trim()),
+  )
+}
+
 function mdVariablesIn(css: string): Set<string> {
   return new Set(css.match(/--md-[a-z0-9-]+/g) ?? [])
 }
@@ -77,20 +99,74 @@ describe("--md-* branding contract", () => {
   })
 
   it("scopes every brand rule to the theme attribute", () => {
-    // A brand rule that escapes html[data-console-theme="active"] would apply
-    // unbranded, overriding the palette for consumers who never opted in.
-    const offenders = brandFiles.flatMap((name) => {
-      const selectors = read(BRAND, name)
-        .split("}")
-        .map((block) => block.split("{")[0].trim())
-        .filter((selector) => selector.length > 0)
-
-      return selectors
-        .filter((selector) => !selector.includes('html[data-console-theme="active"]'))
-        .map((selector) => `${name}: ${selector}`)
-    })
+    // A brand rule that escapes the scope would apply unbranded, overriding the
+    // palette for consumers who never opted in.
+    const offenders = brandFiles.flatMap((name) =>
+      selectorsIn(read(BRAND, name))
+        .filter((selector) => !selector.startsWith(SCOPE) && !selector.startsWith(VARIANT_SCOPE))
+        .map((selector) => `${name}: ${selector}`),
+    )
 
     expect(offenders).toEqual([])
+  })
+})
+
+describe("theme scope attribute (0.3.0)", () => {
+  const allBrand = [brandCss, read(STYLES, "base", "browser.css")].join("\n")
+
+  it("accepts data-md-theme and the deprecated data-console-theme in one :is()", () => {
+    // :is() keeps the specificity of the 0.2.0 `html[data-console-theme]` prefix,
+    // so the cascade between brand rules is the same under either attribute.
+    // Every occurrence of the legacy attribute must sit inside that pair: a bare
+    // one would be a rule that ignores data-md-theme.
+    const legacy = allBrand.split('html[data-console-theme="active"]').length - 1
+    const paired = allBrand.split(SCOPE).length - 1
+    expect(paired).toBeGreaterThan(0)
+    expect(legacy).toBe(paired)
+  })
+
+  it("keeps the variant opt-in, specificity-neutral and off the legacy attribute", () => {
+    const variantSelectors = brandFiles.flatMap((name) =>
+      selectorsIn(read(BRAND, name)).filter((selector) => selector.includes("data-md-theme-variant")),
+    )
+    expect(variantSelectors.length).toBeGreaterThan(0)
+    for (const selector of variantSelectors) {
+      expect(selector.startsWith(VARIANT_SCOPE), selector).toBe(true)
+      expect(selector).not.toContain("data-console-theme")
+    }
+  })
+
+  it("gives every --md-* read in a rule identity relies on a fallback", () => {
+    // Identity sets only the variables a tenant configured, so a variable read
+    // without a fallback there renders `unset`. The console sets every name.
+    const identityRules = brandFiles.flatMap((name) =>
+      rulesIn(read(BRAND, name)).filter(
+        ({ selector }) =>
+          selector.includes("data-md-theme-variant") ||
+          /\[data-(auth-identity|md-top-panel|md-top-logo-label|md-top-logout|md-sidebar)/.test(selector),
+      ),
+    )
+    const bare = identityRules.flatMap(({ selector, body }) =>
+      [...body.matchAll(/var\((--md-[a-z0-9-]+)\)/g)].map((match) => `${selector.split("\n")[0]} → ${match[1]}`),
+    )
+
+    expect(identityRules.length).toBeGreaterThan(0)
+    expect(bare).toEqual([])
+  })
+
+  it("brands identity's auth shell and card surfaces", () => {
+    const shell = read(BRAND, "shell.css")
+    for (const attribute of ["data-auth-identity-shell", "data-auth-identity-account-shell", "data-auth-identity-card"]) {
+      expect(shell).toContain(`${SCOPE} [${attribute}]`)
+    }
+    // A tenant page background may be a gradient, so the shell sets `background`.
+    expect(shell).toMatch(/\[data-auth-identity-account-shell\] \{\s*background: var\(--md-auth-page-bg, /)
+  })
+
+  it("reads --md-side-panel-section-text under a section's own text colour", () => {
+    expect(read(BRAND, "side-nav.css")).toContain(
+      "var(--md-sidebar-section-text, var(--md-side-panel-section-text, var(--muted-foreground)))",
+    )
   })
 })
 

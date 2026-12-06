@@ -1,16 +1,16 @@
 /* Brand · surfaces — card and alert, the two neutral containers.
    Contract: --md-card-*, --md-alert-*. */
 /* Cards and notices */
-html[data-console-theme="active"] [data-slot="card"] {
-  background-color: var(--md-card-bg) !important;
-  border-color: var(--md-card-border) !important;
-  border-width: var(--md-card-border-width) !important;
-  border-radius: var(--md-card-radius) !important;
-  color: var(--md-card-text) !important;
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="card"] {
+  background-color: var(--md-card-bg, var(--card)) !important;
+  border-color: var(--md-card-border, var(--border)) !important;
+  border-width: var(--md-card-border-width, 1px) !important;
+  border-radius: var(--md-card-radius, var(--radius-lg)) !important;
+  color: var(--md-card-text, var(--card-foreground)) !important;
   border-style: solid !important;
 }
 
-html[data-console-theme="active"] [data-slot="alert"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="alert"] {
   border-width: var(--md-alert-border-width) !important;
   border-radius: var(--md-alert-radius) !important;
   border-style: solid !important;
@@ -18,15 +18,47 @@ html[data-console-theme="active"] [data-slot="alert"] {
 
 /* Semantic notices keep their semantic surface: those colours are not
    tenant-brandable (UIX-202). */
-html[data-console-theme="active"] [data-slot="alert"]:not([data-variant="destructive"], [data-variant="info"], [data-variant="success"], [data-variant="warning"]) {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="alert"]:not([data-variant="destructive"], [data-variant="info"], [data-variant="success"], [data-variant="warning"]) {
   background-color: var(--md-alert-bg) !important;
   border-color: var(--md-alert-border) !important;
 }
 
-html[data-console-theme="active"] [data-slot="alert"][data-variant="default"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="alert"][data-variant="default"] {
   color: var(--md-alert-text) !important;
 }
 
-html[data-console-theme="active"] [data-slot="alert"][data-variant="default"] [data-slot="alert-description"] {
+:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="alert"][data-variant="default"] [data-slot="alert-description"] {
   color: var(--md-alert-text) !important;
+}
+
+/* Variant "derived" (see brand/index.css).
+   1. A card outranks the listing and option surfaces it is combined with
+      (`<Card data-md-listing-item>`): the extra :not() lifts it one attribute
+      above them, and listings.css still wins on :hover. The identity auth card
+      is excluded; shell.css paints it.
+   2. Muted text inside a card takes the listing meta colour.
+   3. Any bordered role="alert" box, and [data-md-alert], is an alert surface
+      that falls back to the card. */
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="card"]:not([data-auth-identity-card]) {
+  background-color: var(--md-card-bg, var(--card)) !important;
+  border-color: var(--md-card-border, var(--border)) !important;
+  border-width: var(--md-card-border-width, 1px) !important;
+  border-radius: var(--md-card-radius, var(--radius-lg)) !important;
+  color: var(--md-card-text, var(--card-foreground)) !important;
+  border-style: solid !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="card"] [data-slot="card-description"],
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="card"] .text-muted-foreground {
+  color: var(--md-listing-meta-text, var(--muted-foreground)) !important;
+}
+
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [role="alert"].border,
+html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-md-alert] {
+  background-color: var(--md-alert-bg, var(--md-card-bg, var(--card))) !important;
+  border-color: var(--md-alert-border, var(--border)) !important;
+  border-width: var(--md-alert-border-width, 1px) !important;
+  border-radius: var(--md-alert-radius, var(--radius-md)) !important;
+  color: var(--md-alert-text, var(--foreground)) !important;
+  border-style: solid !important;
 }
