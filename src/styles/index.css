@@ -18,11 +18,13 @@
  *   tokens/  what a value IS      — variable declarations, no selectors but :root
  *   base/    what the document IS — element defaults and browser quirk fixes
  *   brand/   what a component IS  — the --md-* contract, one file per surface
+ *   patterns/ how parts work together — pop-ups, forms, rows to pick from, tabs
  *
- * To retheme, redeclare tokens/ variables at higher specificity. To rebrand a
- * single surface at runtime, set that surface's --md-* variables (see
- * brand/index.css for the naming rule) and put data-md-theme="active" on
- * <html> (data-console-theme="active" still works in 0.3.x but is deprecated).
+ * This file alone gives the whole maintainerd look, light and dark (the .dark
+ * class). Nothing has to be switched on. To retheme, redeclare tokens/ variables
+ * at higher specificity; --primary alone recolours buttons, links and tints. To
+ * change one surface, set that surface's --md-* variables (see brand/index.css
+ * for the naming rule). What you do not set keeps the default.
  * Never edit these files in a consumer; they are replaced on upgrade.
  */
 @import "tw-animate-css";
@@ -33,6 +35,7 @@
 @import "./base/globals.css";
 @import "./base/browser.css";
 @import "./brand/index.css";
+@import "./patterns/index.css";
 @import "./toast.css";
 
 /* Tailwind skips node_modules when auto-detecting sources, so the utility

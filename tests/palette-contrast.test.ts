@@ -14,6 +14,20 @@ function tokens(file: string): Record<string, string> {
   return Object.fromEntries([...css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1].slice(2), m[2].trim()]))
 }
 
+/** What CSS paints for color-mix(in srgb, a share, b). */
+function mixColors(a: string, b: string, share: number): string {
+  const channel = (hex: string, at: number) => Number.parseInt(hex.slice(at, at + 2), 16)
+  return `#${[1, 3, 5].map((at) => Math.round(channel(a, at) * share + channel(b, at) * (1 - share)).toString(16).padStart(2, "0")).join("")}`
+}
+
+/** The colour a token ends up with, through var() and color-mix(). */
+function painted(all: Record<string, string>, value: string): string {
+  const reference = value.match(/^var\(--([a-z0-9-]+)\)$/)
+  if (reference) return painted(all, all[reference[1]])
+  const mix = value.match(/^color-mix\(in srgb, (\S+) (\d+)%, (\S+)\)$/)
+  return mix ? mixColors(painted(all, mix[1]), painted(all, mix[3]), Number(mix[2]) / 100) : value
+}
+
 const TEXT = 4.5
 const UI = 3
 
@@ -37,9 +51,16 @@ const PAIRS: [string, string, number][] = [
   ["primary", "background", TEXT],
   ["destructive-foreground", "destructive", TEXT],
   ["destructive-foreground", "destructive-hover", TEXT],
-  ["input", "card", UI],
-  ["input", "background", UI],
-  ["card", "input", UI],
+  // The edge of an input is light by choice of the design; patterns/contrast.css
+  // brings back 3:1 for whoever asks the system for more contrast. A checkbox
+  // and a switch have nothing but their box, so they keep 3:1 for everyone.
+  ["checkbox-border", "card", UI],
+  ["switch-off", "card", UI],
+  ["sidebar-item", "sidebar", TEXT],
+  ["top-bar-foreground", "top-bar", TEXT],
+  ["top-bar-control-foreground", "top-bar", TEXT],
+  ["ink-accent", "ink", TEXT],
+  ["tint-foreground", "tint", TEXT],
   ["ring", "card", UI],
   ["ring", "background", UI],
   ["ring", "popover", UI],
@@ -58,8 +79,9 @@ describe.each([
 ])("%s palette meets WCAG 2.2 AA", (_mode, file) => {
   const t = tokens(file)
   it.each(PAIRS)("%s on %s", (fg, bg, min) => {
-    expect(t[fg], fg).toMatch(/^#[0-9a-f]{6}$/i)
-    expect(t[bg], bg).toMatch(/^#[0-9a-f]{6}$/i)
-    expect(contrastRatio(t[fg], t[bg])).toBeGreaterThanOrEqual(min)
+    const [front, back] = [painted(t, t[fg]), painted(t, t[bg])]
+    expect(front, fg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(back, bg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(contrastRatio(front, back)).toBeGreaterThanOrEqual(min)
   })
 })

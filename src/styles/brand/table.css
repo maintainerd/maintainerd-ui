@@ -3,73 +3,73 @@
    switched to border-collapse: separate here.
    Contract: --md-table-{container,header,row,cell}-*. */
 /* Tables */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-container"],
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-table-shell] {
-  background-color: var(--md-table-container-bg) !important;
-  border-color: var(--md-table-container-border) !important;
-  border-width: var(--md-table-container-border-width) !important;
-  border-radius: var(--md-table-container-radius) !important;
-  color: var(--md-table-container-text) !important;
+html:root [data-slot="table-container"],
+html:root [data-md-table-shell] {
+  background-color: var(--md-table-container-bg, var(--card)) !important;
+  border-color: var(--md-table-container-border, var(--border)) !important;
+  border-width: var(--md-table-container-border-width, 1px) !important;
+  border-radius: var(--md-table-container-radius, var(--radius-lg)) !important;
+  color: var(--md-table-container-text, var(--foreground)) !important;
   border-style: solid !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-table-shell] [data-slot="table-container"] {
+html:root [data-md-table-shell] [data-slot="table-container"] {
   border-width: 0 !important;
   border-radius: inherit !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table"] {
+html:root [data-slot="table"] {
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  color: var(--md-table-container-text) !important;
+  color: var(--md-table-container-text, var(--foreground)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-header"],
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-header"] [data-slot="table-row"] {
-  background-color: var(--md-table-header-bg) !important;
-  border-color: var(--md-table-header-border) !important;
-  color: var(--md-table-header-text) !important;
-  border-radius: var(--md-table-header-radius) var(--md-table-header-radius) 0 0 !important;
+html:root [data-slot="table-header"],
+html:root [data-slot="table-header"] [data-slot="table-row"] {
+  background-color: var(--md-table-header-bg, var(--background)) !important;
+  border-color: var(--md-table-header-border, var(--border)) !important;
+  color: var(--md-table-header-text, var(--muted-foreground)) !important;
+  border-radius: var(--md-table-header-radius, 0px) var(--md-table-header-radius, 0px) 0 0 !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-head"] {
-  background-color: var(--md-table-header-bg) !important;
-  color: var(--md-table-header-text) !important;
-  font-size: var(--md-table-header-font-size) !important;
+html:root [data-slot="table-head"] {
+  background-color: var(--md-table-header-bg, var(--background)) !important;
+  color: var(--md-table-header-text, var(--muted-foreground)) !important;
+  font-size: var(--md-table-header-font-size, 0.875rem) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-row"] {
-  background-color: var(--md-table-row-bg) !important;
-  border-color: var(--md-table-row-border) !important;
-  border-width: 0 0 var(--md-table-row-border-width) 0 !important;
-  color: var(--md-table-row-text) !important;
+html:root [data-slot="table-row"] {
+  background-color: var(--md-table-row-bg, var(--card)) !important;
+  border-color: var(--md-table-row-border, var(--border)) !important;
+  border-width: 0 0 var(--md-table-row-border-width, 1px) 0 !important;
+  color: var(--md-table-row-text, var(--foreground)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-body"] [data-slot="table-row"]:last-child {
-  border-radius: 0 0 var(--md-table-row-radius) var(--md-table-row-radius) !important;
+html:root [data-slot="table-body"] [data-slot="table-row"]:last-child {
+  border-radius: 0 0 var(--md-table-row-radius, 0px) var(--md-table-row-radius, 0px) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-body"] [data-slot="table-row"]:hover {
-  background-color: var(--md-table-row-hover) !important;
+html:root [data-slot="table-body"] [data-slot="table-row"]:hover {
+  background-color: var(--md-table-row-hover, var(--background)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-cell"] {
-  background-color: var(--md-table-cell-bg) !important;
-  border-color: var(--md-table-cell-border) !important;
-  color: var(--md-table-cell-text) !important;
-  font-size: var(--md-table-cell-font-size) !important;
+html:root [data-slot="table-cell"] {
+  background-color: var(--md-table-cell-bg, transparent) !important;
+  border-color: var(--md-table-cell-border, transparent) !important;
+  color: var(--md-table-cell-text, var(--foreground)) !important;
+  font-size: var(--md-table-cell-font-size, 0.875rem) !important;
 }
 
 /* Selected rows and numeric columns (UIX-206). */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-row"][data-state="selected"] {
+html:root [data-slot="table-row"][data-state="selected"] {
   background-color: var(--selected) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) :is([data-slot="table-cell"], [data-slot="table-head"])[data-numeric] {
+html:root :is([data-slot="table-cell"], [data-slot="table-head"])[data-numeric] {
   font-variant-numeric: tabular-nums;
   text-align: right !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-slot="table-header"] [data-slot="table-row"] {
+html:root [data-slot="table-header"] [data-slot="table-row"] {
   border-bottom-color: var(--border-strong) !important;
 }

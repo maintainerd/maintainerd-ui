@@ -7,44 +7,45 @@
  * or stores brand values; a service overrides these names at higher specificity
  * (or inline on <html>) and every component follows.
  */
-:root {
+:root,
+.light {
   color-scheme: light;
-  --radius: 3px;
+  --radius: 6px;
   --background: #f6f7f9;
   --foreground: #1f252e;
   --card: #ffffff;
   --card-foreground: #1f252e;
-  --popover: #ffffff;
+  --popover: var(--card);
   --popover-foreground: #1f252e;
-  --primary: #2563eb; /* brand-600 = logo */
+  --primary: #1e4bc8; /* brand-600 = logo */
   --primary-foreground: #ffffff;
   --secondary: #f0f2f5;
-  --secondary-foreground: #2d3748;
-  --muted: #f0f2f5;
+  --secondary-foreground: #1f252e;
+  --muted: #e9edf3;
   --muted-foreground: #5a6576;
   --accent: #e9edf3;
   --accent-foreground: #1f252e;
   --destructive: #c72e2b;
   --border: #dce1e8;
-  --input: #838b98; /* n400: 3.43:1 on card (WCAG 1.4.11) */
-  --ring: #2563eb; /* full alpha focus ring */
-  --chart-1: #2563eb; /* brand ramp: b600 → b200 */
+  --input: #d1d8e2; /* light by choice; patterns/contrast.css has the darker one */
+  --ring: var(--primary); /* full alpha focus ring */
+  --chart-1: var(--primary); /* brand ramp: b600 → b200 */
   --chart-2: #4983f4;
   --chart-3: #77a4f6;
   --chart-4: #9bbeff;
   --chart-5: #c1d7fe;
   --sidebar: #f6f7f9;
   --sidebar-foreground: #1f252e;
-  --sidebar-primary: #2563eb;
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #e9edf3;
   --sidebar-accent-foreground: #1f252e;
-  --sidebar-border: #cfd6e0;
-  --sidebar-ring: #2563eb;
+  --sidebar-border: #dce1e8;
+  --sidebar-ring: var(--ring);
   --selected: #e4eaf2;
   --border-strong: #cfd6e0;
-  --primary-hover: #1d4ed8;
-  --primary-active: #1e40af;
+  --primary-hover: color-mix(in srgb, var(--primary) 84%, #000000);
+  --primary-active: color-mix(in srgb, var(--primary) 72%, #000000);
   --destructive-hover: #a92321;
   --destructive-foreground: #ffffff;
   --destructive-subtle: #fef2f1;
@@ -55,9 +56,28 @@
   --warning: #c97a26;
   --warning-subtle: #fef4df;
   --warning-text: #864e18;
-  --info: #2563eb;
+  --info: #1e4bc8;
   --info-subtle: #eef4fe;
   --info-text: #224bb2;
+  /* The soft blue behind icons, the chosen menu item and the picked row. It is
+     mixed from the primary, so an app that only changes --primary keeps the look. */
+  --tint: color-mix(in srgb, var(--primary) 11%, #ffffff);
+  --tint-foreground: color-mix(in srgb, var(--primary) 62%, #0f172a);
+  --checkbox-border: #8792a4; /* 3:1 on card: the box is all there is to see */
+  --switch-off: #838b98;
+  --faint: #7b8797;
+  --sidebar-item: #475569;
+  /* The top bar is dark in both modes, and so are blocks of code to copy. */
+  --top-bar: #0f172a;
+  --top-bar-foreground: #ffffff;
+  --top-bar-border: #1e293b;
+  --top-bar-control: rgb(255 255 255 / 0.05);
+  --top-bar-control-hover: rgb(255 255 255 / 0.1);
+  --top-bar-control-border: #334155;
+  --top-bar-control-foreground: #cbd5e1;
+  --ink: #0f172a;
+  --ink-button: #2563eb;
+  --ink-accent: #93b4fd;
   --elevation-sm: 0 1px 2px rgb(15 23 42 / 0.05);
   --elevation-md: 0 4px 12px -2px rgb(15 23 42 / 0.1), 0 2px 4px -2px rgb(15 23 42 / 0.06);
   --elevation-lg: 0 1px 2px rgb(15 23 42 / 0.04), 0 16px 40px -20px rgb(15 23 42 / 0.25);

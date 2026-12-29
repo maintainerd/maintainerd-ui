@@ -1,17 +1,15 @@
 # @maintainerd/maintainerd-ui
 
-The **UI signature of maintainerd** — the console primitives and the `--md-*`
-theme contract, extracted from the [maintainerd auth console](https://github.com/xreyc/maintainerd-auth)
-so that `maintainerd` (core), `maintainerd-secret` and future services stop
-reimplementing them.
+The **design system of maintainerd**: React components with the whole look built
+in, light and dark. The [auth console and sign-in app](https://github.com/maintainerd/maintainerd-auth),
+`maintainerd` (core), `maintainerd-secret` and every later service use it, so all
+of them look the same.
 
-The auth console is the canonical source. This is an **extraction, not a
-redesign**: swapping a local component for its counterpart here is expected to
-produce no visual change. Deliberate quirks were ported along with the comments
-that explain them.
+It is open source and made for others too. Install it, import one stylesheet, and
+you have the look with nothing to configure. To make it yours, set a few
+variables: [what you do not set keeps the default](#make-it-your-own).
 
-It is published for outside consumption too, so it is treated as a public
-library: semver, no service coupling, no tenant data.
+It is a public library: semver, no service coupling, no tenant data.
 
 ---
 
@@ -69,6 +67,68 @@ npm run harness     # the visual harness at http://localhost:5273
 
 ---
 
+## Make it your own
+
+Branding is an **override**. Each step below is optional and stands on its own.
+
+```css
+/* your app's CSS, imported after @maintainerd/maintainerd-ui/styles.css */
+:root { --primary: #0f766e; --radius: 10px; }
+.dark { --primary: #5eead4; }
+```
+
+| You want | Set |
+| --- | --- |
+| your colour on buttons, links, icons and the chosen menu item | `--primary`, and `--primary-foreground` if white text cannot be read on it. Hover and tint colours follow by themselves |
+| rounder or squarer corners | `--radius` |
+| another page, card, border or text colour | the names in `styles/tokens/palette.css` |
+| one surface to differ, such as pill buttons | its `--md-*` names, such as `--md-button-primary-radius` |
+
+The same names work at runtime:
+
+```ts
+document.documentElement.style.setProperty("--primary", "#0f766e")
+```
+
+**Customization is yours to build.** This library is widgets, components and the
+CSS they need. It has no theme editor, no saved themes and no branding page: an
+app that lets an organization choose its look keeps those choices itself and
+sets the variables. Keep only what was changed. Then a new version of the library
+improves the parts nobody touched, and dark mode keeps working for them.
+
+Dark mode is the class `dark` on `<html>`. The look is drawn with the
+[Inter](https://rsms.me/inter/) typeface; load it in your app, or the system
+typeface is used.
+
+## An app in one screen
+
+```tsx
+import { AppShell, BrandLockup, NavigationProvider, SideNav, TopBar } from "@maintainerd/maintainerd-ui"
+
+<NavigationProvider LinkComponent={RouterLink} activePath={pathname}>
+  <AppShell
+    topBar={<TopBar brand={<BrandLockup identity={{ name: "Secrets", logoUrl: "/logo.svg" }} onDark />} />}
+    nav={<SideNav sections={[{ label: "Access", items: [{ title: "Vaults", href: "/vaults", icon: Vault }] }]} />}
+  >
+    <PageHead icon={Vault} title="Vaults" actions={<Button>New vault</Button>} />
+  </AppShell>
+</NavigationProvider>
+```
+
+| For | Use |
+| --- | --- |
+| the frame | `AppShell`, `TopBar`, `TopBarButton`, `SideNav` |
+| the top of a page and its facts | `PageHead`, `FactList`, `StatusPill`, `InitialsAvatar`, `CopyField` |
+| pop-ups and side panels | `DialogHead`, `PickList` with `PickRow` and `PickCount`, `SidePanel` |
+| forms | `FormPage`, `FormActions`, `ChoiceCards`, `ImageField`, `SettingsSections` |
+| a form in steps | `Wizard`, `StepProgress` |
+| explaining how something works | `StepLine`, `FlowSteps`, `SettingsBlock`, `HealthStrip` |
+| nothing to show yet | `EmptyState` |
+
+`npm run harness` shows all of them.
+
+---
+
 ## What belongs here
 
 - **Presentational React components.** Primitives (`Button`, `Table`, `Dialog`,
@@ -87,7 +147,7 @@ npm run harness     # the visual harness at http://localhost:5273
 | `@tanstack/react-query`, `axios` | a component that fetches decides your cache strategy | the service |
 | `react-router-dom` and every other router | two router instances race over `window.history` | [injected](#router-injection) |
 | `dompurify`, `qrcode`, service clients | feature dependencies, not primitive ones | the feature |
-| A tenant's brand values | branding is a **contract** here, **data** there | the service, and a future `maintainerd-branding` |
+| Theme editors, saved themes, branding pages | the look is here, choosing another one is a feature of an app | the service |
 | Business rules, validation schemas, API types | not presentational | the service |
 
 This is not a convention — it is **enforced**. See
@@ -253,10 +313,9 @@ only when `alert` is set.
 
 ## CSS architecture
 
-Auth ships 734 flat lines in `console-theme.css` plus 177 in `index.css`. Here
-that is reorganised into layers. **Every variable name is unchanged** — renaming
-one would break the visual contract and force churn in three consoles — and a
-test asserts the library reads exactly the 423 `--md-*` names the auth apps define.
+The stylesheet is a set of layers. A test asserts that the library reads exactly
+the `--md-*` names listed in `tests/fixtures/md-variable-contract.txt`: renaming
+one would break looks that organizations saved.
 
 ```
 styles/
@@ -280,35 +339,40 @@ styles/
     toggles.css                switch, switch/checkbox sub containers
     listings.css               listing cards, icon containers, option cards
     status-badges.css          the per-status token indirection
+  patterns/                    how parts work TOGETHER
+    popups.css                 dialog button bar, rows to pick from
+    form-page.css              create, edit and settings pages
+    tabs.css                   many tabs, keyboard focus
+    contrast.css               stronger edges under prefers-contrast: more
   toast.css                    opt-in; react-toastify owns its own variables
 ```
 
 **The layers are a dependency order and an override order.** Later wins at equal
 specificity. Each is importable on its own —
 `@maintainerd/maintainerd-ui/styles/brand/buttons.css` — so you can read or replace one
-surface instead of a 734-line file.
+surface instead of one long file.
 
-### The three layers
+### The layers
 
 **`tokens/`** declares variables and nothing else. `tailwind-theme.css` maps
 them onto Tailwind's `--color-*` namespace with `@theme inline`, which is what
 lets a runtime override of `--card` repaint every `bg-card`. `palette.css` /
-`palette-dark.css` hold the **defaults** — the same values auth ships. They are
-defaults, not branding: override the same names at higher specificity and every
+`palette-dark.css` hold the **defaults**: the maintainerd design. Override the same names at higher specificity and every
 component follows.
 
 **`base/`** is the only place bare elements are styled: the root font size (one
 number scales the whole app), the global border/outline colour, and the vendor
 pseudo-elements no utility class can reach.
 
-**`brand/`** is the `--md-*` contract. Every rule is scoped to
-`html[data-md-theme="active"]` (and, until 0.4.0, the deprecated
-`html[data-console-theme="active"]`), so with the attribute absent the whole layer
-is inert and components render from `tokens/`. A service that has branding sets
-the `--md-*` variables it cares about (typically inline on `<html>`) and adds the
-attribute; unset variables keep their `var(…, fallback)`. **The library ships the
-contract — selectors and names — never a tenant's values**, and a test fails if
-a `--md-*` variable is ever given a literal value here.
+**`brand/`** is the look of each surface and the `--md-*` contract. It is always
+on. Every value reads `var(--md-…, <default>)`, and the default is written with
+the names in `tokens/`, so dark mode and a changed `--primary` follow by
+themselves. An app sets only the `--md-*` names somebody changed. **The library
+ships names and defaults, never a tenant's values**; tests fail if a `--md-*`
+variable is given a value here, or is read without a default.
+
+**`patterns/`** holds what belongs to several parts at once, such as the bar with
+the buttons that stays in view in a pop-up.
 
 ### The naming rule
 
@@ -331,7 +395,7 @@ naming shape.
 
 ```css
 /* your app's CSS, imported after @maintainerd/maintainerd-ui */
-html[data-md-theme="active"] {
+html {
   --md-outline-button-radius: 999px;
 }
 ```
@@ -352,77 +416,34 @@ Or at runtime: `document.documentElement.style.setProperty("--md-outline-button-
   breaks branding. The few class selectors that remain (icon chips, panels inside
   the identity card) are commented where they appear.
 
-### The theme scope attribute
+### No switch to turn the look on (decision, 0.4.0)
+
+Until 0.4.0 the brand layer waited for `data-md-theme="active"` on `<html>`, and
+an app had to load a full set of about 530 values to look right. Every service,
+and everyone outside maintainerd, would have needed a copy of those values. Now
+the values are the defaults in the library. The attribute is ignored and can be
+removed; `data-console-theme`, deprecated in 0.3.0, is gone too.
+
+One attribute remains, for an app that brands only a few surfaces and lets the
+rest follow them (the sign-in app of maintainerd-auth):
 
 ```html
-<html data-md-theme="active">                                   <!-- every app -->
-<html data-md-theme="active" data-md-theme-variant="derived">   <!-- identity -->
+<html data-md-theme-variant="derived">
 ```
 
-| Attribute | Since | Status |
-| --- | --- | --- |
-| `data-md-theme="active"` | 0.3.0 | The scope. Turns the brand layer on. |
-| `data-md-theme-variant="derived"` | 0.3.0 | Optional, only with `data-md-theme`. See below. |
-| `data-console-theme="active"` | 0.1.0 | **Deprecated.** Still accepted in 0.3.x, removed in 0.4.0. |
+| Under `derived` | Without it |
+| --- | --- |
+| Select, dropdown and dialog content use the card tokens, and the dialog draws the card border. | Overlays use the base palette. |
+| Muted text and `card-description` inside a card use `--md-listing-meta-text`. | Palette muted text. |
+| Icon chips drawn with `bg-muted` in cards and listing items are sized and coloured like `data-md-listing-icon`. | Coloured only, inside listing items. |
+| A bordered `role="alert"` box and `[data-md-alert]` use the alert tokens, with the card as fallback. | Only `data-slot="alert"` is branded. |
+| A card outranks the listing surface it is combined with (`<Card data-md-listing-item>`). | The listing surface wins. |
+| Icon-size primary buttons hover, every button variant sets its font size, link buttons use `--md-ghost-button-text`, and `text-destructive` stays red on ghost buttons. | Not applied. |
+| No pressed-state `brightness(0.94)` filter. | Filter on. |
+| Listing items and an open select trigger animate and keep their hover colour. | Not applied. |
 
-Both scope attributes go through one
-`:is(html[data-md-theme="active"], html[data-console-theme="active"])` prefix.
-It has the same specificity as the old prefix, so the cascade is unchanged for an
-app that keeps the old attribute.
-
-### Two auth apps, one rule set (decision, 0.3.0)
-
-Before 0.3.0 identity carried its own copy of this layer under
-`data-identity-theme`. The two copies styled the same surfaces with different
-**fallbacks** (the value used when a variable is unset) and in a few places with
-different **behaviour**. 0.3.0 merges them. Neither app's rendering changes. The
-rules:
-
-1. **Fallbacks: identity's values, in the shared rules.** Every rule identity
-   relies on reads `var(--md-…, <identity's fallback>)`. The console always sets
-   every contract variable (its theme starts from the seeded default theme, which
-   has a value for each one; checked against maintainerd-auth's `consoleTheme.ts`
-   and `systemThemeDefaults.json` for 0.3.0), so it never sees a fallback and
-   nothing changes for it. Identity sets only what a tenant configured, so it gets the same fallback
-   it had before. A test fails if one of those rules reads a `--md-*` variable
-   without a fallback.
-2. **New selectors, not new rules.** Identity's shell attributes join the
-   existing rules: `data-md-top-panel`, `data-md-top-logo-label`,
-   `data-md-sidebar`, `data-md-sidebar-section-label`, `data-md-sidebar-item`,
-   `data-md-sidebar-sub-item`, `data-md-sidebar-chevron`. The console never sets
-   them. The identity-only surfaces get their own rules: `data-auth-identity-shell`,
-   `data-auth-identity-account-shell`, `data-auth-identity-card` and
-   `data-md-top-logout`.
-3. **One new name.** `--md-side-panel-section-text` is the panel-wide colour for
-   section labels. A section's own `--md-sidebar-section-text` still wins.
-4. **Behaviour differences: a variant, not a fork.** Where the two apps behaved
-   differently on the *same* element, one rule cannot reproduce both. Those
-   differences are the opt-in `data-md-theme-variant="derived"`: apps that brand
-   only a few surfaces let the rest follow them.
-
-   | Under `derived` | Without it (console) |
-   | --- | --- |
-   | Select, dropdown and dialog content use the card tokens, and the dialog draws the card border. | Overlays use the base palette. |
-   | Muted text and `card-description` inside a card use `--md-listing-meta-text`. | Palette muted text. |
-   | Icon chips drawn with `bg-muted` in cards and listing items are sized and coloured like `data-md-listing-icon`. | Coloured only, inside listing items. |
-   | A bordered `role="alert"` box and `[data-md-alert]` use the alert tokens, with the card as fallback. | Only `data-slot="alert"` is branded. |
-   | A card outranks the listing surface it is combined with (`<Card data-md-listing-item>`). | The listing surface wins. |
-   | Icon-size primary buttons hover, every button variant sets its font size, link buttons use `--md-ghost-button-text`, and `text-destructive` stays red on ghost buttons. | Not applied. |
-   | No pressed-state `brightness(0.94)` filter. | Filter on. |
-   | Listing items and an open select trigger animate and keep their hover colour. | Not applied. |
-
-   The variant rules sit at the end of each surface file. Their scope uses
-   `:where()`, so it adds no specificity.
-
-A Playwright parity check verified this on fixture DOM for both apps, in light
-and dark, with every variable set, with some set and with none set. Identity's
-0.2.0 fork against 0.3.0 + `derived`, and the console's 0.2.0 layer against
-0.3.0 under either attribute: no computed-style difference at rest, on hover or
-when pressed.
-
-**Not absorbed:** identity's `[data-md-top-profile-trigger]` rule, which no
-identity element uses. Identity's `.auth-*` panel rules stay in the identity app
-because they read its own `--auth-*` variables.
+The variant rules sit at the end of each surface file. Their scope uses
+`:where()`, so it adds no specificity.
 
 ### Adding a themeable component
 
@@ -431,8 +452,8 @@ because they read its own `--auth-*` variables.
 2. Add its rules to the matching `brand/*.css`, using the naming rule above.
 3. Add the new names to `tests/fixtures/md-variable-contract.txt` in the same
    commit; the test will tell you if you missed one.
-4. Map the prefix in the consuming service's token map and seed its backend
-   defaults. The **values** live there, never here.
+4. Give every new name its default, `var(--md-…, var(--card))`, from `tokens/`.
+   A service that lets organizations change it adds the name to its own editor.
 
 ---
 
@@ -463,9 +484,8 @@ To ban something new, add it to `dependency-policy.json`. Both enforcers pick it
 up; nothing else to edit.
 
 `tests/css-contract.test.ts` does the same job for the stylesheets: the exact
-`--md-*` name set, no literal `--md-*` values, every brand rule scoped to the
-theme attribute (the legacy one only paired with `data-md-theme`), the variant's
-zero-specificity scope, fallbacks on every rule identity relies on, the layer import order, light/dark palette parity, and that
+`--md-*` name set, no literal `--md-*` values, one prefix on every
+brand rule, a default for every name, the variant's zero-specificity scope, the layer import order, light/dark palette parity, and that
 `tailwindcss` is never imported by the library.
 
 ---
@@ -477,10 +497,9 @@ npm run harness   # http://localhost:5273
 ```
 
 A plain Vite app in `harness/` rendering every primitive and every variant, with
-toggles for **dark** (the `.dark` class), **branded** (a sample `--md-*` set plus
-`data-md-theme="active"`), **legacy** (the same values under the deprecated
-`data-console-theme`), **derived** (the variant), and a router-injection probe.
-The "Auth app surfaces" section renders identity's shell attributes. It runs the
+toggles for **dark** (the `.dark` class), **branded** (a few `--md-*` values set on
+`<html>`), **derived** (the variant), and a router-injection probe.
+The "Auth app surfaces" section renders the sign-in app's shell attributes. It runs the
 same toolchain as the auth console (Vite + `@tailwindcss/vite` v4), so comparing
 a `Button` here against auth compares the components, not two build pipelines.
 
@@ -544,8 +563,10 @@ exit 0. `tsconfig.build.json` is the declaration-emit variant.
 ```
 src/
   index.ts                 the root entry's explicit export list
-  components/ui/           the 25 primitives, verbatim from auth, plus the
-                           loading tiers and StatusMessage
+  components/ui/           the primitives, the loading tiers and StatusMessage
+  components/patterns/     the parts put together: app frame, page head, pop-ups,
+                           steps, choices, forms
+  brand/                   BrandLockup and the LayeredShield artwork
   field/                   FieldShell + the control contract (RHF-free)
   form/                    the react-hook-form entry point
   navigation/              router injection

@@ -1,0 +1,32 @@
+/* Patterns · pop-ups — a white body, the buttons in a bar that stays in view
+   however long the list is, and one kind of row to pick from. */
+[data-slot="dialog-content"]:has([data-slot="dialog-footer"]) {
+  padding-bottom: 0;
+}
+[data-slot="dialog-content"] [data-slot="dialog-footer"] {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-inline: -1.5rem;
+  padding: 0.875rem 1.5rem;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background-color: color-mix(in oklab, var(--muted) 45%, var(--card));
+}
+@media (max-width: 39.99rem) {
+  [data-slot="dialog-content"] [data-slot="dialog-footer"] > * {
+    width: 100%;
+  }
+}
+
+/* A row is picked with a checkbox beside a label, or is a checkbox itself. */
+:is([data-pick-row], [data-slot="pick-row"]) {
+  transition: background-color 120ms;
+}
+:is([data-pick-row], [data-slot="pick-row"]):hover {
+  background-color: color-mix(in oklab, var(--primary) 4%, var(--card));
+}
+:is([data-pick-row], [data-slot="pick-row"]):is(:has([data-state="checked"]), [aria-checked="true"]) {
+  background-color: color-mix(in oklab, var(--primary) 8%, var(--card));
+}

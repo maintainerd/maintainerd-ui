@@ -43,10 +43,10 @@ const allCss = [
   brandCss,
 ].join("\n")
 
-/** The theme scope every brand rule starts with (0.3.0). */
-const SCOPE = ':is(html[data-md-theme="active"], html[data-console-theme="active"])'
+/** What every brand rule starts with (0.4.0): always on, one step above a bare attribute. */
+const SCOPE = "html:root"
 /** The opt-in "derived" variant's scope; :where() adds no specificity. */
-const VARIANT_SCOPE = 'html[data-md-theme="active"]:where([data-md-theme-variant="derived"])'
+const VARIANT_SCOPE = 'html:root:where([data-md-theme-variant="derived"])'
 
 /** Each rule's selector list and declaration block (the brand files are flat). */
 function rulesIn(css: string): { selector: string; body: string }[] {
@@ -98,9 +98,8 @@ describe("--md-* branding contract", () => {
     expect(withLiteralValues).toEqual([])
   })
 
-  it("scopes every brand rule to the theme attribute", () => {
-    // A brand rule that escapes the scope would apply unbranded, overriding the
-    // palette for consumers who never opted in.
+  it("starts every brand rule with the same prefix", () => {
+    // One prefix, one specificity: the cascade between surfaces is then the file order.
     const offenders = brandFiles.flatMap((name) =>
       selectorsIn(read(BRAND, name))
         .filter((selector) => !selector.startsWith(SCOPE) && !selector.startsWith(VARIANT_SCOPE))
@@ -111,47 +110,32 @@ describe("--md-* branding contract", () => {
   })
 })
 
-describe("theme scope attribute (0.3.0)", () => {
-  const allBrand = [brandCss, read(STYLES, "base", "browser.css")].join("\n")
-
-  it("accepts data-md-theme and the deprecated data-console-theme in one :is()", () => {
-    // :is() keeps the specificity of the 0.2.0 `html[data-console-theme]` prefix,
-    // so the cascade between brand rules is the same under either attribute.
-    // Every occurrence of the legacy attribute must sit inside that pair: a bare
-    // one would be a rule that ignores data-md-theme.
-    const legacy = allBrand.split('html[data-console-theme="active"]').length - 1
-    const paired = allBrand.split(SCOPE).length - 1
-    expect(paired).toBeGreaterThan(0)
-    expect(legacy).toBe(paired)
+describe("the default look needs nothing switched on (0.4.0)", () => {
+  it("has no rule left that waits for a theme attribute", () => {
+    expect(allCss.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/data-(md|console)-theme[="]/)
   })
 
-  it("keeps the variant opt-in, specificity-neutral and off the legacy attribute", () => {
+  it("gives every --md-* a default, written with the palette or a plain size", () => {
+    // Branding is an override: a name nobody sets has to paint the default design.
+    // The status badges hand their names on; the one badge rule has the defaults.
+    const bare = brandFiles.flatMap((name) =>
+      rulesIn(read(BRAND, name))
+        .filter(({ selector }) => !selector.includes("[data-status="))
+        .flatMap(({ selector, body }) =>
+          [...body.matchAll(/var\((--md-[a-z0-9-]+)\)/g)].map((match) => `${name}: ${selector.split("\n")[0]} → ${match[1]}`),
+        ),
+    )
+    expect(bare).toEqual([])
+  })
+
+  it("keeps the variant opt-in and specificity-neutral", () => {
     const variantSelectors = brandFiles.flatMap((name) =>
       selectorsIn(read(BRAND, name)).filter((selector) => selector.includes("data-md-theme-variant")),
     )
     expect(variantSelectors.length).toBeGreaterThan(0)
     for (const selector of variantSelectors) {
       expect(selector.startsWith(VARIANT_SCOPE), selector).toBe(true)
-      expect(selector).not.toContain("data-console-theme")
     }
-  })
-
-  it("gives every --md-* read in a rule identity relies on a fallback", () => {
-    // Identity sets only the variables a tenant configured, so a variable read
-    // without a fallback there renders `unset`. The console sets every name.
-    const identityRules = brandFiles.flatMap((name) =>
-      rulesIn(read(BRAND, name)).filter(
-        ({ selector }) =>
-          selector.includes("data-md-theme-variant") ||
-          /\[data-(auth-identity|md-top-panel|md-top-logo-label|md-top-logout|md-sidebar)/.test(selector),
-      ),
-    )
-    const bare = identityRules.flatMap(({ selector, body }) =>
-      [...body.matchAll(/var\((--md-[a-z0-9-]+)\)/g)].map((match) => `${selector.split("\n")[0]} → ${match[1]}`),
-    )
-
-    expect(identityRules.length).toBeGreaterThan(0)
-    expect(bare).toEqual([])
   })
 
   it("brands identity's auth shell and card surfaces", () => {
@@ -183,6 +167,7 @@ describe("stylesheet layering", () => {
       "./base/globals.css",
       "./base/browser.css",
       "./brand/index.css",
+      "./patterns/index.css",
       "./toast.css",
     ])
   })

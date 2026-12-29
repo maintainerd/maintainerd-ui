@@ -435,3 +435,11 @@
 --md-top-profile-hover
 --md-top-profile-radius
 --md-top-profile-text
+--md-top-search-height
+--md-top-search-bg
+--md-top-search-hover
+--md-top-search-border
+--md-top-search-border-width
+--md-top-search-radius
+--md-top-search-text
+--md-top-search-font-size

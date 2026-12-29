@@ -1,0 +1,89 @@
+/* Patterns · create, edit and settings pages (components/patterns/form-page.tsx).
+   A card of the form is a section: header on the left, fields in a box on the
+   right. The box takes the look of the card, so a brand theme still sets it.
+   Rules carry !important where the brand layer does. */
+
+[data-form-page] [data-slot="card-header"] {
+  padding-inline: 0;
+}
+[data-form-page] [data-slot="card-header"] [data-slot="card-title"] {
+  font-size: 0.9375rem;
+}
+
+/* An accordion of the theme editor is a card without a plain header: left as is. */
+@media (min-width: 64rem) {
+  [data-form-page] [data-slot="card"]:has(> [data-slot="card-header"] [data-slot="card-title"]):not([data-slot="card"] *) {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+}
+
+[data-form-page] [data-slot="card"]:has(> [data-slot="card-header"] [data-slot="card-title"]):not([data-slot="card"] *) {
+  scroll-margin-top: 5rem;
+  padding: 1.75rem 0 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-form-page][data-form-page][data-form-page][data-form-page] > [data-slot="card"]:is(:first-child, nav + *),
+[data-form-page][data-form-page][data-form-page][data-form-page] > fieldset:is(:first-child, nav + *) > [data-slot="card"]:first-child {
+  padding-top: 0;
+  border-top: 0 !important;
+}
+
+[data-form-page] [data-slot="card"]:not([data-slot="card"] *) > [data-slot="card-header"] + [data-slot="card-content"] {
+  padding: 1.5rem;
+  background: var(--md-card-bg, var(--card));
+  color: var(--md-card-text, var(--card-foreground));
+  border: 1px solid var(--md-card-border, var(--border));
+  border-radius: var(--md-card-radius, 8px);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+
+/* Switches of one topic are one list with lines between them, not a box each. */
+[data-form-page] :is(div, fieldset):has(> [data-md-switch-sub-container]):not(:has(> :not([data-md-switch-sub-container]))) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--md-switch-sub-border, var(--border));
+  border-radius: var(--md-switch-sub-radius, 8px);
+}
+[data-form-page] :is(div, fieldset):not(:has(> :not([data-md-switch-sub-container]))) > [data-md-switch-sub-container] {
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+[data-form-page] :is(div, fieldset):not(:has(> :not([data-md-switch-sub-container]))) > [data-md-switch-sub-container] + [data-md-switch-sub-container] {
+  border-top: 1px solid var(--md-switch-sub-border, var(--border)) !important;
+}
+[data-form-page] [data-md-switch-sub-container] [data-slot="field-label"] {
+  font-size: 0.875rem;
+}
+
+/* Cancel and save stay in reach while a long form scrolls. */
+[data-form-actions] {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 10;
+  padding: 0.875rem 1.25rem;
+  background: var(--md-card-bg, var(--card));
+  border: 1px solid var(--md-card-border, var(--border));
+  border-radius: var(--md-card-radius, 8px);
+  box-shadow: 0 -6px 20px rgb(15 23 42 / 0.06);
+}
+
+/* A section with a button beside its name: the button goes under the text. */
+@media (min-width: 64rem) {
+  [data-form-page] [data-slot="card-header"] > .flex:has(> [data-slot="button"]) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}

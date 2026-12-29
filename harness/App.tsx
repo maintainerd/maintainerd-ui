@@ -7,24 +7,24 @@
  * dist, LICENSE, NOTICE and README.
  *
  * The toggles across the top are the axes that change how a component looks:
- * dark mode (the .dark class), runtime branding (the theme attribute plus
- * --md-* values), which scope attribute carries it (data-md-theme, or the
- * deprecated data-console-theme), the opt-in "derived" variant, and the router
- * injection.
+ * dark mode (the .dark class), runtime branding (a few --md-* values set on
+ * <html>), the opt-in "derived" variant, and the router injection.
  * The sample --md-* values below deliberately live HERE and not in the library —
  * they are what a service supplies, and the library must never contain them.
  */
 import { useState } from "react"
-import { BellIcon, CheckIcon, CircleAlertIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon } from "lucide-react"
+import { AppWindowIcon, BellIcon, CheckIcon, CircleAlertIcon, LayoutDashboardIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon, UsersIcon } from "lucide-react"
 
 import {
   Alert,
   AlertDescription,
   AlertTitle,
+  AppShell,
   AppSplash,
   Avatar,
   AvatarFallback,
   Badge,
+  BrandLockup,
   Button,
   Calendar,
   Card,
@@ -83,16 +83,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarTrigger,
+  SideNav,
   Skeleton,
   StatusMessage,
   Switch,
@@ -111,8 +102,13 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  TopBar,
+  TopBarButton,
   useIsActive,
+  type SideNavSection,
 } from "@maintainerd/maintainerd-ui"
+
+import { Patterns } from "./Patterns"
 
 /** What a service would push onto <html> after loading a tenant's branding. */
 const SAMPLE_BRAND_VARS: Record<string, string> = {
@@ -160,25 +156,27 @@ const SAMPLE_BRAND_VARS: Record<string, string> = {
   "--md-sidebar-item-active-text": "#134e4a",
 }
 
-/** Which <html> attribute carries the theme: the 0.3.0 name or the deprecated one. */
-type ThemeScope = "data-md-theme" | "data-console-theme"
-
-function applyBrand(active: boolean, scope: ThemeScope, derived: boolean) {
+function applyBrand(active: boolean, derived: boolean) {
   const root = document.documentElement
-  root.removeAttribute("data-md-theme")
-  root.removeAttribute("data-console-theme")
-  root.removeAttribute("data-md-theme-variant")
-  if (!active) {
-    for (const name of Object.keys(SAMPLE_BRAND_VARS)) root.style.removeProperty(name)
-    return
-  }
   for (const [name, value] of Object.entries(SAMPLE_BRAND_VARS)) {
-    root.style.setProperty(name, value)
+    if (active) root.style.setProperty(name, value)
+    else root.style.removeProperty(name)
   }
-  root.setAttribute(scope, "active")
-  // The variant only exists on the 0.3.0 attribute.
-  if (derived && scope === "data-md-theme") root.setAttribute("data-md-theme-variant", "derived")
+  if (derived) root.setAttribute("data-md-theme-variant", "derived")
+  else root.removeAttribute("data-md-theme-variant")
 }
+
+const NAV: SideNavSection[] = [
+  { items: [{ title: "Dashboard", href: "/dashboard", icon: LayoutDashboardIcon }] },
+  {
+    label: "Access",
+    items: [
+      { title: "Clients", href: "/clients", icon: AppWindowIcon },
+      { title: "People", href: "/people", icon: UsersIcon, items: [{ title: "Users", href: "/people/users" }, { title: "Roles", href: "/people/roles" }] },
+      { title: "Settings", href: "/settings", icon: SettingsIcon },
+    ],
+  },
+]
 
 function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
@@ -211,7 +209,6 @@ const ROWS = [
 export function App() {
   const [dark, setDark] = useState(false)
   const [branded, setBranded] = useState(false)
-  const [scope, setScope] = useState<ThemeScope>("data-md-theme")
   const [derived, setDerived] = useState(false)
   const [checkbox, setCheckbox] = useState<boolean | "indeterminate">("indeterminate")
 
@@ -222,70 +219,49 @@ export function App() {
 
   function toggleBrand(next: boolean) {
     setBranded(next)
-    applyBrand(next, scope, derived)
-  }
-
-  function toggleLegacyScope(legacy: boolean) {
-    const next: ThemeScope = legacy ? "data-console-theme" : "data-md-theme"
-    setScope(next)
-    applyBrand(branded, next, derived)
+    applyBrand(next, derived)
   }
 
   function toggleDerived(next: boolean) {
     setDerived(next)
-    applyBrand(branded, scope, next)
+    applyBrand(branded, next)
   }
 
   return (
     <NavigationProvider activePath="/clients/cli-01">
-      <SidebarProvider>
-        <Sidebar collapsible="icon">
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupLabel>Primitives</SidebarGroupLabel>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton isActive tooltip="Overview">
-                    <SettingsIcon />
-                    <span>Overview</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Notifications">
-                    <BellIcon />
-                    <span>Notifications</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
+      <AppShell
+        topBar={
+          <TopBar
+            brand={<BrandLockup identity={{ name: "Harness", tagline: null, logoUrl: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%2377a4f6'/></svg>" }} onDark />}
+            actions={
+              <>
+                <TopBarButton aria-label="Notifications">
+                  <BellIcon />
+                </TopBarButton>
+                <TopBarButton variant="profile">Ana Reyes</TopBarButton>
+              </>
+            }
+          />
+        }
+        nav={<SideNav sections={NAV} />}
+      >
+          <div className="flex flex-wrap items-center gap-4 border-b px-6 py-3">
+            <Label className="gap-2">
+              <Switch checked={dark} onCheckedChange={toggleDark} />
+              Dark
+            </Label>
+            <Label className="gap-2">
+              <Switch checked={branded} onCheckedChange={toggleBrand} />
+              Branded (--md-*)
+            </Label>
+            <Label className="gap-2">
+              <Switch checked={derived} onCheckedChange={toggleDerived} />
+              Derived variant
+            </Label>
+          </div>
 
-        <SidebarInset>
-          <header className="flex items-center gap-3 border-b px-4 py-3">
-            <SidebarTrigger />
-            <span className="font-semibold">@maintainerd/maintainerd-ui harness</span>
-            <div className="ml-auto flex items-center gap-4">
-              <Label className="gap-2">
-                <Switch checked={dark} onCheckedChange={toggleDark} />
-                Dark
-              </Label>
-              <Label className="gap-2">
-                <Switch checked={branded} onCheckedChange={toggleBrand} />
-                Branded (--md-*)
-              </Label>
-              <Label className="gap-2">
-                <Switch checked={scope === "data-console-theme"} onCheckedChange={toggleLegacyScope} />
-                Legacy data-console-theme
-              </Label>
-              <Label className="gap-2">
-                <Switch checked={derived} onCheckedChange={toggleDerived} />
-                Derived variant
-              </Label>
-            </div>
-          </header>
-
-          <main className="flex flex-col gap-10 p-6">
+          <div className="flex min-w-0 flex-col gap-10 p-6">
+            <Patterns />
             <Section
               title="Button"
               note="Six variants x six sizes. data-variant / data-size are what the brand layer targets."
@@ -634,9 +610,8 @@ export function App() {
               <NavProbe href="/clients-archive" />
               <NavProbe href="/users" />
             </Section>
-          </main>
-        </SidebarInset>
-      </SidebarProvider>
+          </div>
+      </AppShell>
     </NavigationProvider>
   )
 }

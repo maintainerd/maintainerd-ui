@@ -1,0 +1,12 @@
+/* Patterns · more contrast. The edges of inputs are light by choice of the
+   design; the label, the box and the focus ring say where a field is. Whoever
+   asks the system for more contrast gets edges of 3:1, over any theme too. */
+@media (prefers-contrast: more) {
+  :root {
+    --input: #838b98 !important;
+    --md-input-border: #838b98 !important;
+    --md-textarea-border: #838b98 !important;
+    --md-date-picker-border: #838b98 !important;
+    --md-outline-button-border: #838b98 !important;
+  }
+}
