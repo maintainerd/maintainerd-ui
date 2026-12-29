@@ -7,40 +7,40 @@
    tenant's page background may be a gradient.
    Contract: --md-font-family, --md-auth-*. */
 /* App shell */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) body {
+html:root body {
   font-family: var(--md-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-auth-shell] {
+html:root [data-console-auth-shell] {
   background-color: var(--md-auth-page-bg, var(--background)) !important;
   color: var(--md-auth-form-text, var(--foreground)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-console-auth-card] {
+html:root [data-console-auth-card] {
   background-color: var(--md-auth-form-bg, var(--card)) !important;
   border-color: var(--md-auth-form-border, var(--border)) !important;
   color: var(--md-auth-form-text, var(--foreground)) !important;
-  box-shadow: var(--md-auth-form-shadow, none) !important;
+  box-shadow: var(--md-auth-form-shadow, var(--elevation-lg)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-shell],
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-account-shell] {
+html:root [data-auth-identity-shell],
+html:root [data-auth-identity-account-shell] {
   background: var(--md-auth-page-bg, var(--background)) !important;
   color: var(--md-auth-form-text, var(--foreground)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-card] {
+html:root [data-auth-identity-card] {
   background-color: var(--md-auth-form-bg, var(--card)) !important;
   border-color: var(--md-auth-form-border, var(--border)) !important;
   color: var(--md-auth-form-text, var(--foreground)) !important;
-  box-shadow: var(--md-auth-form-shadow, none) !important;
+  box-shadow: var(--md-auth-form-shadow, var(--elevation-lg)) !important;
 }
 
 /* Card-coloured panels nested in the identity card take the form colour, so the
    card reads as one surface. Class selectors are the exception to the
    attribute-only rule here, as in listings.css: the nested panels carry no
    stable attribute. */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-card] .bg-card,
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-auth-identity-card] [class*="bg-card"] {
+html:root [data-auth-identity-card] .bg-card,
+html:root [data-auth-identity-card] [class*="bg-card"] {
   background-color: var(--md-auth-form-bg, var(--card)) !important;
 }

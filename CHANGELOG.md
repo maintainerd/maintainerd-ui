@@ -4,7 +4,59 @@ All notable changes to `@maintainerd/maintainerd-ui`. Newest first.
 
 > Published as `@maintainerd/maintainerd-ui`. Renamed from `@maintainerd/ui` on 2026-12-05; that name is deprecated.
 
-## 0.3.0 — unreleased
+## 0.4.0 — unreleased
+
+The library alone now gives the whole maintainerd look, light and dark. Nothing
+has to be switched on and no set of values has to be loaded. Branding is an
+override of the parts somebody changed.
+
+### Changed
+
+- **The brand layer is always on.** `data-md-theme="active"` is no longer needed
+  and is ignored. **`data-console-theme` is removed**, as announced in 0.3.0.
+  Rules start with `html:root`; the specificity is the same as before.
+- **Every `--md-*` name has a default**, the approved design written with the
+  palette, so dark mode and a changed `--primary` follow. An app that sets all
+  names sees no change. An app that set none, and rendered from the palette, now
+  gets the full look.
+- **New palette and shapes.** Primary is `#1e4bc8` (dark `#77a4f6`), corners are
+  6px on controls, 8px on cards and 12px on pop-ups, badges are pills, input edges
+  are lighter. `prefers-contrast: more` brings back edges of 3:1. Checkboxes and
+  switches keep 3:1 for everyone.
+- `--radius` now moves all corners (`--radius-md` and up derive from it).
+- Pop-ups have a white body and a button bar that stays in view.
+
+### Added
+
+- **App frame:** `AppShell`, `TopBar`, `TopBarButton`, `SideNav`, `SidePanelNav`.
+- **Pages:** `PageHead`, `FactList`, `StatusPill`, `InitialsAvatar`, `EmptyState`,
+  `CopyField`, `SettingsBlock`, `HealthStrip`, `IconTile`.
+- **Pop-ups and panels:** `DialogHead`, `PickList`, `PickRow`, `PickCount`,
+  `SidePanel`.
+- **Forms:** `FormPage`, `FormActions`, `ChoiceCards`, `SegmentedControl`,
+  `ImageField`, `SettingsSection`, `SettingsSections`.
+- **Steps:** `Wizard`, `StepProgress`, `StepLine`, `FlowSteps`.
+- `LayeredShield`, the artwork of the sign-in pages, and `initials()`.
+- Palette names `--tint`, `--tint-foreground`, `--checkbox-border`,
+  `--switch-off`, `--faint`, `--sidebar-item`, `--top-bar-*`, `--ink-*`, with the
+  Tailwind colours `tint`, `checkbox`, `switch-off` and `ink`.
+- `data-md-top-control`, `data-md-top-dropdown-trigger` and
+  `data-md-top-profile-trigger`, neutral names for the controls on the top bar.
+- `styles/patterns/`: pop-ups, form pages, tabs, contrast.
+
+### Fixed
+
+- The label of a red button stayed red on red when a class named
+  `text-destructive`; the colours of red and amber alert boxes were overridden.
+- The keyboard focus shows on tabs and tab panels.
+
+### Upgrade
+
+1. Remove `data-md-theme` / `data-console-theme` from `<html>`. Keep
+   `data-md-theme-variant="derived"` if you use it.
+2. Stop loading values that equal the defaults; keep only what differs.
+
+## 0.3.0
 
 One brand layer for both auth apps (UIX-210). Identity can drop its
 `data-identity-theme` fork of `brand/` and import `styles.css`. The console needs

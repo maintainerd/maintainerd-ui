@@ -37,9 +37,15 @@ const PAIRS: [string, string, number][] = [
   ["primary", "background", TEXT],
   ["destructive-foreground", "destructive", TEXT],
   ["destructive-foreground", "destructive-hover", TEXT],
-  ["input", "card", UI],
-  ["input", "background", UI],
-  ["card", "input", UI],
+  // The edge of an input is light by choice of the design; patterns/contrast.css
+  // brings back 3:1 for whoever asks the system for more contrast. A checkbox
+  // and a switch have nothing but their box, so they keep 3:1 for everyone.
+  ["checkbox-border", "card", UI],
+  ["switch-off", "card", UI],
+  ["sidebar-item", "sidebar", TEXT],
+  ["top-bar-foreground", "top-bar", TEXT],
+  ["top-bar-control-foreground", "top-bar", TEXT],
+  ["ink-accent", "ink", TEXT],
   ["ring", "card", UI],
   ["ring", "background", UI],
   ["ring", "popover", UI],

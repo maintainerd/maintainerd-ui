@@ -2,32 +2,27 @@
  * Layer 3 — the --md-* brand contract.
  *
  * WHAT THIS LAYER IS
- * Every rule here is scoped to the theme attribute on <html>:
+ * The look of each surface, always on. Every rule starts with `html:root` and
+ * reads its values as `var(--md-…, <default>)`: the default is the maintainerd
+ * design, written with the tokens/ variables, so dark mode and a changed
+ * --primary follow by themselves.
  *
- *   :is(html[data-md-theme="active"], html[data-console-theme="active"])
+ * Branding is an OVERRIDE. A service sets only the --md-* (or tokens/) variables
+ * an organization changed, typically inline on <html>; the rest keeps the
+ * default. The library never contains an organization's values.
  *
- * `data-md-theme` is the scope attribute (0.3.0). `data-console-theme` is the
- * 0.1/0.2 name, still accepted in 0.3.x and DEPRECATED: it is removed in 0.4.0.
- * :is() keeps the specificity of the old `html[data-console-theme="active"]`
- * prefix, so the cascade between these rules is unchanged.
- *
- * With the attribute absent, the whole layer is inert and components render
- * from the tokens/ palette. A service that has branding to apply sets the --md-*
- * variables it cares about (typically inline on <html>) and adds the attribute;
- * unset variables keep their `var(…, fallback)` value. The library ships the
- * CONTRACT — selectors and variable names — and never a tenant's values.
+ * Until 0.4.0 this layer needed data-md-theme="active" on <html>. The attribute
+ * is ignored now and can be removed.
  *
  * THE "derived" VARIANT
- * `data-md-theme-variant="derived"` on the same <html> (with data-md-theme, not
- * the deprecated attribute) turns on a small set of rules, each at the end of
- * its surface file, for apps that brand only a few surfaces and let the rest
- * follow them: overlays and card text follow the card and listing tokens, icon
- * chips drawn with utility classes are sized like listing icons, bordered
- * role="alert" boxes are alert surfaces, link buttons take the ghost text
- * colour, and the pressed-state filter is off. Identity uses it; the console
- * does not. Its scope is
+ * `data-md-theme-variant="derived"` on <html> turns on a small set of rules, each
+ * at the end of its surface file, for apps that brand only a few surfaces and let
+ * the rest follow them: overlays and card text follow the card and listing
+ * tokens, icon chips drawn with utility classes are sized like listing icons,
+ * bordered role="alert" boxes are alert surfaces, link buttons take the ghost
+ * text colour, and the pressed-state filter is off. Its scope is
  *
- *   html[data-md-theme="active"]:where([data-md-theme-variant="derived"])
+ *   html:root:where([data-md-theme-variant="derived"])
  *
  * whose :where() adds no specificity, so a variant rule outranks the base rule
  * it refines only by coming later or by its own selector.

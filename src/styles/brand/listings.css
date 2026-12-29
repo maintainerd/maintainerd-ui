@@ -2,7 +2,7 @@
    surfaces that stand in for a table on detail pages.
    Contract: --md-listing-*, --md-icon-container-*, --md-option-card-*. */
 /* Listing cards and icon containers */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-item] {
+html:root [data-md-listing-item] {
   background-color: var(--md-listing-item-bg, var(--md-card-bg, var(--card))) !important;
   border-color: var(--md-listing-item-border, var(--border)) !important;
   border-width: var(--md-listing-item-border-width, 1px) !important;
@@ -11,98 +11,105 @@
   border-style: solid !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-item]:hover {
-  background-color: var(--md-listing-item-hover, var(--accent)) !important;
+html:root [data-md-listing-item]:hover {
+  background-color: var(--md-listing-item-hover, var(--background)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-icon] {
-  width: var(--md-icon-container-height, var(--md-listing-icon-height, 2.25rem)) !important;
-  height: var(--md-icon-container-height, var(--md-listing-icon-height, 2.25rem)) !important;
-  background-color: var(--md-icon-container-bg, var(--md-listing-icon-bg, var(--muted))) !important;
+html:root [data-md-listing-icon] {
+  width: var(--md-icon-container-height, var(--md-listing-icon-height, 2.5rem)) !important;
+  height: var(--md-icon-container-height, var(--md-listing-icon-height, 2.5rem)) !important;
+  background-color: var(--md-icon-container-bg, var(--md-listing-icon-bg, var(--tint))) !important;
   border-color: var(--md-icon-container-border, var(--md-listing-icon-border, transparent)) !important;
-  border-width: var(--md-icon-container-border-width, var(--md-listing-icon-border-width, 1px)) !important;
-  border-radius: var(--md-icon-container-radius, var(--md-listing-icon-radius, var(--radius-md))) !important;
-  color: var(--md-icon-container-text, var(--md-listing-icon-text, var(--muted-foreground))) !important;
+  border-width: var(--md-icon-container-border-width, var(--md-listing-icon-border-width, 0px)) !important;
+  border-radius: var(--md-icon-container-radius, var(--md-listing-icon-radius, var(--radius-lg))) !important;
+  color: var(--md-icon-container-text, var(--md-listing-icon-text, var(--tint-foreground))) !important;
   border-style: solid !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-item] .bg-muted.text-muted-foreground {
-  background-color: var(--md-icon-container-bg, var(--md-listing-icon-bg, var(--muted))) !important;
+html:root [data-md-listing-item] .bg-muted.text-muted-foreground {
+  background-color: var(--md-icon-container-bg, var(--md-listing-icon-bg, var(--tint))) !important;
   border-color: var(--md-icon-container-border, var(--md-listing-icon-border, transparent)) !important;
-  border-width: var(--md-icon-container-border-width, var(--md-listing-icon-border-width, 1px)) !important;
-  border-radius: var(--md-icon-container-radius, var(--md-listing-icon-radius, var(--radius-md))) !important;
-  color: var(--md-icon-container-text, var(--md-listing-icon-text, var(--muted-foreground))) !important;
+  border-width: var(--md-icon-container-border-width, var(--md-listing-icon-border-width, 0px)) !important;
+  border-radius: var(--md-icon-container-radius, var(--md-listing-icon-radius, var(--radius-lg))) !important;
+  color: var(--md-icon-container-text, var(--md-listing-icon-text, var(--tint-foreground))) !important;
   border-style: solid !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-option-card] {
+html:root [data-md-option-card] {
   background-color: var(--md-option-card-bg, var(--md-card-bg, var(--card))) !important;
   border-color: var(--md-option-card-border, var(--border)) !important;
   border-width: var(--md-option-card-border-width, 1px) !important;
-  border-radius: var(--md-option-card-radius, var(--radius-md)) !important;
+  border-radius: var(--md-option-card-radius, var(--radius-lg)) !important;
   color: var(--md-option-card-text, var(--foreground)) !important;
   border-style: solid !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-option-card]:hover,
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-option-card][data-state="open"] {
+html:root [data-md-option-card]:hover,
+html:root [data-md-option-card][data-state="open"] {
   background-color: var(--md-option-card-hover, var(--accent)) !important;
 }
 
 /* Meta text lines inside a listing card are plain text — never a container. */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-meta] {
+html:root [data-md-listing-meta] {
   background-color: var(--md-listing-meta-bg, transparent) !important;
   border-color: var(--md-listing-meta-border, transparent) !important;
-  border-width: var(--md-listing-meta-border-width, 0) !important;
-  border-radius: var(--md-listing-meta-radius, 0) !important;
+  border-width: var(--md-listing-meta-border-width, 0px) !important;
+  border-radius: var(--md-listing-meta-radius, 0px) !important;
   color: var(--md-listing-meta-text, var(--muted-foreground)) !important;
-  font-size: var(--md-listing-meta-font-size, 0.875rem) !important;
+  font-size: var(--md-listing-meta-font-size, 0.75rem) !important;
   border-style: solid !important;
 }
 
 /* Real sub-containers inside a listing card — key/value pairs, linked clients,
    nested surfaces — share one config and follow the table corner behavior:
    first child rounds its top corners and the last child its bottom corners. */
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-nested] {
-  background-color: var(--md-listing-sub-bg, var(--muted)) !important;
+html:root [data-md-listing-nested] {
+  background-color: var(--md-listing-sub-bg, var(--background)) !important;
   border-color: var(--md-listing-sub-border, var(--border)) !important;
   border-width: var(--md-listing-sub-border-width, 1px) !important;
-  border-radius: var(--md-listing-sub-radius, var(--radius-md)) !important;
+  border-radius: var(--md-listing-sub-radius, var(--radius-lg)) !important;
   color: var(--md-listing-sub-text, var(--foreground)) !important;
   border-style: solid !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-nested] > :first-child {
-  border-radius: var(--md-listing-sub-radius, var(--radius-md)) var(--md-listing-sub-radius, var(--radius-md)) 0 0 !important;
+html:root [data-md-listing-nested] > :first-child {
+  border-radius: var(--md-listing-sub-radius, var(--radius-lg)) var(--md-listing-sub-radius, var(--radius-lg)) 0 0 !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-nested] > :last-child {
-  border-radius: 0 0 var(--md-listing-sub-radius, var(--radius-md)) var(--md-listing-sub-radius, var(--radius-md)) !important;
+html:root [data-md-listing-nested] > :last-child {
+  border-radius: 0 0 var(--md-listing-sub-radius, var(--radius-lg)) var(--md-listing-sub-radius, var(--radius-lg)) !important;
 }
 
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-item] .bg-muted\/30,
-:is(html[data-md-theme="active"], html[data-console-theme="active"]) [data-md-listing-item] .bg-background {
-  background-color: var(--md-listing-sub-bg, var(--muted)) !important;
+html:root [data-md-listing-item] .bg-muted\/30,
+html:root [data-md-listing-item] .bg-background {
+  background-color: var(--md-listing-sub-bg, var(--background)) !important;
   border-color: var(--md-listing-sub-border, var(--border)) !important;
 }
 
 /* Variant "derived" (see brand/index.css). Listing items animate their colours,
    and the icon chips the pages draw with utility classes inside listing items
    and cards (no data-md-listing-icon) are sized and coloured like one. */
-html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-md-listing-item] {
+html:root:where([data-md-theme-variant="derived"]) [data-md-listing-item] {
   transition-property: background-color, border-color, color, box-shadow;
 }
 
-html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-md-listing-icon],
-html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-md-listing-item] .bg-muted.text-muted-foreground,
-html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="card"] .bg-muted:has(> svg),
-html[data-md-theme="active"]:where([data-md-theme-variant="derived"]) [data-slot="card"] .bg-muted.text-muted-foreground {
-  width: var(--md-icon-container-height, var(--md-listing-icon-height, 2.25rem)) !important;
-  height: var(--md-icon-container-height, var(--md-listing-icon-height, 2.25rem)) !important;
-  background-color: var(--md-icon-container-bg, var(--md-listing-icon-bg, var(--muted))) !important;
+html:root:where([data-md-theme-variant="derived"]) [data-md-listing-icon],
+html:root:where([data-md-theme-variant="derived"]) [data-md-listing-item] .bg-muted.text-muted-foreground,
+html:root:where([data-md-theme-variant="derived"]) [data-slot="card"] .bg-muted:has(> svg),
+html:root:where([data-md-theme-variant="derived"]) [data-slot="card"] .bg-muted.text-muted-foreground {
+  width: var(--md-icon-container-height, var(--md-listing-icon-height, 2.5rem)) !important;
+  height: var(--md-icon-container-height, var(--md-listing-icon-height, 2.5rem)) !important;
+  background-color: var(--md-icon-container-bg, var(--md-listing-icon-bg, var(--tint))) !important;
   border-color: var(--md-icon-container-border, var(--md-listing-icon-border, transparent)) !important;
-  border-width: var(--md-icon-container-border-width, var(--md-listing-icon-border-width, 1px)) !important;
-  border-radius: var(--md-icon-container-radius, var(--md-listing-icon-radius, var(--radius-md))) !important;
-  color: var(--md-icon-container-text, var(--md-listing-icon-text, var(--muted-foreground))) !important;
+  border-width: var(--md-icon-container-border-width, var(--md-listing-icon-border-width, 0px)) !important;
+  border-radius: var(--md-icon-container-radius, var(--md-listing-icon-radius, var(--radius-lg))) !important;
+  color: var(--md-icon-container-text, var(--md-listing-icon-text, var(--tint-foreground))) !important;
   border-style: solid !important;
+}
+
+/* The square behind an icon (IconTile) and the disc of initials. Only the plain
+   ones: a red or amber tile says something and keeps its colour. */
+html:root [data-md-icon-tile="default"] {
+  background-color: var(--md-icon-container-bg, var(--tint)) !important;
+  color: var(--md-icon-container-text, var(--tint-foreground)) !important;
 }

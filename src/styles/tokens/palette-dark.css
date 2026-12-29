@@ -11,14 +11,14 @@
   --primary: #77a4f6; /* tonal fill with dark text (one token serves fill and link) */
   --primary-foreground: #091121;
   --secondary: #22272e;
-  --secondary-foreground: #e5e8ec;
-  --muted: #20262d;
+  --secondary-foreground: #edf0f4;
+  --muted: #262c34;
   --muted-foreground: #9ca5b3;
   --accent: #262c34;
   --accent-foreground: #edf0f4;
   --destructive: #ed756e;
   --border: #2e333b;
-  --input: #656c78;
+  --input: #3b4048;
   --ring: #77a4f6;
   --chart-1: #77a4f6; /* brand ramp: b400 → b50 */
   --chart-2: #9bbeff;
@@ -31,7 +31,7 @@
   --sidebar-primary-foreground: #091121;
   --sidebar-accent: #262c34;
   --sidebar-accent-foreground: #edf0f4;
-  --sidebar-border: #3b4048;
+  --sidebar-border: #2e333b;
   --sidebar-ring: #77a4f6;
   --selected: #283040;
   --border-strong: #3b4048;
@@ -51,6 +51,22 @@
   --info-subtle: #1b2942;
   --info-text: #a8c5f9;
   /* Shadows do not read on dark surfaces; a 1px ring carries the edge. */
+  --tint: color-mix(in oklab, var(--primary) 18%, #101620);
+  --tint-foreground: color-mix(in oklab, var(--primary) 72%, #ffffff);
+  --checkbox-border: #6b7688;
+  --switch-off: #656c78;
+  --faint: #8b939f;
+  --sidebar-item: #cbd5e1;
+  --top-bar: #111827;
+  --top-bar-foreground: #ffffff;
+  --top-bar-border: #1f2937;
+  --top-bar-control: rgb(255 255 255 / 0.05);
+  --top-bar-control-hover: rgb(255 255 255 / 0.1);
+  --top-bar-control-border: #374151;
+  --top-bar-control-foreground: #cbd5e1;
+  --ink: #0f172a;
+  --ink-button: #2563eb;
+  --ink-accent: #93b4fd;
   --elevation-sm: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.1);
   --elevation-md: 0 0 0 1px var(--border), 0 4px 12px -2px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.12);
   --elevation-lg: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.08), 0 16px 40px -20px rgb(0 0 0 / 0.5);

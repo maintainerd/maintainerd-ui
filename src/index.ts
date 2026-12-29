@@ -12,6 +12,7 @@
 
 /* ── utilities ─────────────────────────────────────────────────────────────── */
 export { cn } from "./lib/utils"
+export { initials } from "./lib/initials"
 export { useIsMobile } from "./hooks/use-mobile"
 export { readableOn, contrastRatio, relativeLuminance } from "./lib/contrast"
 /* react-toastify stays the app's dependency: the package ships the container
@@ -33,7 +34,7 @@ export {
 } from "./navigation"
 
 /* ── primitives ────────────────────────────────────────────────────────────── */
-export { BrandLockup, type BrandIdentity, type BrandLockupProps } from "./brand"
+export { BrandLockup, LayeredShield, type BrandIdentity, type BrandLockupProps } from "./brand"
 export { Alert, AlertTitle, AlertDescription } from "./components/ui/alert"
 export { Avatar, AvatarImage, AvatarFallback } from "./components/ui/avatar"
 export { Badge, badgeVariants } from "./components/ui/badge"
@@ -197,3 +198,58 @@ export {
   FIELD_INVALID_CONTROL_CLASS,
   type FieldShellOwnProps,
 } from "./field/field-control"
+
+/* ── patterns: the parts put together the way maintainerd uses them ────────── */
+export { IconTile, type IconComponent, type IconTileProps, type IconTileTone } from "./components/patterns/icon-tile"
+export { DialogHead, type DialogHeadProps } from "./components/patterns/dialog-head"
+export { PageHead, FactList, type Fact, type FactListProps, type PageHeadProps } from "./components/patterns/page-head"
+export {
+  StepLine,
+  FlowSteps,
+  StepProgress,
+  Wizard,
+  type FlowStep,
+  type LineStep,
+  type StepProgressProps,
+  type WizardProps,
+} from "./components/patterns/steps"
+export {
+  SegmentedControl,
+  ChoiceCards,
+  PickList,
+  PickRow,
+  PickCount,
+  type Choice,
+  type ChoiceCardsProps,
+  type PickRowProps,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from "./components/patterns/choices"
+export {
+  InitialsAvatar,
+  StatusPill,
+  EmptyState,
+  HealthStrip,
+  type EmptyStateProps,
+  type HealthStripProps,
+  type InitialsAvatarProps,
+  type StatusPillProps,
+  type StatusPillTone,
+} from "./components/patterns/display"
+export { SidePanel, type SidePanelProps } from "./components/patterns/side-panel"
+export { CopyField, SettingsBlock, type CopyFieldProps, type SettingsBlockProps } from "./components/patterns/copy"
+export { SettingsSection, SettingsSections, type SettingsSectionProps } from "./components/patterns/settings-section"
+export { FormPage, FormActions, type FormPageProps } from "./components/patterns/form-page"
+export { ImageField, type ImageFieldProps } from "./components/patterns/image-field"
+export {
+  AppShell,
+  SideNav,
+  SidePanelNav,
+  TopBar,
+  TopBarButton,
+  type AppShellProps,
+  type SideNavItem,
+  type SideNavSection,
+  type SideNavSubItem,
+  type TopBarProps,
+} from "./components/patterns/app-shell"

@@ -9,13 +9,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Flat design: everything settles at a 3px radius (no big rounded edges).
-     rounded-full / pill shapes are unaffected (they don't derive from --radius). */
-  --radius-xs: 3px;
-  --radius-sm: 3px;
-  --radius-md: 3px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
+  /* Soft corners: 6px on controls, 8px on cards, 12px on pop-ups. Pills do not
+     derive from --radius. */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
   /* Three elevation steps (UIX-206): every shadow-* utility maps onto them. */
   --shadow-2xs: var(--elevation-sm);
   --shadow-xs: var(--elevation-sm);
@@ -24,6 +24,13 @@
   --shadow-lg: var(--elevation-lg);
   --shadow-xl: var(--elevation-lg);
   --shadow-2xl: var(--elevation-lg);
+  --color-tint: var(--tint);
+  --color-tint-foreground: var(--tint-foreground);
+  --color-checkbox: var(--checkbox-border);
+  --color-switch-off: var(--switch-off);
+  --color-ink: var(--ink);
+  --color-ink-button: var(--ink-button);
+  --color-ink-accent: var(--ink-accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
