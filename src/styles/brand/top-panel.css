@@ -112,3 +112,21 @@ html:root [data-md-top-profile-trigger]:active {
   background-color: var(--md-top-profile-hover, var(--top-bar-control-hover)) !important;
   color: var(--md-top-panel-text, var(--top-bar-foreground)) !important;
 }
+
+/* The search box on the bar. */
+html:root [data-md-top-search-trigger] {
+  height: var(--md-top-search-height, 2.5rem) !important;
+  background-color: var(--md-top-search-bg, var(--top-bar-control)) !important;
+  border-color: var(--md-top-search-border, var(--top-bar-control-border)) !important;
+  border-width: var(--md-top-search-border-width, 1px) !important;
+  border-radius: var(--md-top-search-radius, var(--radius-md)) !important;
+  color: var(--md-top-search-text, var(--top-bar-control-foreground)) !important;
+  font-size: var(--md-top-search-font-size, 0.875rem) !important;
+  border-style: solid !important;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+html:root [data-md-top-search-trigger]:hover,
+html:root [data-md-top-search-trigger][data-state="open"] {
+  background-color: var(--md-top-search-hover, var(--top-bar-control-hover)) !important;
+}

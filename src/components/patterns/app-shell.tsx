@@ -22,25 +22,30 @@ import {
 } from "../ui/sidebar"
 import type { IconComponent } from "./icon-tile"
 
-/** A button on the dark bar: an icon, or `variant="profile"` for the account menu. */
-function TopBarButton({
-  variant = "icon",
-  className,
-  ...props
-}: Omit<React.ComponentProps<typeof Button>, "variant" | "size"> & { variant?: "icon" | "dropdown" | "profile" }) {
-  const attribute = {
-    icon: { "data-md-top-control": "" },
-    dropdown: { "data-md-top-dropdown-trigger": "" },
-    profile: { "data-md-top-profile-trigger": "" },
-  }[variant]
+const TOP_BAR_BUTTONS = {
+  icon: { attribute: "data-md-top-control", className: "" },
+  dropdown: { attribute: "data-md-top-dropdown-trigger", className: "gap-2 px-3" },
+  search: { attribute: "data-md-top-search-trigger", className: "gap-2 px-3" },
+  create: { attribute: "data-md-top-create", className: "gap-2" },
+  profile: { attribute: "data-md-top-profile-trigger", className: "gap-2 px-2" },
+} as const
+
+type TopBarButtonProps = Omit<React.ComponentProps<typeof Button>, "variant" | "size"> & {
+  /** What it is on the bar; each has its own look and theme settings. */
+  variant?: keyof typeof TOP_BAR_BUTTONS
+}
+
+/** A button on the dark bar. */
+function TopBarButton({ variant = "icon", className, ...props }: TopBarButtonProps) {
+  const { attribute, className: base } = TOP_BAR_BUTTONS[variant]
   return (
     <Button
-      {...attribute}
+      {...{ [attribute]: "" }}
       // Not "button": the bar has its own colours, and the plain button's would win.
       data-slot="top-bar-button"
       variant="ghost"
       size={variant === "icon" ? "icon" : "default"}
-      className={cn("shrink-0", variant !== "icon" && "gap-2 px-2", className)}
+      className={cn("shrink-0", base, className)}
       {...props}
     />
   )
@@ -135,7 +140,7 @@ function SideNav({ sections, label = "Main" }: { sections: readonly SideNavSecti
             <SidebarMenu className="gap-0.5">
               {section.items.map((item) => {
                 const active = isCurrent(item)
-                const itemClass = cn("px-2 font-medium [&>svg]:size-[1.125rem]", active && "data-[active=true]:font-semibold")
+                const itemClass = cn("px-2 font-medium [&>svg]:size-[1.125rem] [&>svg]:[stroke-width:1.5]", active && "data-[active=true]:font-semibold [&>svg]:[stroke-width:2.25]")
                 if (!item.items) {
                   return (
                     <SidebarMenuItem key={item.title}>
@@ -225,7 +230,7 @@ type AppShellProps = {
 /** Top bar, side menu and page. Wrap the app in NavigationProvider for its links. */
 function AppShell({ topBar, nav, children, className }: AppShellProps) {
   return (
-    <SidebarProvider>
+    <SidebarProvider style={{ "--sidebar-width": "17rem" } as React.CSSProperties}>
       {topBar}
       <SidePanelNav>{nav}</SidePanelNav>
       <SidebarInset className={cn("min-w-0 pt-14", className)}>{children}</SidebarInset>
@@ -234,4 +239,4 @@ function AppShell({ topBar, nav, children, className }: AppShellProps) {
 }
 
 export { AppShell, SideNav, SidePanelNav, TopBar, TopBarButton }
-export type { AppShellProps, SideNavItem, SideNavSection, SideNavSubItem, TopBarProps }
+export type { AppShellProps, TopBarButtonProps, SideNavItem, SideNavSection, SideNavSubItem, TopBarProps }

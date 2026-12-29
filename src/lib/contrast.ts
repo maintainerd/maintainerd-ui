@@ -37,13 +37,3 @@ export function readableOn(background: string, candidates: readonly string[] = [
   }
   return best
 }
-
-/**
- * What CSS paints for `color-mix(in srgb, a share, b)`, for hex colours. The
- * tokens mix the hover and tint colours from --primary this way; a theme editor
- * uses it to show them before they are on a page.
- */
-export function mixColors(a: string, b: string, share: number): string {
-  const channel = (hex: string, at: number) => Number.parseInt(hex.slice(at, at + 2), 16)
-  return `#${[1, 3, 5].map((at) => Math.round(channel(a, at) * share + channel(b, at) * (1 - share)).toString(16).padStart(2, "0")).join("")}`
-}

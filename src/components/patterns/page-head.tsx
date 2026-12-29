@@ -37,7 +37,7 @@ function PageHead({ icon, leading, title, badge, subtitle, actions, facts = [], 
   return (
     <header
       data-slot="page-head"
-      className={cn("flex flex-wrap items-start gap-4 pt-1 pb-2 [overflow-wrap:anywhere] sm:flex-nowrap", className)}
+      className={cn("flex flex-wrap items-start gap-4 -mt-0.5 pb-2 [overflow-wrap:anywhere] sm:flex-nowrap", className)}
       {...props}
     >
       {leading ?? (icon && <IconTile icon={icon} size="lg" />)}

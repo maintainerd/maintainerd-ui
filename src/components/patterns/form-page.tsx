@@ -61,7 +61,7 @@ function FormPage({ children, className, sectionsLabel = "Sections of this form"
   }, [sections])
 
   return (
-    <form ref={ref} noValidate data-form-page className={cn("space-y-6", className)} {...props}>
+    <form ref={ref} noValidate data-form-page className={cn("flex flex-col gap-6", className)} {...props}>
       {sections.length >= JUMP_LIST_FROM && (
         <nav aria-label={sectionsLabel} className="flex flex-wrap gap-1.5">
           {sections.map(({ title, element }, i) => (

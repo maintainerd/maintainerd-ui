@@ -30,7 +30,8 @@
   box-shadow: none !important;
 }
 
-[data-form-page][data-form-page][data-form-page][data-form-page] > :is([data-slot="card"]:is(:first-child, nav + *), fieldset:first-child > [data-slot="card"]:first-child) {
+[data-form-page][data-form-page][data-form-page][data-form-page] > [data-slot="card"]:is(:first-child, nav + *),
+[data-form-page][data-form-page][data-form-page][data-form-page] > fieldset:is(:first-child, nav + *) > [data-slot="card"]:first-child {
   padding-top: 0;
   border-top: 0 !important;
 }

@@ -30,11 +30,6 @@ override of the parts somebody changed.
 
 ### Added
 
-- **Themes:** `applyTheme`, `themeValues`, `setThemeValue`, `setThemeMode`,
-  `toSavedTheme`, `changedSettings`, `themeVariables`, `themeMode`, with the editor
-  `ThemeSettingsSection` and `THEME_SECTIONS`, the preview `ThemePreview`, and
-  `ThemeScope`. A saved theme holds only what was changed; the format is the
-  `metadata` maintainerd-auth stores, so existing themes keep working.
 - **App frame:** `AppShell`, `TopBar`, `TopBarButton`, `SideNav`, `SidePanelNav`.
 - **Pages:** `PageHead`, `FactList`, `StatusPill`, `InitialsAvatar`, `EmptyState`,
   `CopyField`, `SettingsBlock`, `HealthStrip`, `IconTile`.
@@ -43,7 +38,6 @@ override of the parts somebody changed.
 - **Forms:** `FormPage`, `FormActions`, `ChoiceCards`, `SegmentedControl`,
   `ImageField`, `SettingsSection`, `SettingsSections`.
 - **Steps:** `Wizard`, `StepProgress`, `StepLine`, `FlowSteps`.
-- `mixColors()`, what `color-mix(in srgb, …)` paints.
 - `LayeredShield`, the artwork of the sign-in pages, and `initials()`.
 - Palette names `--tint`, `--tint-foreground`, `--checkbox-border`,
   `--switch-off`, `--faint`, `--sidebar-item`, `--top-bar-*`, `--ink-*`, with the

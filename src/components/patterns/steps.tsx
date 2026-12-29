@@ -92,13 +92,13 @@ type StepProgressProps = {
 /** Where one is in a step-by-step form. On a phone only the current step keeps its name. */
 function StepProgress({ steps, current, label = "Steps", className }: StepProgressProps) {
   return (
-    <ol data-slot="step-progress" aria-label={label} className={cn("flex items-center gap-3", className)}>
+    <ol data-slot="step-progress" aria-label={label} className={cn("flex items-center gap-2 sm:gap-3", className)}>
       {steps.map((step, index) => {
         const isDone = index < current
         const isCurrent = index === current
         return (
-          <li key={step} aria-current={isCurrent ? "step" : undefined} className={cn("flex min-w-0 items-center gap-3", index > 0 && "flex-1")}>
-            {index > 0 && <span aria-hidden className={cn("h-0.5 min-w-4 flex-1", index <= current ? "bg-primary/50" : "bg-border")} />}
+          <li key={step} aria-current={isCurrent ? "step" : undefined} className={cn("flex items-center gap-2 sm:gap-3", index > 0 && "flex-auto")}>
+            {index > 0 && <span aria-hidden className={cn("h-0.5 min-w-3 flex-1", index <= current ? "bg-primary/50" : "bg-border")} />}
             <span className={cn("flex items-center gap-2 text-sm font-medium whitespace-nowrap", isDone || isCurrent ? "text-foreground" : "text-muted-foreground")}>
               <span
                 aria-hidden

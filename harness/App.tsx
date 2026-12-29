@@ -109,7 +109,6 @@ import {
 } from "@maintainerd/maintainerd-ui"
 
 import { Patterns } from "./Patterns"
-import { ThemeEditor } from "./ThemeEditor"
 
 /** What a service would push onto <html> after loading a tenant's branding. */
 const SAMPLE_BRAND_VARS: Record<string, string> = {
@@ -262,7 +261,6 @@ export function App() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-10 p-6">
-            <ThemeEditor />
             <Patterns />
             <Section
               title="Button"

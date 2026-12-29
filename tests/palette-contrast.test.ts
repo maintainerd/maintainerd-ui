@@ -5,13 +5,19 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { describe, expect, it } from "vitest"
-import { contrastRatio, mixColors } from "../src/lib/contrast"
+import { contrastRatio } from "../src/lib/contrast"
 
 const TOKENS = join(resolve(process.cwd()), "src", "styles", "tokens")
 
 function tokens(file: string): Record<string, string> {
   const css = readFileSync(join(TOKENS, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
   return Object.fromEntries([...css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1].slice(2), m[2].trim()]))
+}
+
+/** What CSS paints for color-mix(in srgb, a share, b). */
+function mixColors(a: string, b: string, share: number): string {
+  const channel = (hex: string, at: number) => Number.parseInt(hex.slice(at, at + 2), 16)
+  return `#${[1, 3, 5].map((at) => Math.round(channel(a, at) * share + channel(b, at) * (1 - share)).toString(16).padStart(2, "0")).join("")}`
 }
 
 /** The colour a token ends up with, through var() and color-mix(). */

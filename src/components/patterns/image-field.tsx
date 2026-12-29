@@ -12,6 +12,10 @@ type ImageFieldProps = {
   description?: React.ReactNode
   /** The address of the current picture; empty for none. */
   value: string
+  /** Where the picture is loaded from, when that is not the saved address itself. */
+  displayValue?: string
+  /** "cover" for a picture that fills its place, "contain" for a logo. */
+  fit?: "contain" | "cover"
   /** A new address, typed or returned by `onUpload`; empty when removed. */
   onChange: (url: string) => void
   /** Stores the file and gives back its address. Without it only a link can be used. */
@@ -34,7 +38,7 @@ const LABELS = { change: "Change", upload: "Upload a picture", uploading: "Uploa
 
 /** A picture an organization can replace: it shows what is there, and takes a file or a link. */
 function ImageField({
-  id, label, description, value, onChange, onUpload, fallback, previewClassName,
+  id, label, description, value, displayValue, fit = "contain", onChange, onUpload, fallback, previewClassName,
   accept = "image/png,image/jpeg,image/webp,image/gif", hint, error, disabled, placeholder, labels,
 }: ImageFieldProps) {
   const text = { ...LABELS, ...labels }
@@ -62,7 +66,7 @@ function ImageField({
     <div data-slot="image-field" className="flex flex-col gap-3">
       <div className="flex items-center gap-3.5">
         <span aria-hidden className={cn("flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-card text-muted-foreground", previewClassName)}>
-          {value ? <img src={value} alt="" className="size-full object-contain" /> : (fallback ?? <ImageIcon className="size-5" />)}
+          {value ? <img src={displayValue ?? value} alt="" className={cn("size-full", fit === "cover" ? "object-cover" : "object-contain p-1.5")} /> : (fallback ?? <ImageIcon className="size-5" />)}
         </span>
         <div className="min-w-0 flex-1">
           <p id={`${id}-label`} className="text-sm font-medium">{label}</p>

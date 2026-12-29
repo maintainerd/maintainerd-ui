@@ -111,6 +111,7 @@ html:root [data-slot="button"][data-variant="ghost"]:hover {
   background-color: var(--md-ghost-button-hover, var(--accent)) !important;
 }
 
+html:root [data-md-top-create],
 html:root [data-slot="button"][data-console-top-create-button] {
   height: var(--md-top-create-height, 2.5rem) !important;
   padding-inline: var(--md-top-create-padding-x, 0.875rem) !important;
@@ -123,6 +124,8 @@ html:root [data-slot="button"][data-console-top-create-button] {
   border-style: solid !important;
 }
 
+html:root [data-md-top-create]:hover,
+html:root [data-md-top-create][data-state="open"],
 html:root [data-slot="button"][data-console-top-create-button]:hover,
 html:root [data-slot="button"][data-console-top-create-button][data-state="open"] {
   background-color: var(--md-top-create-hover, var(--primary-hover)) !important;
