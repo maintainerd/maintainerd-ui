@@ -18,7 +18,7 @@ describe("Button", () => {
   it.each([
     ["default", "bg-primary"],
     ["destructive", "bg-destructive"],
-    ["outline", "bg-background"],
+    ["outline", "bg-card"],
     ["secondary", "bg-secondary"],
     ["ghost", "hover:bg-accent"],
     ["link", "text-primary"],
