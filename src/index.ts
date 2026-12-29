@@ -14,7 +14,7 @@
 export { cn } from "./lib/utils"
 export { initials } from "./lib/initials"
 export { useIsMobile } from "./hooks/use-mobile"
-export { readableOn, contrastRatio, relativeLuminance } from "./lib/contrast"
+export { readableOn, contrastRatio, mixColors, relativeLuminance } from "./lib/contrast"
 /* react-toastify stays the app's dependency: the package ships the container
    props, the colour-mode hook and styles/toast.css, the app renders <ToastContainer>. */
 export { toasterProps, useColorMode } from "./lib/toaster"
@@ -253,3 +253,31 @@ export {
   type SideNavSubItem,
   type TopBarProps,
 } from "./components/patterns/app-shell"
+
+/* ── theme: what an organization changed, on top of the look ───────────────── */
+export {
+  THEME_SECTIONS,
+  THEME_SETTINGS,
+  ThemePreview,
+  ThemeScope,
+  ThemeSettingsSection,
+  applyTheme,
+  changedSettings,
+  isThemeColor,
+  setThemeMode,
+  setThemeValue,
+  themeMode,
+  themeValues,
+  themeVariables,
+  toSavedTheme,
+  type SavedTheme,
+  type ThemeMode,
+  type ThemePreviewProps,
+  type ThemeScopeProps,
+  type ThemeSetting,
+  type ThemeSettingGroup,
+  type ThemeSettingKind,
+  type ThemeSettingSection,
+  type ThemeSettingsSectionProps,
+  type ThemeValues,
+} from "./theme"

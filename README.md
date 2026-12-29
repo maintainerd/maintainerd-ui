@@ -73,27 +73,49 @@ Branding is an **override**. Each step below is optional and stands on its own.
 
 ```css
 /* your app's CSS, imported after @maintainerd/maintainerd-ui/styles.css */
-:root { --primary: #0f766e; --primary-hover: #115e59; --radius: 10px; }
-.dark { --primary: #5eead4; --primary-hover: #99f6e4; }
+:root { --primary: #0f766e; --radius: 10px; }
+.dark { --primary: #5eead4; }
 ```
 
 | You want | Set |
 | --- | --- |
-| your colour on buttons, links, icons and the chosen menu item | `--primary`, `--primary-hover`, `--primary-foreground` |
+| your colour on buttons, links, icons and the chosen menu item | `--primary`, and `--primary-foreground` if white text cannot be read on it. Hover and tint colours follow by themselves |
 | rounder or squarer corners | `--radius` |
 | another page, card, border or text colour | the names in `styles/tokens/palette.css` |
 | one surface to differ, such as pill buttons | its `--md-*` names, such as `--md-button-primary-radius` |
 
-The same names work at runtime, for a look an organization saved:
+### Let each organization choose
 
-```ts
-for (const [name, value] of Object.entries(savedDifferences)) {
-  document.documentElement.style.setProperty(name, value)
-}
+A theme is **what an organization changed, and nothing else**. The library has the
+look; the theme goes over it. A theme that changed nothing is empty, and a new
+version of the library improves every part nobody changed.
+
+```json
+{ "mode": "light", "colors": { "primary": "#0f766e" },
+  "components": { "primaryButton": { "borderRadius": "999px" } } }
 ```
 
-Save only what differs from the default. Then a new version of the library
-improves the parts nobody changed, and dark mode keeps working for them.
+The library has the format, the editor and the preview. A service only keeps the
+JSON, so all services, and later one service for all themes, can share it.
+
+```tsx
+applyTheme(savedTheme)   // at start; applyTheme(null) is the library's own look
+
+// on the branding page
+const [values, setValues] = useState(() => themeValues(savedTheme))
+<SettingsSections>
+  {THEME_SECTIONS.map((section) => (
+    <ThemeSettingsSection key={section.id} section={section} values={values} mode={mode} onChange={setValues} … />
+  ))}
+</SettingsSections>
+<ThemePreview theme={toSavedTheme(values, mode)} brand="Acme" />
+save(toSavedTheme(values, mode))   // only what was changed
+```
+
+Changing the main colour moves everything that follows it. A part that was changed
+itself stays. `ThemeScope` puts a theme on a part of a page, with the real
+components in it. An app adds its own settings, such as texts for its sign-in
+page, beside these; unknown keys are left alone.
 
 Dark mode is the class `dark` on `<html>`. The look is drawn with the
 [Inter](https://rsms.me/inter/) typeface; load it in your app, or the system
@@ -146,7 +168,7 @@ import { AppShell, BrandLockup, NavigationProvider, SideNav, TopBar } from "@mai
 | `@tanstack/react-query`, `axios` | a component that fetches decides your cache strategy | the service |
 | `react-router-dom` and every other router | two router instances race over `window.history` | [injected](#router-injection) |
 | `dompurify`, `qrcode`, service clients | feature dependencies, not primitive ones | the feature |
-| A tenant's brand values | the default look is here, what an organization changed is **data** | the service |
+| A saved theme | the default look, the format and the editor are here; what an organization changed is **data** | the service |
 | Business rules, validation schemas, API types | not presentational | the service |
 
 This is not a convention — it is **enforced**. See
@@ -568,6 +590,7 @@ src/
   brand/                   BrandLockup and the LayeredShield artwork
   field/                   FieldShell + the control contract (RHF-free)
   form/                    the react-hook-form entry point
+  theme/                   what an organization changed: format, editor, preview
   navigation/              router injection
   hooks/use-mobile.ts      the viewport hook Sidebar needs
   lib/utils.ts             cn()

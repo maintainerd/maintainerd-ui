@@ -36,6 +36,8 @@ function TopBarButton({
   return (
     <Button
       {...attribute}
+      // Not "button": the bar has its own colours, and the plain button's would win.
+      data-slot="top-bar-button"
       variant="ghost"
       size={variant === "icon" ? "icon" : "default"}
       className={cn("shrink-0", variant !== "icon" && "gap-2 px-2", className)}

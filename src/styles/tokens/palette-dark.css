@@ -6,7 +6,7 @@
   --foreground: #edf0f4;
   --card: #151a21;
   --card-foreground: #edf0f4;
-  --popover: #1c2128;
+  --popover: var(--card);
   --popover-foreground: #edf0f4;
   --primary: #77a4f6; /* tonal fill with dark text (one token serves fill and link) */
   --primary-foreground: #091121;
@@ -19,24 +19,24 @@
   --destructive: #ed756e;
   --border: #2e333b;
   --input: #3b4048;
-  --ring: #77a4f6;
-  --chart-1: #77a4f6; /* brand ramp: b400 → b50 */
+  --ring: var(--primary);
+  --chart-1: var(--primary); /* brand ramp: b400 → b50 */
   --chart-2: #9bbeff;
   --chart-3: #c1d7fe;
   --chart-4: #dfeafe;
   --chart-5: #f0f5ff;
   --sidebar: #0d1117;
   --sidebar-foreground: #edf0f4;
-  --sidebar-primary: #77a4f6;
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #091121;
   --sidebar-accent: #262c34;
   --sidebar-accent-foreground: #edf0f4;
   --sidebar-border: #2e333b;
-  --sidebar-ring: #77a4f6;
+  --sidebar-ring: var(--ring);
   --selected: #283040;
   --border-strong: #3b4048;
-  --primary-hover: #8eb4fb;
-  --primary-active: #6593eb;
+  --primary-hover: color-mix(in srgb, var(--primary) 83%, #ffffff);
+  --primary-active: color-mix(in srgb, var(--primary) 90%, #000000);
   --destructive-hover: #f58b84;
   --destructive-foreground: #1d0c0b;
   --destructive-subtle: #421c19;
@@ -51,8 +51,8 @@
   --info-subtle: #1b2942;
   --info-text: #a8c5f9;
   /* Shadows do not read on dark surfaces; a 1px ring carries the edge. */
-  --tint: color-mix(in oklab, var(--primary) 18%, #101620);
-  --tint-foreground: color-mix(in oklab, var(--primary) 72%, #ffffff);
+  --tint: color-mix(in srgb, var(--primary) 15%, #101620);
+  --tint-foreground: color-mix(in srgb, var(--primary) 64%, #ffffff);
   --checkbox-border: #6b7688;
   --switch-off: #656c78;
   --faint: #8b939f;

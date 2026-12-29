@@ -7,14 +7,15 @@
  * or stores brand values; a service overrides these names at higher specificity
  * (or inline on <html>) and every component follows.
  */
-:root {
+:root,
+.light {
   color-scheme: light;
   --radius: 6px;
   --background: #f6f7f9;
   --foreground: #1f252e;
   --card: #ffffff;
   --card-foreground: #1f252e;
-  --popover: #ffffff;
+  --popover: var(--card);
   --popover-foreground: #1f252e;
   --primary: #1e4bc8; /* brand-600 = logo */
   --primary-foreground: #ffffff;
@@ -26,25 +27,25 @@
   --accent-foreground: #1f252e;
   --destructive: #c72e2b;
   --border: #dce1e8;
-  --input: #d1d8e2; /* n400: 3.43:1 on card (WCAG 1.4.11) */
-  --ring: #1e4bc8; /* full alpha focus ring */
-  --chart-1: #1e4bc8; /* brand ramp: b600 → b200 */
+  --input: #d1d8e2; /* light by choice; patterns/contrast.css has the darker one */
+  --ring: var(--primary); /* full alpha focus ring */
+  --chart-1: var(--primary); /* brand ramp: b600 → b200 */
   --chart-2: #4983f4;
   --chart-3: #77a4f6;
   --chart-4: #9bbeff;
   --chart-5: #c1d7fe;
   --sidebar: #f6f7f9;
   --sidebar-foreground: #1f252e;
-  --sidebar-primary: #1e4bc8;
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #e9edf3;
   --sidebar-accent-foreground: #1f252e;
   --sidebar-border: #dce1e8;
-  --sidebar-ring: #1e4bc8;
+  --sidebar-ring: var(--ring);
   --selected: #e4eaf2;
   --border-strong: #cfd6e0;
-  --primary-hover: #1a3fa8;
-  --primary-active: #163691;
+  --primary-hover: color-mix(in srgb, var(--primary) 84%, #000000);
+  --primary-active: color-mix(in srgb, var(--primary) 72%, #000000);
   --destructive-hover: #a92321;
   --destructive-foreground: #ffffff;
   --destructive-subtle: #fef2f1;
@@ -60,8 +61,8 @@
   --info-text: #224bb2;
   /* The soft blue behind icons, the chosen menu item and the picked row. It is
      mixed from the primary, so an app that only changes --primary keeps the look. */
-  --tint: color-mix(in oklab, var(--primary) 11%, #ffffff);
-  --tint-foreground: color-mix(in oklab, var(--primary) 84%, #0f172a);
+  --tint: color-mix(in srgb, var(--primary) 11%, #ffffff);
+  --tint-foreground: color-mix(in srgb, var(--primary) 62%, #0f172a);
   --checkbox-border: #8792a4; /* 3:1 on card: the box is all there is to see */
   --switch-off: #838b98;
   --faint: #7b8797;

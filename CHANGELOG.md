@@ -23,11 +23,18 @@ override of the parts somebody changed.
   6px on controls, 8px on cards and 12px on pop-ups, badges are pills, input edges
   are lighter. `prefers-contrast: more` brings back edges of 3:1. Checkboxes and
   switches keep 3:1 for everyone.
+- Hover, pressed, ring and tint colours are made from `--primary`, so one variable
+  recolours all of them.
 - `--radius` now moves all corners (`--radius-md` and up derive from it).
 - Pop-ups have a white body and a button bar that stays in view.
 
 ### Added
 
+- **Themes:** `applyTheme`, `themeValues`, `setThemeValue`, `setThemeMode`,
+  `toSavedTheme`, `changedSettings`, `themeVariables`, `themeMode`, with the editor
+  `ThemeSettingsSection` and `THEME_SECTIONS`, the preview `ThemePreview`, and
+  `ThemeScope`. A saved theme holds only what was changed; the format is the
+  `metadata` maintainerd-auth stores, so existing themes keep working.
 - **App frame:** `AppShell`, `TopBar`, `TopBarButton`, `SideNav`, `SidePanelNav`.
 - **Pages:** `PageHead`, `FactList`, `StatusPill`, `InitialsAvatar`, `EmptyState`,
   `CopyField`, `SettingsBlock`, `HealthStrip`, `IconTile`.
@@ -36,6 +43,7 @@ override of the parts somebody changed.
 - **Forms:** `FormPage`, `FormActions`, `ChoiceCards`, `SegmentedControl`,
   `ImageField`, `SettingsSection`, `SettingsSections`.
 - **Steps:** `Wizard`, `StepProgress`, `StepLine`, `FlowSteps`.
+- `mixColors()`, what `color-mix(in srgb, …)` paints.
 - `LayeredShield`, the artwork of the sign-in pages, and `initials()`.
 - Palette names `--tint`, `--tint-foreground`, `--checkbox-border`,
   `--switch-off`, `--faint`, `--sidebar-item`, `--top-bar-*`, `--ink-*`, with the

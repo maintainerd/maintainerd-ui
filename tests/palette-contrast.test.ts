@@ -5,13 +5,21 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { describe, expect, it } from "vitest"
-import { contrastRatio } from "../src/lib/contrast"
+import { contrastRatio, mixColors } from "../src/lib/contrast"
 
 const TOKENS = join(resolve(process.cwd()), "src", "styles", "tokens")
 
 function tokens(file: string): Record<string, string> {
   const css = readFileSync(join(TOKENS, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
   return Object.fromEntries([...css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1].slice(2), m[2].trim()]))
+}
+
+/** The colour a token ends up with, through var() and color-mix(). */
+function painted(all: Record<string, string>, value: string): string {
+  const reference = value.match(/^var\(--([a-z0-9-]+)\)$/)
+  if (reference) return painted(all, all[reference[1]])
+  const mix = value.match(/^color-mix\(in srgb, (\S+) (\d+)%, (\S+)\)$/)
+  return mix ? mixColors(painted(all, mix[1]), painted(all, mix[3]), Number(mix[2]) / 100) : value
 }
 
 const TEXT = 4.5
@@ -46,6 +54,7 @@ const PAIRS: [string, string, number][] = [
   ["top-bar-foreground", "top-bar", TEXT],
   ["top-bar-control-foreground", "top-bar", TEXT],
   ["ink-accent", "ink", TEXT],
+  ["tint-foreground", "tint", TEXT],
   ["ring", "card", UI],
   ["ring", "background", UI],
   ["ring", "popover", UI],
@@ -64,8 +73,9 @@ describe.each([
 ])("%s palette meets WCAG 2.2 AA", (_mode, file) => {
   const t = tokens(file)
   it.each(PAIRS)("%s on %s", (fg, bg, min) => {
-    expect(t[fg], fg).toMatch(/^#[0-9a-f]{6}$/i)
-    expect(t[bg], bg).toMatch(/^#[0-9a-f]{6}$/i)
-    expect(contrastRatio(t[fg], t[bg])).toBeGreaterThanOrEqual(min)
+    const [front, back] = [painted(t, t[fg]), painted(t, t[bg])]
+    expect(front, fg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(back, bg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(contrastRatio(front, back)).toBeGreaterThanOrEqual(min)
   })
 })

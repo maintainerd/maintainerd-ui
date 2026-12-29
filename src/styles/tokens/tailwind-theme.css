@@ -6,7 +6,7 @@
 
 /* Class-based dark mode instead of Tailwind's default prefers-color-scheme, so
    the consumer decides when .dark applies. */
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *):not(:where(.light *)));
 
 @theme inline {
   /* Soft corners: 6px on controls, 8px on cards, 12px on pop-ups. Pills do not
