@@ -4,7 +4,7 @@ All notable changes to `@maintainerd/maintainerd-ui`. Newest first.
 
 > Published as `@maintainerd/maintainerd-ui`. Renamed from `@maintainerd/ui` on 2026-12-05; that name is deprecated.
 
-## 0.4.0 — unreleased
+## 0.4.0 — 2026-12-29
 
 The library alone now gives the whole maintainerd look, light and dark. Nothing
 has to be switched on and no set of values has to be loaded. Branding is an
