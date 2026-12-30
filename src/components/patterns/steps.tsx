@@ -145,7 +145,7 @@ type WizardProps = Omit<StepProgressProps, "className" | "label"> & {
 function Wizard({ title, steps, current, heading, description, children, footer, isDone, stepsLabel, headingRef, className }: WizardProps) {
   return (
     <div data-slot="wizard" className={cn("mx-auto flex w-full max-w-[920px] flex-col gap-6", className)}>
-      <h1 className="text-2xl leading-tight font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-xl leading-tight font-semibold tracking-tight">{title}</h1>
       <StepProgress steps={steps} current={isDone ? steps.length : current} label={stepsLabel} />
       <Card className="gap-0 overflow-clip py-0">
         <div className="flex flex-col gap-5.5 px-5 py-6 sm:px-7">

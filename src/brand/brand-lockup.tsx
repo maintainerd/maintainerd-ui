@@ -77,7 +77,7 @@ export function BrandLockup({
           {tagline && (
             <span
               className={cn(
-                "mt-1 truncate text-[11px] font-medium leading-none",
+                "mt-1 truncate text-xs font-medium leading-none",
                 onDark ? "text-slate-400" : "text-muted-foreground",
                 taglineClassName,
               )}
