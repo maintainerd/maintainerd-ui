@@ -43,7 +43,7 @@ function PageHead({ icon, leading, title, badge, subtitle, actions, facts = [], 
       {leading ?? (icon && <IconTile icon={icon} size="lg" />)}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-[22px] leading-tight font-semibold tracking-tight">{title}</h1>
+          <h1 className="text-xl leading-tight font-semibold tracking-tight">{title}</h1>
           {badge}
         </div>
         {subtitle && <div className="mt-0.5 text-sm text-muted-foreground">{subtitle}</div>}

@@ -66,7 +66,7 @@ export function BrandLockup({
         <span className={cn("flex min-w-0 flex-col justify-center", labelClassName)}>
           <span
             className={cn(
-              "truncate font-semibold leading-none tracking-tight",
+              "truncate font-semibold leading-tight tracking-tight",
               tagline ? "text-sm" : "text-lg",
               onDark ? "text-white" : "text-foreground",
               nameClassName,
@@ -77,7 +77,7 @@ export function BrandLockup({
           {tagline && (
             <span
               className={cn(
-                "mt-1 truncate text-[11px] font-medium leading-none",
+                "mt-0.5 truncate text-xs font-medium",
                 onDark ? "text-slate-400" : "text-muted-foreground",
                 taglineClassName,
               )}

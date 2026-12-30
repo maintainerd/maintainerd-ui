@@ -244,3 +244,17 @@ describe("focus and invalid states (UIX-203)", () => {
     expect(read(STYLES, "base", "globals.css")).not.toMatch(/outline-ring\/50/)
   })
 })
+
+describe("sizes (0.4.1)", () => {
+  it("never makes the text of a tab smaller because there are many", () => {
+    expect(read(STYLES, "patterns", "tabs.css")).not.toMatch(/font-size/)
+  })
+
+  it("gives every field at least 16px on a touch screen, or Safari zooms in", () => {
+    const touch = read(BRAND, "forms.css").split("@media (pointer: coarse)")[1]
+    for (const slot of ["input", "select-trigger", "command-input", "textarea"]) expect(touch).toContain(`[data-slot="${slot}"]`)
+    const sizes = [...touch.matchAll(/font-size: ([^;]+);/g)].map((match) => match[1])
+    expect(sizes.length).toBeGreaterThan(0)
+    expect(sizes.filter((size) => !size.startsWith("max(16px,"))).toEqual([])
+  })
+})

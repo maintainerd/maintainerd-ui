@@ -4,6 +4,19 @@ All notable changes to `@maintainerd/maintainerd-ui`. Newest first.
 
 > Published as `@maintainerd/maintainerd-ui`. Renamed from `@maintainerd/ui` on 2026-12-05; that name is deprecated.
 
+## 0.4.1 — 2026-12-30
+
+### Fixed
+
+- **Tabs keep one text size.** A bar of eight or more tabs had smaller text, down
+  to 13px beside a 15px menu. Now the tabs sit closer together, and lose their
+  icons in a window below 1440px. What does not fit scrolls, as before.
+- **No zoom on an iPhone.** On a touch screen, fields have text of at least 16px.
+- **One size for a page title.** `PageHead` and `Wizard` use `text-xl`, as other pages do.
+- The line under the name in `BrandLockup` is `text-xs` (was 11px), and letters such as
+  "g" are no longer cut off at the bottom. The title of a form section has the size of a
+  card title.
+
 ## 0.4.0 — 2026-12-29
 
 The library alone now gives the whole maintainerd look, light and dark. Nothing

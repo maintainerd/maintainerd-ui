@@ -6,9 +6,6 @@
 [data-form-page] [data-slot="card-header"] {
   padding-inline: 0;
 }
-[data-form-page] [data-slot="card-header"] [data-slot="card-title"] {
-  font-size: 0.9375rem;
-}
 
 /* An accordion of the theme editor is a card without a plain header: left as is. */
 @media (min-width: 64rem) {

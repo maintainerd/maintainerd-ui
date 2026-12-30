@@ -128,3 +128,17 @@ html:root:where([data-md-theme-variant="derived"]) [data-slot="dialog-content"] 
 html:root:where([data-md-theme-variant="derived"]) [data-slot="select-trigger"][data-state="open"] {
   background-color: var(--md-input-hover, var(--md-input-bg, var(--card))) !important;
 }
+
+/* Safari on an iPhone zooms in on a field whose text is smaller than 16px, and
+   stays zoomed in. On a touch screen no field goes below that. */
+@media (pointer: coarse) {
+  html:root :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="command-input"], [data-md-input-button], [data-md-phone-country-trigger]) {
+    font-size: max(16px, var(--md-input-font-size, 0.875rem)) !important;
+  }
+  html:root [data-slot="textarea"] {
+    font-size: max(16px, var(--md-textarea-font-size, 0.875rem)) !important;
+  }
+  html:root [data-md-date-picker-trigger] {
+    font-size: max(16px, var(--md-date-picker-font-size, 0.875rem)) !important;
+  }
+}
